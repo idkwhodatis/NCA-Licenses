@@ -1,7 +1,7 @@
-Network Copyleft + No Capture and No Anthropic License (AGPLNCA-1.1)
-SPDX-License-Identifier: LicenseRef-AGPLNCA-1.1
+Network Copyleft + No Capture and No Anthropic License (AGPLNCA-1.2)
+SPDX-License-Identifier: LicenseRef-AGPLNCA-1.2
 
-Copyright (c) 2026 idkwhodatis
+Copyright (C) <year>  <name of author>
 
 1. LICENSE GRANT AND INCORPORATED TERMS
 
@@ -17,7 +17,7 @@ at https://www.gnu.org/licenses/agpl-3.0.html.
 
 The Base Terms are incorporated as contractual terms, not as an
 independent grant under that license. In the incorporated terms, "this
-License" refers to AGPLNCA-1.1, and "Program" refers to the Work.
+License" refers to AGPLNCA-1.2, and "Program" refers to the Work.
 In case of conflict between the Base Terms and this document, this
 document controls. In particular:
 
@@ -38,3 +38,15 @@ document controls. In particular:
   not apply under this License.
 * Base Terms section 14 does not apply. No later version or alternative
   license is available by default.
+
+$nca
+
+4. WARRANTY AND LIABILITY
+
+Base Terms sections 15 through 17 apply.
+
+END OF AGPLNCA-1.2 TERMS
+
+APPENDIX A: UNMODIFIED GNU AGPL-3.0 REFERENCE TEXT
+
+$agpl

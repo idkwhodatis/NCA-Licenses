@@ -64,19 +64,37 @@ permanently excluded. Personnel and agents are excluded while acting for
 them. An Anthropic Product means any past, present or future model, tool,
 product or service developed or provided by that group, including Claude,
 Claude Code, APIs, SDKs and agents, regardless of branding, host, gateway,
-reseller or underlying model. Third parties acting as providers are
-excluded in that capacity to the extent they operate, host or distribute
-an Anthropic Product. Sections 2(c), 2(g) and the cure periods below do
-not lift this exclusion or authorize processing by an Anthropic Product.
+reseller or underlying model.
 
-(e) Current users. A person or entity that knowingly uses, integrates or
-maintains an active subscription to an Anthropic Product, directly or
-indirectly, is excluded throughout that ongoing use, integration or
-subscription, even on unrelated projects. Pausing between sessions does
-not end ongoing use. Past use alone does not count. An entity's use
+An independent third-party provider is excluded under this paragraph
+only to the extent it enables, hosts, routes, operates or distributes
+an Anthropic Product. This includes the Anthropic-specific work of
+connecting, maintaining and supporting that option. Shared infrastructure
+is covered only when and insofar as it serves that option. Neither the
+provider's other business nor its other models, customer workloads or
+personnel are excluded merely by association. An independent multi-model
+service does not itself become an Anthropic Product by offering one.
+
+Sections 2(c), 2(g) and the cure periods below do not lift this exclusion
+or authorize processing by an Anthropic Product.
+
+(e) Actual users. A person or entity is excluded while knowingly making
+actual use of an Anthropic Product, directly or through another provider,
+even for work unrelated to the Work. This includes knowingly invoking
+one through an API, agent or automatic router. Merely having access, a
+subscription, credits, an unused integration or a selectable option is
+not actual use. Unknowing routing alone does not trigger this paragraph.
+A pause between sessions does not end ongoing use. Past use alone does
+not count.
+
+Providing the option described in 2(d), including the integration and
+calls needed solely to deliver it to customers, does not itself count
+as the provider's or its personnel's own use under 2(e). Customers'
+choices are not attributed to the provider or other customers. A
+provider's separate use for its own purposes and independent grounds
+under 2(b) remain subject to their respective rules. An entity's use
 includes authorized use on its behalf. Employment alone does not attribute
 an employer's use to an individual, or private use to an employer.
-Unknowing routing alone does not trigger this paragraph.
 
 (f) Reservation and downstream conditions. No rights, including copyright,
 patent or database permissions, pass under this License to Excluded Parties.
@@ -109,8 +127,8 @@ Earlier compliant acts remain unaffected. Each ground operates independently.
 Exclusion under 2(b) ends only after 30 consecutive days of publicly
 verifiable correction of all triggering conduct by the group, including
 for later-formed members. An intermediary excluded solely for supporting
-the group may instead cease all such support for that period. Section
-2(e) ends when all qualifying use, integrations and subscriptions end.
+the group may instead cease all such support for that period. Exclusion
+under 2(e) ends when all qualifying actual use ceases.
 Eligibility then returns prospectively unless another exclusion or an
 uncured termination applies. No cure restores rights under 2(d).
 

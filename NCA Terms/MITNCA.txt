@@ -1,0 +1,18 @@
+MIT-style + No Capture and No Anthropic License (MITNCA-1.1)
+SPDX-License-Identifier: LicenseRef-MITNCA-1.1
+
+Copyright (c) <year> <copyright holders>
+
+1. LICENSE GRANT
+
+Only recipients who are not Excluded Parties are eligible. The Software
+includes the Work. All permissions below are subject to sections 2 and 3,
+which form part of this permission notice.
+
+$permission
+
+$nca
+
+4. WARRANTY AND LIABILITY
+
+$disclaimer

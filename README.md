@@ -6,27 +6,42 @@ MIT, or GNU AGPL. The identifiers are local SPDX LicenseRefs.
 
 | File | Identifier | Obligations for eligible recipients |
 | --- | --- | --- |
-| [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.0` | MIT-style grant with notice retention and NCA restrictions |
-| [AGPLNCA](AGPLNCA) | `LicenseRef-AGPLNCA-1.1` | Network copyleft including a source offer for modified versions used over a network, plus NCA restrictions |
+| [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.1` | MIT-style grant with notice retention and NCA restrictions |
+| [AGPLNCA](AGPLNCA) | `LicenseRef-AGPLNCA-1.2` | Network copyleft including a source offer for modified versions used over a network, plus NCA restrictions |
 
 Copy the chosen file to your project's LICENSE and replace the first
 copyright line with your own notice. Leave the FSF appendix intact.
 Do not apply these terms to third-party works without sufficient rights.
-Existing [AGPLNC-1.0](versions/AGPLNC-1.0/LICENSE) grants remain unchanged.
+Previously issued licenses remain unchanged and are available in Git history.
 The two files are alternatives for adoption, not a dual license for this repository.
 
 ## Shared restrictions
 
-[Sections 2 and 3](shared/NCA.txt) apply to both files.
+[Sections 2 and 3](NCA%20Terms/NCA.txt) apply to both files.
 
 - No Capture covers asymmetric restrictions on lawful research and selective
   access to frontier capabilities, subject to specific exceptions and a
   30-day correction period.
 - Anthropic and its controlled group are permanently excluded. Claude Code
   with another backend and Claude via another provider are both covered.
-- Current knowing users, subscribers and integrators are excluded even if
-  their use is unrelated to the project. Eligibility can return after all
-  such activity ends. Past use alone does not count.
+- Only the provider activities serving an Anthropic Product are excluded
+  on that basis. Knowingly using the product for one's own purposes is a
+  separate ground, even on unrelated projects, until that use ends.
+
+### Examples under sections 2(d) and 2(e)
+
+Assume no independent exclusion applies. These examples illustrate possible
+uses of multi-model platforms and do not classify any company as a whole.
+
+| Scenario | Result |
+| --- | --- |
+| Cursor or OpenRouter offers Claude alongside other models | Only the Claude offering and its operation are excluded |
+| Shared gateway processes a non-Anthropic model request | Eligible for that workload |
+| Provider forwards Claude calls solely for customers | Claude routing is excluded. Customer use is not attributed to the whole provider |
+| Customer has a paid plan but only uses other models | Eligible |
+| Customer knowingly uses Claude through either platform, even elsewhere | Excluded while that use continues |
+| Router selects Claude without the customer's knowledge | No user exclusion solely for that event. Processing the Work with Claude remains prohibited under 2(f) |
+| Provider separately uses Claude internally for its own development | Assess its own use under 2(e) |
 
 These provisions affect eligibility, including for network deployments.
 Review them with counsel before adoption. No enforceability or compatibility
@@ -41,8 +56,9 @@ python3 generate.py
 python3 generate.py --check
 ```
 
-Edit shared/NCA.txt once for both outputs. The AGPL-specific grant is in
-shared/agpl-grant.txt. Generation overwrites only MITNCA and AGPLNCA.
+Edit [NCA.txt](NCA%20Terms/NCA.txt) for both outputs. License-specific
+terms and insertion points live in [MITNCA.txt](NCA%20Terms/MITNCA.txt)
+and [AGPLNCA.txt](NCA%20Terms/AGPLNCA.txt). Generation overwrites only MITNCA and AGPLNCA.
 The check command never writes and exits nonzero for missing or stale files.
 
 ## Sources and credit

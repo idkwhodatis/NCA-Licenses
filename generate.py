@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 from pathlib import Path
+from string import Template
 
 ROOT = Path(__file__).resolve().parent
 DIGESTS = {
@@ -18,46 +19,23 @@ def source(name):
 
 
 def build():
-    shared = ROOT / "shared"
-    nca = (shared / "NCA.txt").read_text(encoding="utf-8").strip()
+    terms = ROOT / "NCA Terms"
+    nca = (terms / "NCA.txt").read_text(encoding="utf-8").strip()
     if not nca.startswith("2. ") or "\n3. " not in nca:
         raise SystemExit("Expected NCA sections 2 and 3")
-    grant = (shared / "agpl-grant.txt").read_text(encoding="utf-8").strip()
     mit = source("MIT")
     permission, disclaimer = mit[mit.index("Permission is hereby"):].split("\n\nTHE SOFTWARE")
     permission = permission.replace("any person obtaining", "any eligible recipient obtaining")
+
+    def render(name, **values):
+        template = (terms / (name + ".txt")).read_text(encoding="utf-8")
+        if template.count("$nca") != 1:
+            raise SystemExit(f"{name} must include shared terms exactly once")
+        return Template(template.rstrip("\n")).substitute(nca=nca, **values)
+
     return {
-        "MITNCA": f"""MIT-style + No Capture and No Anthropic License (MITNCA-1.0)
-SPDX-License-Identifier: LicenseRef-MITNCA-1.0
-
-Copyright (c) 2026 idkwhodatis
-
-1. LICENSE GRANT
-
-Only recipients who are not Excluded Parties are eligible. The Software
-includes the Work. All permissions below are subject to sections 2 and 3,
-which form part of this permission notice.
-
-{permission}
-
-{nca}
-
-4. WARRANTY AND LIABILITY
-
-THE SOFTWARE{disclaimer}""",
-        "AGPLNCA": f"""{grant}
-
-{nca}
-
-4. WARRANTY AND LIABILITY
-
-Base Terms sections 15 through 17 apply.
-
-END OF AGPLNCA-1.1 TERMS
-
-APPENDIX A: UNMODIFIED GNU AGPL-3.0 REFERENCE TEXT
-
-{source('AGPL-3.0')}""",
+        "MITNCA": render("MITNCA", permission=permission, disclaimer="THE SOFTWARE" + disclaimer),
+        "AGPLNCA": render("AGPLNCA", agpl=source("AGPL-3.0")),
     }
 
 
