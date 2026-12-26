@@ -1,0 +1,47 @@
+Library Copyleft + No Capture and No Anthropic License (LGPLNCA-1.0)
+SPDX-License-Identifier: LicenseRef-LGPLNCA-1.0
+
+Copyright (C) <year>  <name of author>
+
+1. LICENSE GRANT AND INCORPORATED TERMS
+
+$copyleft
+
+The Program is the Work, licensed here as the Library. Sections 0
+through 5 of GNU Lesser General Public License version 3 (Appendix B,
+the "Library Terms") supplement the Base Terms, subject to the following:
+
+* In the Library Terms, "this License" means LGPLNCA-1.0 and "GNU GPL"
+  refers to the Base Terms as incorporated here. The Library Terms
+  control the Base Terms where they differ. Sections 1 through 3 of
+  LGPLNCA-1.0 control both. The Library Terms form part of this grant
+  and cannot be stripped to change the license of the Library.
+* Library Terms section 2(a) applies to the modifications it describes.
+  The alternative in section 2(b) and the version choices in section 6
+  do not apply. No separate GNU license is offered.
+* Applications may use their own terms subject to Library Terms sections
+  3 and 4. For Combined Works, preserve the required modification and
+  reverse-engineering rights for eligible recipients. Provide materials
+  for relinking or use a suitable shared library mechanism as specified
+  in section 4(d), and provide Installation Information when required.
+  Section 5 applies to combined libraries. An independent Application
+  does not itself become the Library merely by linking.
+* Supply this entire License, including both unmodified appendices,
+  wherever copies of the licenses are required. No choice of terms
+  for an Application or Combined Work waives sections 2 and 3 of
+  LGPLNCA-1.0 for Covered Artifacts.
+
+$nca
+
+4. WARRANTY AND LIABILITY
+
+Base Terms sections 15 through 17 apply.
+
+END OF LGPLNCA-1.0 TERMS
+
+APPENDIX A: UNMODIFIED GNU GPL-3.0 REFERENCE TEXT
+
+$gpl
+APPENDIX B: UNMODIFIED GNU LGPL-3.0 REFERENCE TEXT
+
+$lgpl

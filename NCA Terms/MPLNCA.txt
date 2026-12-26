@@ -1,0 +1,41 @@
+File Copyleft + No Capture and No Anthropic License (MPLNCA-1.0)
+SPDX-License-Identifier: LicenseRef-MPLNCA-1.0
+
+Copyright (c) <year> <copyright holder>
+
+PART I. CONDITIONS ON ALL GRANTS
+
+1. SCOPE AND PRIORITY
+
+The Work is the Covered Software described in Part II, including the
+associated materials specified in Part I section 2(a). Part II grants
+rights only to recipients who are not Excluded Parties. Part I controls
+any conflict. References to numbered sections within Part II are local
+to Part II. This License includes both parts and Exhibit A.
+
+The choice of terms for an Executable Form or Larger Work does not
+displace Part I for Covered Artifacts. Independent material in separate
+files does not become Covered Software merely by inclusion in a Larger
+Work. This License authorizes no upgrade or alternative license for the
+Covered Software in Source Code Form.
+
+Part I section 3 governs exclusion and breach of Part I. Part II section
+5 governs termination for violations of Part II and patent litigation.
+Reinstatement under one part does not undo termination under the other.
+No survival provision grants rights to an Excluded Party.
+
+$nca
+
+PART II. FILE COPYLEFT TERMS
+
+$file_terms
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is governed by the File Copyleft + No Capture
+  and No Anthropic License (MPLNCA-1.0). See the accompanying LICENSE
+  file for the complete terms.
+
+This notice may be placed in the source file or in a LICENSE file in a
+relevant directory where a recipient would be likely to find it.

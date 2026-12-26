@@ -31,12 +31,14 @@ jobs:
           python3 generate.py --check
       - name: Commit changed licenses to the same branch
         run: |
-          git add -- MITNCA AGPLNCA
+          paths=$(python3 generate.py --list)
+          mapfile -t licenses <<< "$paths"
+          git add -- "${licenses[@]}"
           if git diff --cached --quiet; then
             echo "Licenses are up to date."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Regenerate NCA licenses' -- MITNCA AGPLNCA
+          git commit -m 'Regenerate NCA licenses' -- "${licenses[@]}"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

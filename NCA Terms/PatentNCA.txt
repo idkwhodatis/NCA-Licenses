@@ -1,0 +1,27 @@
+Patent Grant + No Capture and No Anthropic License (PatentNCA-1.0)
+SPDX-License-Identifier: LicenseRef-PatentNCA-1.0
+
+Copyright [yyyy] [name of copyright owner]
+
+PART I. CONDITIONS ON ALL GRANTS
+
+1. SCOPE AND PRIORITY
+
+Part II grants copyright and patent permissions only to recipients who
+are not Excluded Parties. All grants, including sublicenses, are subject
+to Part I sections 2 and 3 throughout their term. Part I controls any
+conflict. In particular, the irrevocability of the Part II grants does
+not prevent exclusion or termination under Part I. Reinstatement under
+Part I does not revive patent rights terminated under Part II section 3.
+
+References within Part II to numbered sections are local to Part II.
+The Work defined there includes the material described in Part I
+section 2(a). Additional terms for modifications or Derivative Works
+cannot displace Part I with respect to any Covered Artifact. Copies
+provided under Part II section 4 must include both parts of this License.
+
+$nca
+
+PART II. COPYRIGHT, PATENTS AND REDISTRIBUTION
+
+$patent_terms

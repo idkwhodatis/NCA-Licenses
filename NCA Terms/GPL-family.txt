@@ -1,0 +1,22 @@
+Subject to this License, the copyright holders grant rights in the
+licensed work (the "Work") only to persons and entities other than
+Excluded Parties. The operative sections 0 through 17 of GNU General
+Public License version 3, dated 29 June 2007 (the "Base Terms"), are
+incorporated as modified here. Appendix A supplies the unmodified
+reference text. Neither a reference text nor its example notices
+offer an independent grant under any GNU license.
+
+In the Base Terms, "this License" means $identifier. This document
+controls any conflict with the Base Terms. In particular:
+
+* All permissions, including automatic downstream grants under section
+  10 and patent rights under section 11, are subject to sections 2 and
+  3 of $identifier. No provision against further restrictions may
+  displace these conditions. They are integral to the grant and cannot
+  be removed under Base Terms section 7.
+* Each required copy of the license must contain this entire License
+  with all appendices. Modified versions of covered works must retain
+  these conditions. Independent works in an aggregate remain separate.
+* Base Terms sections 13 and 14 do not apply. No permission to combine
+  under a different copyleft license or to elect a different version
+  arises from those sections.

@@ -1,0 +1,19 @@
+Three-Clause + No Capture and No Anthropic License (BSDNCA-1.0)
+SPDX-License-Identifier: LicenseRef-BSDNCA-1.0
+
+Copyright (c) <year> <owner>.
+
+1. LICENSE GRANT
+
+The software is the Work. Only persons and entities other than Excluded
+Parties may exercise the permissions below. The following three conditions
+and sections 2 and 3 of this License apply together. Retain the complete
+License when satisfying the source and binary notice requirements.
+
+$conditions
+
+$nca
+
+4. WARRANTY AND LIABILITY
+
+$disclaimer

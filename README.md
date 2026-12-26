@@ -1,23 +1,35 @@
 # NCA Licenses
 
-Choose **one** standalone license for a project you have authority to license.
-Both are custom source-available licenses. Neither is OSI-approved, standard
-MIT, or GNU AGPL. The identifiers are local SPDX LicenseRefs.
+Choose **one** standalone file for a project you have authority to license.
+All seven are custom, source-available licenses with the same No Capture
+and No Anthropic restrictions. They are not OSI-approved or interchangeable
+with their upstream licenses. Identifiers are local SPDX LicenseRefs.
 
-| File | Identifier | Obligations for eligible recipients |
+## Choose a license
+
+| File | Identifier | What eligible recipients must consider |
 | --- | --- | --- |
-| [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.0` | MIT-style grant with notice retention and NCA restrictions |
-| [AGPLNCA](AGPLNCA) | `LicenseRef-AGPLNCA-1.0` | Network copyleft including a source offer for modified versions used over a network, plus NCA restrictions |
+| [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.0` | Keep the license and copyright notice. No source disclosure requirement. |
+| [BSDNCA](BSDNCA) | `LicenseRef-BSDNCA-1.0` | Preserve notices in source and binary distributions. No endorsement without written permission. |
+| [PatentNCA](PatentNCA) | `LicenseRef-PatentNCA-1.0` | Express contributor patent grant, patent litigation termination, change notices and applicable NOTICE obligations. |
+| [MPLNCA](MPLNCA) | `LicenseRef-MPLNCA-1.0` | Share covered files and modifications in source form when distributing. Independent files may use separate terms. |
+| [LGPLNCA](LGPLNCA) | `LicenseRef-LGPLNCA-1.0` | Library copyleft. Combined works must meet notice, modification and relinking or shared-library requirements. |
+| [GPLNCA](GPLNCA) | `LicenseRef-GPLNCA-1.0` | Strong copyleft for conveyed covered works, including corresponding source obligations for object code. |
+| [AGPLNCA](AGPLNCA) | `LicenseRef-AGPLNCA-1.0` | Network copyleft. Offer corresponding source to eligible users interacting remotely with a modified version. |
 
-Copy the chosen file to your project's LICENSE and replace the first
-copyright line with your own notice. Leave the FSF appendix intact.
-Do not apply these terms to third-party works without sufficient rights.
-Previously issued licenses remain unchanged and are available in Git history.
-The two files are alternatives for adoption, not a dual license for this repository.
+Copy the chosen file to your project's LICENSE. Fill in only the project
+copyright placeholders near the top. Keep all appendices intact. For
+MPLNCA, apply the Exhibit A notice as directed. For GNU-based variants,
+use the custom identifier above in your own notices. The sample notices
+in the reference appendices describe the upstream licenses.
+
+These files are alternatives for adoption. They do not jointly license
+this repository. Do not relicense third-party work without sufficient
+rights. Previously issued licenses remain unchanged in Git history.
 
 ## Shared restrictions
 
-[Sections 2 and 3](NCA%20Terms/NCA.txt) apply to both files.
+[Sections 2 and 3](NCA%20Terms/NCA.txt) apply to all seven files.
 
 - No Capture covers asymmetric restrictions on lawful research and selective
   access to frontier capabilities, subject to specific exceptions and a
@@ -49,38 +61,51 @@ with third-party copyleft terms is assumed.
 
 ## Regenerate
 
-Run with Python 3.8+ and no dependencies or network access.
+Use Python 3.8+ from the repository root. No network or third-party
+packages are required.
 
 ```sh
+python3 generate.py --list
 python3 generate.py
 python3 generate.py --check
 ```
 
-Edit [NCA.txt](NCA%20Terms/NCA.txt) for both outputs. License-specific
-terms and insertion points live in [MITNCA.txt](NCA%20Terms/MITNCA.txt)
-and [AGPLNCA.txt](NCA%20Terms/AGPLNCA.txt). Generation overwrites only MITNCA and AGPLNCA.
-The check command never writes and exits nonzero for missing or stale files.
+- `--list` prints the managed root filenames. Only the middle command writes.
+- Edit [NCA.txt](NCA%20Terms/NCA.txt) to update all seven licenses.
+  Each file has a matching template in [NCA Terms](NCA%20Terms/).
+  [GPL-family.txt](NCA%20Terms/GPL-family.txt) supplies common incorporation
+  terms for GPLNCA and LGPLNCA.
+- The generator checks SHA-256 pins and assembles every output before
+  writing. `--check` fails if any output is missing or differs byte for byte.
+- The [workflow](.github/workflows/licenses.yml) runs on branch pushes
+  affecting `NCA Terms/`, `Sources/`, the generator or the workflow itself.
+  It can also run manually on a branch. It reads the same list of outputs,
+  commits only changed license files and pushes to the originating branch.
+  The branch must allow writes by the Actions bot.
 
-On branch pushes touching `NCA Terms/`, `Sources/`, the generator or
-[the workflow](.github/workflows/licenses.yml), GitHub Actions regenerates
-both licenses and commits only changed outputs to the same branch. Manual
-runs are also available. The branch must allow the Actions bot to push.
-Source replacements must include updated SHA-256 pins in generate.py in
-the same push. A mismatch fails the build before either output is written.
+## Sources and adaptations
 
-## Sources and credit
+[Sources](Sources/) contains the upstream texts used for offline generation.
+Verify replacements against the publisher, keep LF endings and update the
+matching digest in [generate.py](generate.py) in the same push. Review the
+resulting diff before publishing. Use new identifiers for future revisions.
 
-- [MIT](https://opensource.org/license/mit) via the [SPDX MIT text](https://github.com/spdx/license-list-data/blob/main/text/MIT.txt)
-  in Sources/MIT.txt. The generator qualifies the grant and preserves the disclaimer.
-- [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.txt) in Sources/AGPL-3.0.txt,
-  carried forward verbatim from the AGPLNC-1.0 appendix. The custom grant
-  incorporates specified terms with modifications. The appendix supplies
-  reference text and does not independently license the project.
+| Snapshot | Upstream and treatment |
+| --- | --- |
+| [MIT](Sources/MIT.txt) | [MIT](https://opensource.org/license/mit) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MIT.txt). Qualifies the grant and keeps the disclaimer. |
+| [BSD-3-Clause](Sources/BSD-3-Clause.txt) | [Three-clause BSD](https://opensource.org/license/bsd-3-clause) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/BSD-3-Clause.txt). Keeps all three conditions and the disclaimer. |
+| [Apache-2.0](Sources/Apache-2.0.txt) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/Apache-2.0.txt). PatentNCA uses adapted sections 1–9 with a new definition of License and no upstream boilerplate. See the [ASF naming guidance](https://www.apache.org/foundation/license-faq#mod-license). |
+| [MPL-2.0](Sources/MPL-2.0.txt) | [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MPL-2.0.txt). Under section 10.3, the variant is renamed. It replaces the exhibits, separates termination rules and removes steward, version and secondary-license provisions. |
+| [GPL-3.0](Sources/GPL-3.0.txt) | [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) via [GCC COPYING3](https://github.com/gcc-mirror/gcc/blob/master/COPYING3). GPLNCA and LGPLNCA incorporate specified terms and include the unmodified reference in Appendix A. |
+| [LGPL-3.0](Sources/LGPL-3.0.txt) | [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html) via [GCC COPYING3.LIB](https://github.com/gcc-mirror/gcc/blob/master/COPYING3.LIB). LGPLNCA adds library permissions and Appendix B, without the section 2(b) alternative or section 6 version choices. |
+| [AGPL-3.0](Sources/AGPL-3.0.txt) | [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) carried forward verbatim from the AGPLNC-1.0 appendix. AGPLNCA retains the network source offer. |
+
+The GNU reference appendices are included for reading the incorporated
+terms. They do not independently grant rights under a GNU license.
+
+## Credits
+
 - Thanks to The Shop for [MITNC 1.0 and 1.1](https://github.com/the-shop/mitnc/tree/v1.1)
   and to [Aurora](https://github.com/abhigyan-chatterjee/aurora/blob/80a71fe5333d48178c73c67587cf8967cf31b5ef/LICENSE)
   for the named-exclusion example. NCA uses independently worded restrictions
   and adds current-user exclusion.
-
-Source snapshots use LF endings. Verify any replacement against its publisher,
-review the generated changes, and update the SHA-256 pins in generate.py.
-Freeze published versions before changing terms and assign new identifiers.

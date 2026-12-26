@@ -1,13 +1,19 @@
-"""Build both standalone licenses from pinned, offline source texts."""
+"""Build standalone licenses from pinned, offline source texts."""
 import argparse
 import hashlib
 from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parent
+TERMS = ROOT / "NCA Terms"
 DIGESTS = {
-    "MIT": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
     "AGPL-3.0": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "Apache-2.0": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+    "BSD-3-Clause": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+    "GPL-3.0": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "LGPL-3.0": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+    "MIT": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+    "MPL-2.0": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
 }
 
 
@@ -18,33 +24,82 @@ def source(name):
     return data.decode("utf-8")
 
 
+def template(name):
+    return Template((TERMS / (name + ".txt")).read_text(encoding="utf-8").rstrip("\n"))
+
+
+def replace_section(text, start, end, replacement):
+    """Leave the end marker in place, failing if a source boundary changes."""
+    left = text.index(start)
+    right = text.index(end, left + len(start))
+    return text[:left] + replacement + text[right:]
+
+
+def file_terms(mpl):
+    # Preserve internal section numbering, but remove alternate licensing,
+    # future-version permissions, the upstream steward and original exhibits.
+    body = mpl[mpl.index("1. Definitions"):mpl.index("10. Versions of the License")]
+    for start, end in [("1.5.", "1.6."), ("1.12.", "1.13."), ("2.4.", "2.5.")]:
+        body = replace_section(body, "\n" + start, "\n" + end, f"\n{start} [Reserved]\n")
+    body = replace_section(body, " If the Larger Work is a combination", "\n3.4. Notices", "\n")
+    body = body.replace("if You fail to comply with any of its terms.",
+                        "if You fail to comply with Part II.")
+    return body.rstrip()
+
+
+def patent_terms(apache):
+    # The original name, application instructions and boilerplate do not
+    # apply to a custom grant. Part II must refer to the whole license.
+    body = apache[apache.index("1. Definitions."):apache.index("END OF TERMS AND CONDITIONS")]
+    return replace_section(body, '"License" shall mean', '\n\n"Licensor"',
+                           '"License" shall mean Parts I and II of PatentNCA-1.0.').rstrip()
+
+
 def build():
-    terms = ROOT / "NCA Terms"
-    nca = (terms / "NCA.txt").read_text(encoding="utf-8").strip()
+    nca = (TERMS / "NCA.txt").read_text(encoding="utf-8").strip()
     if not nca.startswith("2. ") or "\n3. " not in nca:
         raise SystemExit("Expected NCA sections 2 and 3")
     mit = source("MIT")
     permission, disclaimer = mit[mit.index("Permission is hereby"):].split("\n\nTHE SOFTWARE")
     permission = permission.replace("any person obtaining", "any eligible recipient obtaining")
+    bsd = source("BSD-3-Clause")
+    conditions, warranty = bsd[bsd.index("Redistribution and use"):].split("\n\nTHIS SOFTWARE")
+    gpl = source("GPL-3.0")
+    family = template("GPL-family")
 
     def render(name, **values):
-        template = (terms / (name + ".txt")).read_text(encoding="utf-8")
-        if template.count("$nca") != 1:
-            raise SystemExit(f"{name} must include shared terms exactly once")
-        return Template(template.rstrip("\n")).substitute(nca=nca, **values)
+        identifier = name + "-1.0"
+        text = template(name).substitute(nca=nca, **values)
+        if text.count(nca) != 1 or not all(text.count(x) == 1 for x in values.values()):
+            raise SystemExit(f"{name} must include each required component exactly once")
+        if f"SPDX-License-Identifier: LicenseRef-{identifier}\n" not in text:
+            raise SystemExit(f"Unexpected license identifier in {name}")
+        return text.rstrip("\n") + "\n"
 
     return {
         "MITNCA": render("MITNCA", permission=permission, disclaimer="THE SOFTWARE" + disclaimer),
+        "BSDNCA": render("BSDNCA", conditions=conditions, disclaimer="THIS SOFTWARE" + warranty),
+        "PatentNCA": render("PatentNCA", patent_terms=patent_terms(source("Apache-2.0"))),
+        "MPLNCA": render("MPLNCA", file_terms=file_terms(source("MPL-2.0"))),
+        "LGPLNCA": render("LGPLNCA", copyleft=family.substitute(identifier="LGPLNCA-1.0"),
+                          gpl=gpl, lgpl=source("LGPL-3.0")),
+        "GPLNCA": render("GPLNCA", copyleft=family.substitute(identifier="GPLNCA-1.0"), gpl=gpl),
         "AGPLNCA": render("AGPLNCA", agpl=source("AGPL-3.0")),
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail on missing or stale outputs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="print managed paths without writing")
+    mode.add_argument("--check", action="store_true", help="fail on missing or stale outputs")
     args = parser.parse_args()
+    outputs = build()
+    if args.list:
+        print(*outputs, sep="\n")
+        return
     stale = []
-    for name, content in build().items():
+    for name, content in outputs.items():
         path = ROOT / name
         data = content.encode("utf-8")
         if args.check:

@@ -1,0 +1,26 @@
+Strong Copyleft + No Capture and No Anthropic License (GPLNCA-1.0)
+SPDX-License-Identifier: LicenseRef-GPLNCA-1.0
+
+Copyright (C) <year>  <name of author>
+
+1. LICENSE GRANT AND INCORPORATED TERMS
+
+$copyleft
+
+The Program is the Work. Conveying a covered work, including a modified
+version, requires compliance with Base Terms sections 4 through 6,
+including licensing the entire covered work under this License when
+section 5 applies and providing Corresponding Source as section 6
+requires. No network source-offer obligation is added.
+
+$nca
+
+4. WARRANTY AND LIABILITY
+
+Base Terms sections 15 through 17 apply.
+
+END OF GPLNCA-1.0 TERMS
+
+APPENDIX A: UNMODIFIED GNU GPL-3.0 REFERENCE TEXT
+
+$gpl
