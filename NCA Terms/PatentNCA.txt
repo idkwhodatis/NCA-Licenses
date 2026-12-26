@@ -3,6 +3,11 @@ SPDX-License-Identifier: LicenseRef-PatentNCA-1.0
 
 Copyright [yyyy] [name of copyright owner]
 
+This license differs from the Apache License, Version 2.0, by adding
+the No Capture and No Anthropic restrictions in Part I. This is not
+the Apache License, Version 2.0, and it is not affiliated with or
+endorsed by the Apache Software Foundation.
+
 PART I. CONDITIONS ON ALL GRANTS
 
 1. SCOPE AND PRIORITY
