@@ -12,7 +12,7 @@ DIGESTS = {
 
 
 def source(name):
-    data = (ROOT / "sources" / (name + ".txt")).read_bytes()
+    data = (ROOT / "Sources" / (name + ".txt")).read_bytes()
     if hashlib.sha256(data).hexdigest() != DIGESTS[name]:
         raise SystemExit(f"Unexpected {name} source. Verify against upstream before updating.")
     return data.decode("utf-8")

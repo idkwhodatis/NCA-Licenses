@@ -1,4 +1,4 @@
-/sources/*.txt text eol=lf
+/Sources/*.txt text eol=lf
 "/NCA Terms/*.txt" text eol=lf
 /MITNCA text eol=lf
 /AGPLNCA text eol=lf
