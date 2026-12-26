@@ -1,118 +1,63 @@
-# Network Copyleft + NO CLAUDE License (`AGPLNC-1.0`)
+# NCA Licenses
 
-[![License: AGPLNC-1.0](https://img.shields.io/badge/License-AGPLNC--1.0-red.svg)](LICENSE)
+Choose **one** standalone license for a project you have authority to license.
+Both are custom source-available licenses. Neither is OSI-approved, standard
+MIT, or GNU AGPL. The identifiers are local SPDX LicenseRefs.
 
-AGPL-style network copyleft for eligible users, with an explicit exclusion of Anthropic, PBC.
+| File | Identifier | Obligations for eligible recipients |
+| --- | --- | --- |
+| [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.0` | MIT-style grant with notice retention and NCA restrictions |
+| [AGPLNCA](AGPLNCA) | `LicenseRef-AGPLNCA-1.1` | Network copyleft including a source offer for modified versions used over a network, plus NCA restrictions |
 
-`AGPLNC-1.0` is a custom **source-available** license inspired by [MITNC-1.0](https://github.com/the-shop/mitnc) and the network copyleft obligations of AGPL-3.0. It is a distinct license, not an official GNU license or a recognized SPDX-listed license.
+Copy the chosen file to your project's LICENSE and replace the first
+copyright line with your own notice. Leave the FSF appendix intact.
+Do not apply these terms to third-party works without sufficient rights.
+Existing [AGPLNC-1.0](versions/AGPLNC-1.0/LICENSE) grants remain unchanged.
+The two files are alternatives for adoption, not a dual license for this repository.
 
-## Why this exists
+## Shared restrictions
 
-On December 18, 2026, Anthropic [announced new limits on Claude's AI research capabilities](https://www.anthropic.com/news/expanding-safeguards-ai-research), including restrictions on LLM pretraining research in its next Opus model while preserving different capabilities for internal models.
+[Sections 2 and 3](shared/NCA.txt) apply to both files.
 
-Like MITNC, this project responds by offering authors a license option that reserves rights against Anthropic. Unlike MITNC, it also retains copyleft requirements when covered code is modified and distributed or made available over a network.
+- No Capture covers asymmetric restrictions on lawful research and selective
+  access to frontier capabilities, subject to specific exceptions and a
+  30-day correction period.
+- Anthropic and its controlled group are permanently excluded. Claude Code
+  with another backend and Claude via another provider are both covered.
+- Current knowing users, subscribers and integrators are excluded even if
+  their use is unrelated to the project. Eligibility can return after all
+  such activity ends. Past use alone does not count.
 
-## What it covers
+These provisions affect eligibility, including for network deployments.
+Review them with counsel before adoption. No enforceability or compatibility
+with third-party copyleft terms is assumed.
 
-| | AGPL-3.0 | MITNC-1.0 | AGPLNC-1.0 |
-| --- | --- | --- | --- |
-| Eligible users can modify and distribute | Yes | Yes | Yes |
-| Same-license copyleft for covered derivatives | Yes | No | Yes |
-| Source offer for modified network services | Yes | No | Yes |
-| Explicit exclusion of Anthropic | No | Yes | Yes |
-| OSI-approved open source | Yes | No | No |
+## Regenerate
 
-The [license](LICENSE) defines the excluded entities, people acting on their behalf, and their systems and services. Independent developers are not excluded merely because they use a particular tool. However, this license does not authorize sending the covered work to an excluded party for processing, training, evaluation or retention. Public hosting itself is not a violation.
-
-## How to apply it to your project
-
-### 1. Copy the license
-
-Copy [`LICENSE`](LICENSE) into your project root. Appendix A reproduces the original AGPL verbatim. Its operative terms are incorporated as described in AGPLNC-1.0, not offered as an alternative license.
-
-Replace the copyright line in `LICENSE` with your own year and name. Preserve the reference text as-is.
-
-For example, after reviewing the license, for a new project **without existing license files** (change `YOUR NAME` first):
+Run with Python 3.8+ and no dependencies or network access.
 
 ```sh
-set -eu
-if [ -e LICENSE ] || [ -e AGPL-3.0.txt ]; then
-  echo "Existing license files: review before changing them." >&2
-  exit 1
-fi
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
-base=https://raw.githubusercontent.com/idkwhodatis/AGPLNC-1.0/master
-curl -fsSL "$base/LICENSE" -o "$tmp/LICENSE"
-python3 - "$tmp/LICENSE" "YOUR NAME" "$(date +%Y)" <<'PY'
-from pathlib import Path
-import sys
-p = Path(sys.argv[1])
-text = p.read_text()
-old = "Copyright (c) 2026 idkwhodatis"
-assert text.count(old) == 1
-p.write_text(text.replace(old, f"Copyright (c) {sys.argv[3]} {sys.argv[2]}", 1))
-PY
-cp -n "$tmp/LICENSE" LICENSE
+python3 generate.py
+python3 generate.py --check
 ```
 
-Do not blindly replace an existing license. Make sure you have the right to relicense every part of the work.
+Edit shared/NCA.txt once for both outputs. The AGPL-specific grant is in
+shared/agpl-grant.txt. Generation overwrites only MITNCA and AGPLNCA.
+The check command never writes and exits nonzero for missing or stale files.
 
-### 2. Update package metadata
+## Sources and credit
 
-Use the custom SPDX expression `LicenseRef-AGPLNC-1.0` where custom LicenseRef values are supported. It is not `AGPL-3.0-only` or `AGPL-3.0-or-later`.
+- [MIT](https://opensource.org/license/mit) via the [SPDX MIT text](https://github.com/spdx/license-list-data/blob/main/text/MIT.txt)
+  in sources/MIT.txt. The generator qualifies the grant and preserves the disclaimer.
+- [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.txt) in sources/AGPL-3.0.txt,
+  carried forward verbatim from the AGPLNC-1.0 appendix. The custom grant
+  incorporates specified terms with modifications. The appendix supplies
+  reference text and does not independently license the project.
+- Thanks to The Shop for [MITNC 1.0 and 1.1](https://github.com/the-shop/mitnc/tree/v1.1)
+  and to [Aurora](https://github.com/abhigyan-chatterjee/aurora/blob/80a71fe5333d48178c73c67587cf8967cf31b5ef/LICENSE)
+  for the named-exclusion example. NCA uses independently worded restrictions
+  and adds current-user exclusion.
 
-- **npm** (`package.json`): `"license": "SEE LICENSE IN LICENSE"`
-- **Rust** (`Cargo.toml`): `license-file = "LICENSE"` (remove a competing `license` key).
-- **Python** (`pyproject.toml`, where PEP 639 is supported):
-
-  ```toml
-  [project]
-  license = "LicenseRef-AGPLNC-1.0"
-  license-files = ["LICENSE"]
-  ```
-
-Optional file header:
-
-```text
-Copyright (c) <year> <copyright holder>
-SPDX-License-Identifier: LicenseRef-AGPLNC-1.0
-```
-
-### 3. Add a badge (optional)
-
-```markdown
-[![License: AGPLNC-1.0](https://img.shields.io/badge/License-AGPLNC--1.0-red.svg)](LICENSE)
-```
-
-### 4. Opt out of Anthropic crawling (optional)
-
-On a site you control, add the relevant directives to the root `robots.txt` of each host:
-
-```text
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-User
-Disallow: /
-
-User-agent: Claude-SearchBot
-Disallow: /
-```
-
-See [Anthropic's crawler documentation](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler). Robots directives are a signal, not an access-control mechanism. A robots.txt file inside your GitHub repository does not control GitHub's root robots.txt.
-
-## Important notes
-
-- **Not AGPL-3.0-compatible or OSI-approved.** The exclusion is intentionally more restrictive, including under [OSD criterion 5](https://opensource.org/osd). Ordinary AGPL sections 7 and 10 do not permit downstream restrictions of this kind; therefore this is an independent custom license, with its own controlling terms. Do not represent it as ordinary AGPL or combine incompatible third-party copyleft work without permission.
-- **Existing grants remain valid.** Apply it only to work you own or may relicense. Releasing a new version under AGPLNC does not retroactively revoke rights granted under earlier licenses. Preserve required third-party notices.
-- **Not a technical ban.** Licensing reserves rights; it cannot ensure that a crawler never accesses public code or that a legal exception never applies.
-- **Draft license, not legal advice.** This template has not been reviewed by legal counsel. Enforceability depends on the facts and jurisdiction. Obtain legal review before adopting it for consequential projects.
-
-## Credits
-
-Inspired by [MIT + NO CLAUDE (MITNC-1.0)](https://github.com/the-shop/mitnc) by The Shop. AGPLNC adapts the idea of an Anthropic exclusion to a network-copyleft licensing model.
-
-## License
-
-The original materials in this repository use [AGPLNC-1.0](LICENSE). The unaltered AGPL-3.0 reference text in Appendix A retains its original notice and is reproduced under its verbatim-copy permission.
+Source snapshots use LF endings. Verify any replacement against its publisher,
+review the generated changes, and update the SHA-256 pins in generate.py.
+Freeze published versions before changing terms and assign new identifiers.

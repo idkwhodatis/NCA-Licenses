@@ -1,0 +1,4 @@
+/sources/*.txt text eol=lf
+/shared/*.txt text eol=lf
+/MITNCA text eol=lf
+/AGPLNCA text eol=lf

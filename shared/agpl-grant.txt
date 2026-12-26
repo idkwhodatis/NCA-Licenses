@@ -1,0 +1,40 @@
+Network Copyleft + No Capture and No Anthropic License (AGPLNCA-1.1)
+SPDX-License-Identifier: LicenseRef-AGPLNCA-1.1
+
+Copyright (c) 2026 idkwhodatis
+
+1. LICENSE GRANT AND INCORPORATED TERMS
+
+Subject to this License, the copyright holders grant rights in the
+copyrightable work identified as being licensed under this License (the
+"Work") to persons and entities other than Excluded Parties.
+
+The operative terms numbered 0 through 17 in version 3 of the GNU Affero
+General Public License, dated 19 November 2007 (the "Base Terms"), are
+incorporated into this License, subject to the modifications below.
+The unmodified reference text is reproduced in Appendix A and is available
+at https://www.gnu.org/licenses/agpl-3.0.html.
+
+The Base Terms are incorporated as contractual terms, not as an
+independent grant under that license. In the incorporated terms, "this
+License" refers to AGPLNCA-1.1, and "Program" refers to the Work.
+In case of conflict between the Base Terms and this document, this
+document controls. In particular:
+
+* The permissions, including the patent license in Base Terms section 11,
+  and the automatic downstream grants in section 10, apply only to
+  eligible recipients and remain subject to sections 2 and 3 of this document.
+* The exclusion in sections 2 and 3 is integral to the grant, is not an
+  optional additional term under Base Terms section 7, and may not be
+  removed, waived or circumvented by a downstream recipient.
+* The source-distribution and same-license obligations in Base Terms
+  sections 4 through 6 remain in force. Distribution must include this
+  License in full, including the unaltered text in Appendix A. Downstream covered works
+  must retain the exclusion and this License in full.
+* The network source-offer obligation in the first paragraph of Base
+  Terms section 13 remains in force for eligible remote users of
+  modified versions. The separate permission in the second paragraph
+  of that section to combine with a work under GNU GPL version 3 does
+  not apply under this License.
+* Base Terms section 14 does not apply. No later version or alternative
+  license is available by default.
