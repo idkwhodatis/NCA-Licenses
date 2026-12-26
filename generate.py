@@ -52,7 +52,7 @@ def patent_terms(apache):
     # apply to a custom grant. Part II must refer to the whole license.
     body = apache[apache.index("1. Definitions."):apache.index("END OF TERMS AND CONDITIONS")]
     return replace_section(body, '"License" shall mean', '\n\n"Licensor"',
-                           '"License" shall mean Parts I and II of PatentNCA-1.0.').rstrip()
+                           '"License" shall mean Parts I and II of APCNCA-1.0.').rstrip()
 
 
 def build():
@@ -79,7 +79,7 @@ def build():
     return {
         "MITNCA": render("MITNCA", permission=permission, disclaimer="THE SOFTWARE" + disclaimer),
         "BSDNCA": render("BSDNCA", conditions=conditions, disclaimer="THIS SOFTWARE" + warranty),
-        "PatentNCA": render("PatentNCA", patent_terms=patent_terms(source("Apache-2.0"))),
+        "APCNCA": render("APCNCA", patent_terms=patent_terms(source("Apache-2.0"))),
         "MPLNCA": render("MPLNCA", file_terms=file_terms(source("MPL-2.0"))),
         "LGPLNCA": render("LGPLNCA", copyleft=family.substitute(identifier="LGPLNCA-1.0"),
                           gpl=gpl, lgpl=source("LGPL-3.0")),

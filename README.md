@@ -11,7 +11,7 @@ with their upstream licenses. Identifiers are local SPDX LicenseRefs.
 | --- | --- | --- |
 | [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.0` | Keep the license and copyright notice. No source disclosure requirement. |
 | [BSDNCA](BSDNCA) | `LicenseRef-BSDNCA-1.0` | Preserve notices in source and binary distributions. No endorsement without written permission. |
-| [PatentNCA](PatentNCA) | `LicenseRef-PatentNCA-1.0` | Express contributor patent grant, patent litigation termination, change notices and applicable NOTICE obligations. |
+| [APCNCA](APCNCA) | `LicenseRef-APCNCA-1.0` | Express contributor patent grant, patent litigation termination, change notices and applicable NOTICE obligations. |
 | [MPLNCA](MPLNCA) | `LicenseRef-MPLNCA-1.0` | Share covered files and modifications in source form when distributing. Independent files may use separate terms. |
 | [LGPLNCA](LGPLNCA) | `LicenseRef-LGPLNCA-1.0` | Library copyleft. Combined works must meet notice, modification and relinking or shared-library requirements. |
 | [GPLNCA](GPLNCA) | `LicenseRef-GPLNCA-1.0` | Strong copyleft for conveyed covered works, including corresponding source obligations for object code. |
@@ -94,7 +94,7 @@ resulting diff before publishing. Use new identifiers for future revisions.
 | --- | --- |
 | [MIT](Sources/MIT.txt) | [MIT](https://opensource.org/license/mit) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MIT.txt). Qualifies the grant and keeps the disclaimer. |
 | [BSD-3-Clause](Sources/BSD-3-Clause.txt) | [Three-clause BSD](https://opensource.org/license/bsd-3-clause) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/BSD-3-Clause.txt). Keeps all three conditions and the disclaimer. |
-| [Apache-2.0](Sources/Apache-2.0.txt) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/Apache-2.0.txt). PatentNCA uses adapted sections 1–9 with a new definition of License and no upstream boilerplate. See the [ASF naming guidance](https://www.apache.org/foundation/license-faq#mod-license). |
+| [Apache-2.0](Sources/Apache-2.0.txt) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/Apache-2.0.txt). APCNCA (Advanced Permissive & Contribution) uses adapted sections 1–9 with a new definition of License and no upstream boilerplate. See the [ASF naming guidance](https://www.apache.org/foundation/license-faq#mod-license). |
 | [MPL-2.0](Sources/MPL-2.0.txt) | [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MPL-2.0.txt). Under section 10.3, the variant is renamed. It replaces the exhibits, separates termination rules and removes steward, version and secondary-license provisions. |
 | [GPL-3.0](Sources/GPL-3.0.txt) | [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) via [GCC COPYING3](https://github.com/gcc-mirror/gcc/blob/master/COPYING3). GPLNCA and LGPLNCA incorporate specified terms and include the unmodified reference in Appendix A. |
 | [LGPL-3.0](Sources/LGPL-3.0.txt) | [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html) via [GCC COPYING3.LIB](https://github.com/gcc-mirror/gcc/blob/master/COPYING3.LIB). LGPLNCA adds library permissions and Appendix B, without the section 2(b) alternative or section 6 version choices. |

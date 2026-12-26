@@ -1,5 +1,5 @@
-Patent Grant + No Capture and No Anthropic License (PatentNCA-1.0)
-SPDX-License-Identifier: LicenseRef-PatentNCA-1.0
+Advanced Permissive & Contribution + No Capture and No Anthropic License (APCNCA-1.0)
+SPDX-License-Identifier: LicenseRef-APCNCA-1.0
 
 Copyright [yyyy] [name of copyright owner]
 
