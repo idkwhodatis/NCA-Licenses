@@ -243,6 +243,7 @@
     copyLicense: '复制 LICENSE',
     downloadLicense: '下载 LICENSE',
     copyExhibitA: '复制 Exhibit A',
+    copyAgentPrompt: '复制 Agent 提示词',
     retry: '重试',
     openGithub: '在 GitHub 查看',
     loadingText: '正在获取官方许可证明文...',

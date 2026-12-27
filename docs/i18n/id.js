@@ -243,6 +243,7 @@
     copyLicense: 'Salin LICENSE',
     downloadLicense: 'Unduh LICENSE',
     copyExhibitA: 'Salin Exhibit A',
+    copyAgentPrompt: 'Salin Prompt Agen',
     retry: 'Coba lagi',
     openGithub: 'Lihat di GitHub',
     loadingText: 'Mengambil teks lisensi resmi...',

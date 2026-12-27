@@ -243,6 +243,7 @@
     copyLicense: 'Sao chép LICENSE',
     downloadLicense: 'Tải LICENSE',
     copyExhibitA: 'Sao chép Exhibit A',
+    copyAgentPrompt: 'Sao chép prompt cho agent',
     retry: 'Thử lại',
     openGithub: 'Xem trên GitHub',
     loadingText: 'Đang tải văn bản giấy phép chính thức...',

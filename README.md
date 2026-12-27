@@ -59,8 +59,13 @@ uses of multi-model platforms and do not classify any company as a whole.
 | Provider separately uses Claude internally for its own development | Assess its own use under 2(e) |
 
 These provisions affect eligibility, including for network deployments.
-Review them with counsel before adoption. No enforceability or compatibility
-with third-party copyleft terms is assumed.
+Under section 2(f), repositories adopting these licenses must not be
+processed with Anthropic Products (including Claude or Claude Code),
+even for transient inference or caching. Review these terms with counsel
+before adoption. No enforceability or compatibility with third-party
+copyleft terms is assumed. See [AGENTS.md](AGENTS.md) for concise
+instructions on maintaining this repository or applying a license to
+another project.
 
 ## Regenerate
 
@@ -97,8 +102,8 @@ resulting diff before publishing. Use new identifiers for future revisions.
 | --- | --- |
 | [MIT](Sources/MIT.txt) | [MIT](https://opensource.org/license/mit) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MIT.txt). Qualifies the grant and keeps the disclaimer. |
 | [BSD-3-Clause](Sources/BSD-3-Clause.txt) | [Three-clause BSD](https://opensource.org/license/bsd-3-clause) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/BSD-3-Clause.txt). Keeps all three conditions and the disclaimer. |
-| [Apache-2.0](Sources/Apache-2.0.txt) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/Apache-2.0.txt). APCNCA (Advanced Permissive & Contribution) uses adapted sections 1–9 with a new definition of License and no upstream boilerplate. See the [ASF naming guidance](https://www.apache.org/foundation/license-faq#mod-license). |
-| [MPL-2.0](Sources/MPL-2.0.txt) | [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MPL-2.0.txt). Under section 10.3, the variant is renamed. It replaces the exhibits, separates termination rules and removes steward, version and secondary-license provisions. |
+| [Apache-2.0](Sources/Apache-2.0.txt) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/Apache-2.0.txt). APCNCA (Advanced Permissive & Contribution) uses adapted sections 1–9 with a new definition of License, aligned control wording, no stripped-appendix reference and no upstream boilerplate. See the [ASF naming guidance](https://www.apache.org/foundation/license-faq#mod-license). |
+| [MPL-2.0](Sources/MPL-2.0.txt) | [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/) via [SPDX](https://github.com/spdx/license-list-data/blob/main/text/MPL-2.0.txt). Under section 10.3, the variant is renamed. It replaces the exhibits, separates termination rules, aligns control wording and removes steward, version, secondary-license and asymmetric sections 8–9 provisions. |
 | [GPL-3.0](Sources/GPL-3.0.txt) | [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) via [GCC COPYING3](https://github.com/gcc-mirror/gcc/blob/master/COPYING3). GPLNCA and LGPLNCA incorporate specified terms and include the unmodified reference in Appendix A. |
 | [LGPL-3.0](Sources/LGPL-3.0.txt) | [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html) via [GCC COPYING3.LIB](https://github.com/gcc-mirror/gcc/blob/master/COPYING3.LIB). LGPLNCA adds library permissions and Appendix B, without the section 2(b) alternative or section 6 version choices. |
 | [AGPL-3.0](Sources/AGPL-3.0.txt) | [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) carried forward verbatim from the AGPLNC-1.0 appendix. AGPLNCA retains the network source offer. |

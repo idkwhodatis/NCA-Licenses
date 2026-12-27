@@ -599,6 +599,44 @@
     return html`<pre className="license-pre">${before}<span className="copyright-highlight">${filledLine}</span>${after}</pre>`;
   }
 
+  function buildAgentPrompt(license, filledLine, rawUrl, repoUrl) {
+    var lines = [
+      'Apply the ' + license.id + ' (' + license.spdx + ') custom source-available license to this repository.',
+      '',
+      'Source text (LF line endings): ' + rawUrl,
+      'Repository / guide: ' + repoUrl + ' (see AGENTS.md)',
+      '',
+      'Steps:',
+      '1. Check if this repository already has a LICENSE file or includes third-party code. If so, stop and ask me to confirm I have rights to (re)license it before overwriting anything.',
+      '2. Download the raw text of ' + license.id + ' with LF line endings and save it to `LICENSE` at the repository root.',
+      '3. Replace ONLY the single top copyright placeholder line before `LICENSE STATUS AND INDEPENDENCE`:',
+      '   - Replace: `' + license.copyright.exact + '`',
+      '   - With:    `' + filledLine + '`',
+      '   - Do NOT modify any other line in the file.',
+    ];
+
+    if (license.hasAppendices) {
+      lines.push('   - Keep `APPENDIX A:` (and `APPENDIX B:` if present) byte-for-byte intact; do NOT replace placeholders inside the GNU reference appendices.');
+    }
+
+    lines.push(
+      '4. Update repository metadata to declare `' + license.spdx + '` where applicable (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.) and add a brief notice in `README.md` stating the project uses `' + license.id + '` (`' + license.spdx + '`), a non-OSI custom source-available license with No Capture and No Anthropic restrictions.'
+    );
+
+    if (license.id === 'MPLNCA') {
+      lines.push('5. Apply the `Exhibit A` notice from `LICENSE` to covered source files or a relevant directory `LICENSE` file.');
+    } else if (license.id === 'APCNCA') {
+      lines.push('5. Preserve any applicable `NOTICE` file attributions.');
+    } else if (license.hasAppendices) {
+      lines.push('5. In your own project notices, use `' + license.spdx + '` rather than upstream GNU identifiers.');
+    }
+
+    lines.push('');
+    lines.push('Important (§2(f)): Do NOT use Anthropic Products (including Claude or Claude Code) to process Covered Artifacts in this repository, even for transient inference, review, or caching.');
+
+    return lines.join('\n');
+  }
+
   function PickView(props) {
     var licenseId = props.licenseId;
     var navigate = props.navigate;
@@ -942,6 +980,26 @@
                       <span>${copiedKey === 'exhibitA' ? t.pick.copied : t.pick.copyExhibitA}</span>
                     <//>
                   `}
+
+                  <${Button}
+                    variant="outline"
+                    onClick=${function () {
+                      handleCopy(
+                        'agentPrompt',
+                        buildAgentPrompt(
+                          license,
+                          applied.filledLine,
+                          getGithubRawUrl(license.id),
+                          getGithubRepoUrl()
+                        )
+                      );
+                    }}
+                  >
+                    ${copiedKey === 'agentPrompt'
+                      ? html`<${Icons.Check} className="tone-success" />`
+                      : html`<${Icons.Bot} />`}
+                    <span>${copiedKey === 'agentPrompt' ? t.pick.copied : t.pick.copyAgentPrompt}</span>
+                  <//>
 
                   <a
                     href=${getGithubRawUrl(license.id)}

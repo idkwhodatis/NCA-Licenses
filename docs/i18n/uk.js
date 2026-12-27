@@ -243,6 +243,7 @@
     copyLicense: 'Копіювати LICENSE',
     downloadLicense: 'Завантажити LICENSE',
     copyExhibitA: 'Копіювати Exhibit A',
+    copyAgentPrompt: 'Копіювати промпт агента',
     retry: 'Повторити',
     openGithub: 'Переглянути на GitHub',
     loadingText: 'Завантаження офіційного тексту ліцензії...',

@@ -243,6 +243,7 @@
     copyLicense: 'LICENSE Kopyala',
     downloadLicense: 'LICENSE İndir',
     copyExhibitA: 'Exhibit A Kopyala',
+    copyAgentPrompt: 'Ajan istemini kopyala',
     retry: 'Tekrar dene',
     openGithub: 'GitHub’da görüntüle',
     loadingText: 'Resmi lisans metni alınıyor...',

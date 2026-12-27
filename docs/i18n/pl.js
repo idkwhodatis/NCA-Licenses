@@ -243,6 +243,7 @@
     copyLicense: 'Kopiuj LICENSE',
     downloadLicense: 'Pobierz LICENSE',
     copyExhibitA: 'Kopiuj Exhibit A',
+    copyAgentPrompt: 'Kopiuj prompt agenta',
     retry: 'Ponów',
     openGithub: 'Zobacz na GitHub',
     loadingText: 'Pobieranie oficjalnego tekstu licencji...',

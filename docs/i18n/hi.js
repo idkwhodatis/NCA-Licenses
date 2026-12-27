@@ -243,6 +243,7 @@
     copyLicense: 'LICENSE कॉपी करें',
     downloadLicense: 'LICENSE डाउनलोड करें',
     copyExhibitA: 'Exhibit A कॉपी करें',
+    copyAgentPrompt: 'एजेंट प्रॉम्प्ट कॉपी करें',
     retry: 'पुनः प्रयास',
     openGithub: 'GitHub पर देखें',
     loadingText: 'आधिकारिक लाइसेंस पाठ लोड हो रहा है...',

@@ -243,6 +243,7 @@
     copyLicense: 'LICENSE をコピー',
     downloadLicense: 'LICENSE をダウンロード',
     copyExhibitA: 'Exhibit A をコピー',
+    copyAgentPrompt: 'Agent プロンプトをコピー',
     retry: '再試行',
     openGithub: 'GitHub で表示',
     loadingText: '公式ライセンス本文を取得中...',

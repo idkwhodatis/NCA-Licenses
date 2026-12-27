@@ -35,24 +35,57 @@ def replace_section(text, start, end, replacement):
     return text[:left] + replacement + text[right:]
 
 
+def replace_exact(text, old, new):
+    """Replace an exact single occurrence, failing if upstream text changed."""
+    if text.count(old) != 1:
+        raise SystemExit(f"Expected exactly one occurrence of: {old[:60]!r}")
+    return text.replace(old, new, 1)
+
+
 def file_terms(mpl):
     # Preserve internal section numbering, but remove alternate licensing,
-    # future-version permissions, the upstream steward and original exhibits.
+    # future-version permissions, the upstream steward, asymmetric venue /
+    # interpretation boilerplate and original exhibits.
     body = mpl[mpl.index("1. Definitions"):mpl.index("10. Versions of the License")]
     for start, end in [("1.5.", "1.6."), ("1.12.", "1.13."), ("2.4.", "2.5.")]:
         body = replace_section(body, "\n" + start, "\n" + end, f"\n{start} [Reserved]\n")
+    body = replace_exact(
+        body,
+        'For\n'
+        '    purposes of this definition, "control" means (a) the power, direct\n'
+        '    or indirect, to cause the direction or management of such entity,\n'
+        '    whether by contract or otherwise, or (b) ownership of more than\n'
+        '    fifty percent (50%) of the outstanding shares or beneficial\n'
+        '    ownership of such entity.',
+        'For\n'
+        '    purposes of this definition, "control" means majority voting power\n'
+        '    or power to direct management or policy, matching Part I section 2(a).',
+    )
     body = replace_section(body, " If the Larger Work is a combination", "\n3.4. Notices", "\n")
     body = body.replace("if You fail to comply with any of its terms.",
                         "if You fail to comply with Part II.")
+    body = body[:body.index("\n8. Litigation")] + "\n8. [Reserved]\n\n9. [Reserved]"
     return body.rstrip()
 
 
 def patent_terms(apache):
     # The original name, application instructions and boilerplate do not
-    # apply to a custom grant. Part II must refer to the whole license.
+    # apply to a custom grant. Part II must refer to the whole license,
+    # omit the stripped Appendix reference and match Part I control rules.
     body = apache[apache.index("1. Definitions."):apache.index("END OF TERMS AND CONDITIONS")]
-    return replace_section(body, '"License" shall mean', '\n\n"Licensor"',
-                           '"License" shall mean Parts I and II of APCNCA-1.0.').rstrip()
+    body = replace_section(body, '"License" shall mean', '\n\n"Licensor"',
+                           '"License" shall mean Parts I and II of APCNCA-1.0.')
+    body = replace_exact(
+        body,
+        'For the purposes of this definition, "control" means (i) the power, '
+        'direct or indirect, to cause the direction or management of such entity, '
+        'whether by contract or otherwise, or (ii) ownership of fifty percent (50%) '
+        'or more of the outstanding shares, or (iii) beneficial ownership of such entity.',
+        'For the purposes of this definition, "control" means majority voting power '
+        'or power to direct management or policy, matching Part I section 2(a).',
+    )
+    body = replace_exact(body, " (an example is provided in the Appendix below).", ".")
+    return body.rstrip()
 
 
 def build():

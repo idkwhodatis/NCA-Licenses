@@ -243,6 +243,7 @@
     copyLicense: 'LICENSE 복사',
     downloadLicense: 'LICENSE 다운로드',
     copyExhibitA: 'Exhibit A 복사',
+    copyAgentPrompt: '에이전트 프롬프트 복사',
     retry: '다시 시도',
     openGithub: 'GitHub에서 보기',
     loadingText: '공식 라이선스 본문을 불러오는 중...',

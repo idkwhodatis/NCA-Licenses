@@ -84,8 +84,10 @@ even for work unrelated to the Work. This includes knowingly invoking
 one through an API, agent or automatic router. Merely having access, a
 subscription, credits, an unused integration or a selectable option is
 not actual use. Unknowing routing alone does not trigger this paragraph.
-A pause between sessions does not end ongoing use. Past use alone does
-not count.
+A pause between sessions does not end ongoing use. Ongoing use ends
+only when the person or entity stops invoking Anthropic Products,
+disables active workflows or integrations that invoke them, and does
+not intend to resume use. Past use alone does not count.
 
 Providing the option described in 2(d), including the integration and
 calls needed solely to deliver it to customers, does not itself count
@@ -133,9 +135,10 @@ Eligibility then returns prospectively unless another exclusion or an
 uncured termination applies. No cure restores rights under 2(d).
 
 A breach terminates permissions. For otherwise eligible recipients,
-Base Terms section 8 governs termination and reinstatement if this
-License incorporates those Base Terms. Otherwise, curing the breach
-within 30 days after written notice reinstates permissions. A compliant
+termination and reinstatement for breaches of other parts of this
+License follow any specific termination terms stated or incorporated
+elsewhere in this License; otherwise, curing the breach within 30 days
+after written notice reinstates permissions. A compliant
 downstream recipient does not lose rights solely for an upstream breach.
 Invalid terms are severable to the extent permitted by law. Nothing here
 restricts non-waivable rights or grants rights beyond the licensor's

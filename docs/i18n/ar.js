@@ -243,6 +243,7 @@
     copyLicense: 'نسخ LICENSE',
     downloadLicense: 'تنزيل LICENSE',
     copyExhibitA: 'نسخ Exhibit A',
+    copyAgentPrompt: 'نسخ أمر الوكيل',
     retry: 'إعادة المحاولة',
     openGithub: 'عرض على GitHub',
     loadingText: 'جارٍ جلب نص الترخيص الرسمي...',

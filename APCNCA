@@ -123,8 +123,10 @@ even for work unrelated to the Work. This includes knowingly invoking
 one through an API, agent or automatic router. Merely having access, a
 subscription, credits, an unused integration or a selectable option is
 not actual use. Unknowing routing alone does not trigger this paragraph.
-A pause between sessions does not end ongoing use. Past use alone does
-not count.
+A pause between sessions does not end ongoing use. Ongoing use ends
+only when the person or entity stops invoking Anthropic Products,
+disables active workflows or integrations that invoke them, and does
+not intend to resume use. Past use alone does not count.
 
 Providing the option described in 2(d), including the integration and
 calls needed solely to deliver it to customers, does not itself count
@@ -172,9 +174,10 @@ Eligibility then returns prospectively unless another exclusion or an
 uncured termination applies. No cure restores rights under 2(d).
 
 A breach terminates permissions. For otherwise eligible recipients,
-Base Terms section 8 governs termination and reinstatement if this
-License incorporates those Base Terms. Otherwise, curing the breach
-within 30 days after written notice reinstates permissions. A compliant
+termination and reinstatement for breaches of other parts of this
+License follow any specific termination terms stated or incorporated
+elsewhere in this License; otherwise, curing the breach within 30 days
+after written notice reinstates permissions. A compliant
 downstream recipient does not lose rights solely for an upstream breach.
 Invalid terms are severable to the extent permitted by law. Nothing here
 restricts non-waivable rights or grants rights beyond the licensor's
@@ -188,7 +191,7 @@ PART II. COPYRIGHT, PATENTS AND REDISTRIBUTION
 
 "Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
 
-"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means majority voting power or power to direct management or policy, matching Part I section 2(a).
 
 "You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
 
@@ -196,7 +199,7 @@ PART II. COPYRIGHT, PATENTS AND REDISTRIBUTION
 
 "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
 
-"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work.
 
 "Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
 

@@ -42,6 +42,14 @@
       h('path', { key: 'p1', d: 'M12 7v14' }),
       h('path', { key: 'p2', d: 'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z' }),
     ]),
+    Bot: makeIcon([
+      h('path', { key: 'p1', d: 'M12 8V4H8' }),
+      h('rect', { key: 'r', width: '16', height: '12', x: '4', y: '8', rx: '2' }),
+      h('path', { key: 'p2', d: 'M2 14h2' }),
+      h('path', { key: 'p3', d: 'M20 14h2' }),
+      h('path', { key: 'p4', d: 'M15 13v2' }),
+      h('path', { key: 'p5', d: 'M9 13v2' }),
+    ]),
     Check: makeIcon([
       h('path', { key: 'p', d: 'M20 6 9 17l-5-5' }),
     ]),
