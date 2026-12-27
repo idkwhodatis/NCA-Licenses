@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NCA Licenses — Explore &amp; Pick Your License</title>
+    <meta
+      name="description"
+      content="Explore the 7 custom source-available NCA Licenses (MITNCA through AGPLNCA) with No Capture and No Anthropic restrictions, compare coverage matrices, and generate your LICENSE file."
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('nca-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+
+    <script src="./data/licenses.js"></script>
+    <script src="./i18n/en.js"></script>
+    <script src="./i18n/index.js"></script>
+    <script src="./components/icons.js"></script>
+    <script src="./components/ui.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
