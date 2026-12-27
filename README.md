@@ -30,6 +30,24 @@ These files are alternatives for adoption. They do not jointly license
 this repository. Do not relicense third-party work without sufficient
 rights. Previously issued licenses remain unchanged in Git history.
 
+## Migrating from an existing license
+
+Relicensing applies **prospectively**—past releases and Git history remain
+under their earlier license.
+
+- **Verify rights first:** Only relicense code you own (or have contributor
+  permission/CLA for). Keep third-party code under its original licenses.
+- **Pick the matching variant:** `MIT` → `MITNCA`, `BSD-3-Clause` → `BSDNCA`,
+  `Apache-2.0` → `APCNCA`, `MPL-2.0` → `MPLNCA`, `LGPL-3.0` → `LGPLNCA`,
+  `GPL-3.0` → `GPLNCA`, `AGPL-3.0` → `AGPLNCA`. *(NCA terms are not
+  compatible with third-party GNU copyleft dependencies.)*
+- **Update the repo:** Bump the version and note the non-OSI change in
+  release notes; replace `LICENSE` (top copyright line only); update SPDX
+  IDs (`LicenseRef-<NAME>-1.0`) in manifests/headers; swap `MPLNCA`
+  Exhibit A or preserve `APCNCA` `NOTICE`; remove old OSI/upstream badges.
+- **Audit AI tooling (§2(f)):** Remove any Claude or Claude Code bots,
+  review actions, or workflows from the repository.
+
 ## Shared restrictions
 
 All seven files include the same [status and independence disclaimer](NCA%20Terms/Disclaimer.txt)
@@ -43,8 +61,9 @@ after the project copyright notice.
 - Anthropic and its controlled group are permanently excluded. Claude Code
   with another backend and Claude via another provider are both covered.
 - Only the provider activities serving an Anthropic Product are excluded
-  on that basis. Knowingly using the product for one's own purposes is a
-  separate ground, even on unrelated projects, until that use ends.
+  on that basis. Knowingly making actual use of Claude models, Claude Code,
+  or any other services provided by Anthropic, PBC for one's own purposes
+  is a separate ground, even on unrelated projects, until that use ends.
 
 ### Examples under sections 2(d) and 2(e)
 

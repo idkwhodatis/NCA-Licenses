@@ -717,6 +717,38 @@
     return lines.join('\n');
   }
 
+  function buildMigrationPrompt(license, filledLine, rawUrl, repoUrl) {
+    var lines = [
+      'Migrate this repository from `' + license.upstream + '` (or its current license) to `' + license.id + '` (`' + license.spdx + '`).',
+      '',
+      'Source text (LF line endings): ' + rawUrl,
+      'Reference / guide: ' + repoUrl + ' (see AGENTS.md)',
+      '',
+      'Steps:',
+      '1. Audit existing `LICENSE`, contributor history, and third-party/vendored code. Stop and confirm I have rights to relicense before overwriting anything. Do NOT rewrite Git history or past releases (relicensing is prospective only).',
+      '2. Fetch `' + license.id + '` (LF line endings) and write it to `LICENSE`, replacing ONLY `' + license.copyright.exact + '` before `LICENSE STATUS AND INDEPENDENCE` with `' + filledLine + '`.',
+    ];
+
+    if (license.hasAppendices) {
+      lines.push('   - Keep `APPENDIX A:` (and `APPENDIX B:` if present) byte-for-byte untouched. Flag any third-party GNU copyleft dependencies—NCA terms are incompatible with them.');
+    } else if (license.id === 'MPLNCA') {
+      lines.push('   - Replace upstream MPL-2.0 `Exhibit A` headers in covered files with the `MPLNCA-1.0` `Exhibit A` notice.');
+    } else if (license.id === 'APCNCA') {
+      lines.push('   - Preserve applicable `NOTICE` attributions and remove upstream Apache-2.0 boilerplate headers.');
+    } else {
+      lines.push('   - Keep any third-party `' + license.upstream + '` notices separate.');
+    }
+
+    lines.push(
+      '3. Update metadata/headers to `' + license.spdx + '` (`package.json`, `pyproject.toml`, `Cargo.toml`, `README.md`, source headers), remove outdated OSI/upstream badges, bump the version, and note the non-OSI license change in release notes/changelog.',
+      '4. Audit CI/CD and repo automation and remove any Claude or Claude Code bots, review actions, or workflows (§2(f)).',
+      '',
+      'Important (§2(f)): Do NOT use Anthropic Products (including Claude models, Claude Code, or other Anthropic, PBC services) to process Covered Artifacts.'
+    );
+
+    return lines.join('\n');
+  }
+
   function PickView(props) {
     var licenseId = props.licenseId;
     var navigate = props.navigate;
@@ -753,6 +785,10 @@
     var tickState = useState(0);
     var reloadTick = tickState[0];
     var setReloadTick = tickState[1];
+
+    var migrateState = useState(false);
+    var migrateOpen = migrateState[0];
+    var setMigrateOpen = migrateState[1];
 
     useEffect(
       function () {
@@ -1043,66 +1079,70 @@
                   <div className="header-preview-value">${applied.filledLine}</div>
                 </div>
 
-                <div className="action-row">
-                  <${Button}
-                    disabled=${!applied.text}
-                    onClick=${function () { handleCopy('license', applied.text); }}
-                  >
-                    ${copiedKey === 'license' ? html`<${Icons.Check} />` : html`<${Icons.Copy} />`}
-                    <span>${copiedKey === 'license' ? t.pick.copied : t.pick.copyLicense}</span>
-                  <//>
+                <div className="space-y-2">
+                  <div className="action-row">
+                    <${Button}
+                      disabled=${!applied.text}
+                      onClick=${function () { handleCopy('license', applied.text); }}
+                    >
+                      ${copiedKey === 'license' ? html`<${Icons.Check} />` : html`<${Icons.Copy} />`}
+                      <span>${copiedKey === 'license' ? t.pick.copied : t.pick.copyLicense}</span>
+                    <//>
 
-                  <${Button}
-                    variant="secondary"
-                    disabled=${!applied.text}
-                    onClick=${handleDownload}
-                  >
-                    <${Icons.Download} />
-                    <span>${t.pick.downloadLicense}</span>
-                  <//>
+                    <${Button}
+                      variant="secondary"
+                      disabled=${!applied.text}
+                      onClick=${handleDownload}
+                    >
+                      <${Icons.Download} />
+                      <span>${t.pick.downloadLicense}</span>
+                    <//>
+
+                    <${Button}
+                      variant="outline"
+                      onClick=${function () {
+                        handleCopy(
+                          'agentPrompt',
+                          buildAgentPrompt(
+                            license,
+                            applied.filledLine,
+                            getGithubRawUrl(license.id),
+                            getGithubRepoUrl()
+                          )
+                        );
+                      }}
+                    >
+                      ${copiedKey === 'agentPrompt'
+                        ? html`<${Icons.Check} className="tone-success" />`
+                        : html`<${Icons.Bot} />`}
+                      <span>${copiedKey === 'agentPrompt' ? t.pick.copied : t.pick.copyAgentPrompt}</span>
+                    <//>
+
+                    <a
+                      href=${getGithubRawUrl(license.id)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-md action-end"
+                    >
+                      <span>${t.pick.openGithub}</span>
+                      <${Icons.ExternalLink} className="icon-sm" />
+                    </a>
+                  </div>
 
                   ${license.exhibitA &&
                   html`
-                    <${Button}
-                      variant="outline"
-                      onClick=${function () { handleCopy('exhibitA', license.exhibitA); }}
-                    >
-                      ${copiedKey === 'exhibitA'
-                        ? html`<${Icons.Check} className="tone-success" />`
-                        : html`<${Icons.Copy} />`}
-                      <span>${copiedKey === 'exhibitA' ? t.pick.copied : t.pick.copyExhibitA}</span>
-                    <//>
+                    <div className="action-row">
+                      <${Button}
+                        variant="outline"
+                        onClick=${function () { handleCopy('exhibitA', license.exhibitA); }}
+                      >
+                        ${copiedKey === 'exhibitA'
+                          ? html`<${Icons.Check} className="tone-success" />`
+                          : html`<${Icons.Copy} />`}
+                        <span>${copiedKey === 'exhibitA' ? t.pick.copied : t.pick.copyExhibitA}</span>
+                      <//>
+                    </div>
                   `}
-
-                  <${Button}
-                    variant="outline"
-                    onClick=${function () {
-                      handleCopy(
-                        'agentPrompt',
-                        buildAgentPrompt(
-                          license,
-                          applied.filledLine,
-                          getGithubRawUrl(license.id),
-                          getGithubRepoUrl()
-                        )
-                      );
-                    }}
-                  >
-                    ${copiedKey === 'agentPrompt'
-                      ? html`<${Icons.Check} className="tone-success" />`
-                      : html`<${Icons.Bot} />`}
-                    <span>${copiedKey === 'agentPrompt' ? t.pick.copied : t.pick.copyAgentPrompt}</span>
-                  <//>
-
-                  <a
-                    href=${getGithubRawUrl(license.id)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-md action-end"
-                  >
-                    <span>${t.pick.openGithub}</span>
-                    <${Icons.ExternalLink} className="icon-sm" />
-                  </a>
                 </div>
 
                 <div className="space-y-2">
@@ -1168,6 +1208,73 @@
                       `}
                 </div>
               <//>
+            <//>
+
+            <${Card} className="card-overflow">
+              <button
+                type="button"
+                className="migrate-toggle"
+                aria-expanded=${migrateOpen ? 'true' : 'false'}
+                onClick=${function () { setMigrateOpen(function (o) { return !o; }); }}
+              >
+                <div className="migrate-toggle-left">
+                  <${Icons.RefreshCw} className="icon-sm tone-muted" />
+                  <div className="stack-sm">
+                    <span className="migrate-title">
+                      ${t.pick.migrateTitle.replace('{upstream}', license.upstream)}
+                    </span>
+                    <span className="migrate-hint">${t.pick.migrateHint}</span>
+                  </div>
+                </div>
+                <${Icons.ChevronDown} className=${cn('icon-sm tone-muted lang-chevron', migrateOpen && 'open')} />
+              </button>
+
+              ${migrateOpen &&
+              html`
+                <div className="migrate-body">
+                  <ul className="migrate-list">
+                    <li className="migrate-item">
+                      <span className="migrate-bullet" aria-hidden="true"></span>
+                      <span>${t.pick.migrateOwnership}</span>
+                    </li>
+                    <li className="migrate-item">
+                      <span className="migrate-bullet" aria-hidden="true"></span>
+                      <span>${t.pick.migrateMeta}</span>
+                    </li>
+                    <li className="migrate-item">
+                      <span className="migrate-bullet" aria-hidden="true"></span>
+                      <span>${t.pick.migrateVariant[license.id]}</span>
+                    </li>
+                    <li className="migrate-item">
+                      <span className="migrate-bullet" aria-hidden="true"></span>
+                      <span>${t.pick.migrateAi}</span>
+                    </li>
+                  </ul>
+
+                  <div className="action-row">
+                    <${Button}
+                      variant="outline"
+                      size="sm"
+                      onClick=${function () {
+                        handleCopy(
+                          'migratePrompt',
+                          buildMigrationPrompt(
+                            license,
+                            applied.filledLine,
+                            getGithubRawUrl(license.id),
+                            getGithubRepoUrl()
+                          )
+                        );
+                      }}
+                    >
+                      ${copiedKey === 'migratePrompt'
+                        ? html`<${Icons.Check} className="icon-sm tone-success" />`
+                        : html`<${Icons.Bot} className="icon-sm" />`}
+                      <span>${copiedKey === 'migratePrompt' ? t.pick.copied : t.pick.copyMigratePrompt}</span>
+                    <//>
+                  </div>
+                </div>
+              `}
             <//>
           </div>
         </div>
