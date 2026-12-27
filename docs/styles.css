@@ -110,7 +110,7 @@ input {
 }
 
 button {
-  cursor: pointer;
+  cursor: default;
   background: transparent;
   border: none;
   padding: 0;
@@ -119,6 +119,14 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+  cursor: default;
+}
+
+[role="button"],
+[role="tab"],
+[role="option"],
+label {
+  cursor: default;
 }
 
 h1, h2, h3, h4, p, ul {
