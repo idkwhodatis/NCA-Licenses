@@ -3,6 +3,8 @@ SPDX-License-Identifier: LicenseRef-MPLNCA-1.0
 
 Copyright (c) <year> <copyright holder>
 
+$status
+
 PART I. CONDITIONS ON ALL GRANTS
 
 1. SCOPE AND PRIORITY

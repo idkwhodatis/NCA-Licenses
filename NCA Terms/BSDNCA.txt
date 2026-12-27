@@ -3,6 +3,8 @@ SPDX-License-Identifier: LicenseRef-BSDNCA-1.0
 
 Copyright (c) <year> <owner>.
 
+$status
+
 1. LICENSE GRANT
 
 The software is the Work. Only persons and entities other than Excluded

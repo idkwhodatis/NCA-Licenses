@@ -3,6 +3,8 @@ SPDX-License-Identifier: LicenseRef-APCNCA-1.0
 
 Copyright [yyyy] [name of copyright owner]
 
+$status
+
 This license differs from the Apache License, Version 2.0, by adding
 the No Capture and No Anthropic restrictions in Part I. This is not
 the Apache License, Version 2.0, and it is not affiliated with or

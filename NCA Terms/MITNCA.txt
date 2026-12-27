@@ -3,6 +3,8 @@ SPDX-License-Identifier: LicenseRef-MITNCA-1.0
 
 Copyright (c) <year> <copyright holders>
 
+$status
+
 1. LICENSE GRANT
 
 Only recipients who are not Excluded Parties are eligible. The Software

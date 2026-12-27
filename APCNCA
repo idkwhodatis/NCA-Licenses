@@ -3,6 +3,18 @@ SPDX-License-Identifier: LicenseRef-APCNCA-1.0
 
 Copyright [yyyy] [name of copyright owner]
 
+LICENSE STATUS AND INDEPENDENCE
+
+This is a custom source-available license. Its restrictions on eligible
+recipients and permitted uses are incompatible with the Open Source
+Definition. It is not approved by the Open Source Initiative (OSI).
+
+References to other licenses identify their sources, explain differences
+or specify terms incorporated here. They do not imply affiliation with,
+sponsorship by or endorsement by any upstream author, license steward,
+organization or trademark holder. All third-party trademarks belong to
+their respective owners.
+
 This license differs from the Apache License, Version 2.0, by adding
 the No Capture and No Anthropic restrictions in Part I. This is not
 the Apache License, Version 2.0, and it is not affiliated with or

@@ -29,6 +29,9 @@ rights. Previously issued licenses remain unchanged in Git history.
 
 ## Shared restrictions
 
+All seven files include the same [status and independence disclaimer](NCA%20Terms/Disclaimer.txt)
+after the project copyright notice.
+
 [Sections 2 and 3](NCA%20Terms/NCA.txt) apply to all seven files.
 
 - No Capture covers asymmetric restrictions on lawful research and selective

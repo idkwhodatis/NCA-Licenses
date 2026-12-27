@@ -56,6 +56,7 @@ def patent_terms(apache):
 
 
 def build():
+    status = (TERMS / "Disclaimer.txt").read_text(encoding="utf-8").strip()
     nca = (TERMS / "NCA.txt").read_text(encoding="utf-8").strip()
     if not nca.startswith("2. ") or "\n3. " not in nca:
         raise SystemExit("Expected NCA sections 2 and 3")
@@ -69,8 +70,9 @@ def build():
 
     def render(name, **values):
         identifier = name + "-1.0"
-        text = template(name).substitute(nca=nca, **values)
-        if text.count(nca) != 1 or not all(text.count(x) == 1 for x in values.values()):
+        values.update(nca=nca, status=status)
+        text = template(name).substitute(**values)
+        if not all(text.count(x) == 1 for x in values.values()):
             raise SystemExit(f"{name} must include each required component exactly once")
         if f"SPDX-License-Identifier: LicenseRef-{identifier}\n" not in text:
             raise SystemExit(f"Unexpected license identifier in {name}")
