@@ -5,6 +5,9 @@ All seven are custom, source-available licenses with the same No Capture
 and No Anthropic restrictions. They are not OSI-approved or interchangeable
 with their upstream licenses. Identifiers are local SPDX LicenseRefs.
 
+Use the [web explorer & generator](https://idkwhodatis.github.io/NCA-Licenses/)
+to compare coverage matrices and generate a ready-to-use `LICENSE` file.
+
 ## Choose a license
 
 | File | Identifier | What eligible recipients must consider |

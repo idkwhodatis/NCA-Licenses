@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Esclude chi addestra o commissiona modelli AI generalisti usando opere pubbliche mentre limita la ricerca lecita o l’accesso a modelli di frontiera, con eccezioni e 30 giorni per rimediare.',
+    card2ExceptionsTerm: 'eccezioni',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Esclude permanentemente Anthropic e il suo gruppo controllato, le attività dedicate a Anthropic dei provider multi-modello e chiunque usi consapevolmente Claude o Claude Code.',

@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Wyklucza podmioty trenujące lub zlecające modele AI na dziełach publicznych, które ograniczają legalne badania lub dostęp do modeli granicznych — z wyjątkami i 30-dniowym okresem naprawy.',
+    card2ExceptionsTerm: 'wyjątkami',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Trwale wyklucza Anthropic i jego grupę kontrolowaną, obsługę Anthropic u dostawców wielomodelowych oraz każdego, kto świadomie korzysta z Claude lub Claude Code.',

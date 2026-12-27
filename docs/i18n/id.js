@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Mengecualikan entitas yang melatih atau menugaskan model AI fondasi menggunakan karya publik sambil membatasi riset sah atau akses model terdepan secara tidak simetris, dengan pengecualian dan masa perbaikan 30 hari.',
+    card2ExceptionsTerm: 'pengecualian',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Mengecualikan secara permanen Anthropic dan grup terkendalinya, operasi khusus Anthropic pada penyedia multi-model, serta siapa pun yang sadar menggunakan Claude atau Claude Code.',

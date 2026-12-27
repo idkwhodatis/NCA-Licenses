@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Excludes entities that train or commission foundation AI models using public works while asymmetrically degrading lawful research or gating frontier access, with exceptions and a 30-day cure period.',
+    card2ExceptionsTerm: 'exceptions',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Permanently excludes Anthropic and its Controlled Group, Anthropic-specific operations of multi-model providers, and anyone knowingly making actual use of Claude or Claude Code.',

@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       '排除利用公开第三方作品训练或委托训练通用/基础 AI 模型，同时不对称地削弱合法研究或限制前沿模型访问的实体，附有例外情况与 30 天纠正期。',
+    card2ExceptionsTerm: '例外情况',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       '永久排除 Anthropic 及其受控集团、多模型平台中专门服务于 Anthropic 的部分，以及明知并实际使用 Claude 或 Claude Code 的任何个人或实体。',

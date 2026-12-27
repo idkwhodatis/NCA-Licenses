@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Kamuya açık eserlerle temel yapay zeka modelleri geliştirirken yasal araştırmayı kısıtlayan veya öncü modellere erişimi kapatan kurumları istisnalar ve 30 günlük düzeltme süresiyle hariç tutar.',
+    card2ExceptionsTerm: 'istisnalar',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Anthropic ve bağlı grubunu, çok modelli sağlayıcıların Anthropic odaklı işlemlerini ve Claude veya Claude Code’u bilerek kullanan herkesi hariç tutar.',

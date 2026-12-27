@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Loại trừ các tổ chức huấn luyện hoặc đặt hàng mô hình AI nền tảng từ tác phẩm công khai trong khi cản trở nghiên cứu hợp pháp hoặc hạn chế truy cập tiên tiến, có ngoại lệ và thời gian khắc phục 30 ngày.',
+    card2ExceptionsTerm: 'ngoại lệ',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Loại trừ vĩnh viễn Anthropic và tập đoàn kiểm soát, hoạt động phục vụ riêng Anthropic trên nền tảng đa mô hình, cùng bất kỳ ai cố ý sử dụng Claude hoặc Claude Code.',

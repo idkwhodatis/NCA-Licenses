@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Exclut les entités qui entraînent ou commandent des modèles d’IA généralistes à partir d’œuvres publiques tout en limitant la recherche licite ou l’accès aux modèles de pointe, avec exceptions et délai de correction de 30 jours.',
+    card2ExceptionsTerm: 'exceptions',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Exclut de manière permanente Anthropic et son groupe contrôlé, les opérations dédiées à Anthropic sur les plateformes multi-modèles, et toute personne utilisant sciemment Claude ou Claude Code.',

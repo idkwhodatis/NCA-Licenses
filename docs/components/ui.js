@@ -234,6 +234,256 @@
     `;
   }
 
+  function ClickTooltip(props) {
+    var ReactDOM = window.ReactDOM;
+    var label = props.label;
+    var title = props.title;
+    var subtitle = props.subtitle;
+    var items = props.items || [];
+    var noteTitle = props.noteTitle;
+    var noteBody = props.noteBody;
+    var footerActionLabel = props.footerActionLabel;
+    var onFooterAction = props.onFooterAction;
+
+    var pinnedState = useState(false);
+    var pinned = pinnedState[0];
+    var setPinned = pinnedState[1];
+
+    var hoveredState = useState(false);
+    var hovered = hoveredState[0];
+    var setHovered = hoveredState[1];
+
+    var open = pinned || hovered;
+
+    var posState = useState({ top: 0, left: 0, ready: false });
+    var pos = posState[0];
+    var setPos = posState[1];
+
+    var triggerRef = useRef(null);
+    var popoverRef = useRef(null);
+    var closeTimerRef = useRef(null);
+
+    function clearCloseTimer() {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    }
+
+    function scheduleHoverClose() {
+      clearCloseTimer();
+      closeTimerRef.current = window.setTimeout(function () {
+        closeTimerRef.current = null;
+        setHovered(false);
+      }, 160);
+    }
+
+    function closeAll() {
+      clearCloseTimer();
+      setPinned(false);
+      setHovered(false);
+    }
+
+    function handlePointerEnter(e) {
+      if (e && e.pointerType === 'touch') return;
+      clearCloseTimer();
+      setHovered(true);
+    }
+
+    function handlePointerLeave(e) {
+      if (e && e.pointerType === 'touch') return;
+      scheduleHoverClose();
+    }
+
+    useEffect(function () {
+      return clearCloseTimer;
+    }, []);
+
+    useEffect(
+      function () {
+        if (!open) {
+          setPos({ top: 0, left: 0, ready: false });
+          return;
+        }
+
+        function updatePosition() {
+          var trigger = triggerRef.current;
+          var pop = popoverRef.current;
+          if (!trigger || !pop) return;
+
+          var rect = trigger.getBoundingClientRect();
+          var margin = 12;
+          var gap = 8;
+          var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+          var vh = window.innerHeight || document.documentElement.clientHeight || 768;
+
+          var popWidth = pop.offsetWidth || 320;
+          var popHeight = pop.offsetHeight || 220;
+
+          var left = rect.left;
+          if (left + popWidth > vw - margin) {
+            left = vw - margin - popWidth;
+          }
+          if (left < margin) left = margin;
+
+          var spaceBelow = vh - rect.bottom - margin;
+          var spaceAbove = rect.top - margin;
+          var top;
+          if (spaceBelow >= popHeight + gap || spaceBelow >= spaceAbove) {
+            top = rect.bottom + gap;
+            if (top + popHeight > vh - margin) {
+              top = vh - margin - popHeight;
+            }
+          } else {
+            top = rect.top - popHeight - gap;
+          }
+          if (top < margin) top = margin;
+
+          setPos({ top: Math.round(top), left: Math.round(left), ready: true });
+        }
+
+        function handleOutside(e) {
+          var target = e.target;
+          if (triggerRef.current && triggerRef.current.contains(target)) return;
+          if (popoverRef.current && popoverRef.current.contains(target)) return;
+          closeAll();
+        }
+
+        function handleKey(e) {
+          if (e.key === 'Escape') {
+            closeAll();
+            if (triggerRef.current && triggerRef.current.focus) {
+              triggerRef.current.focus();
+            }
+          }
+        }
+
+        updatePosition();
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('keydown', handleKey);
+        window.addEventListener('resize', updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+
+        return function () {
+          document.removeEventListener('mousedown', handleOutside);
+          document.removeEventListener('keydown', handleKey);
+          window.removeEventListener('resize', updatePosition);
+          window.removeEventListener('scroll', updatePosition, true);
+        };
+      },
+      [open]
+    );
+
+    var popoverNode = null;
+    if (open) {
+      var popoverStyle = {
+        top: pos.top + 'px',
+        left: pos.left + 'px',
+        visibility: pos.ready ? 'visible' : 'hidden',
+      };
+      var content = html`
+        <div
+          ref=${popoverRef}
+          role="dialog"
+          aria-label=${title}
+          className="tip-popover"
+          style=${popoverStyle}
+          onClick=${function (e) { e.stopPropagation(); }}
+          onPointerEnter=${handlePointerEnter}
+          onPointerLeave=${handlePointerLeave}
+        >
+          <div className="tip-header">
+            <span className="tip-title">${title}</span>
+            <button
+              type="button"
+              className="tip-close"
+              aria-label="Close"
+              onClick=${closeAll}
+            >
+              <${Icons.X} className="icon-sm" />
+            </button>
+          </div>
+
+          ${subtitle && html`<p className="tip-subtitle">${subtitle}</p>`}
+
+          ${items.length > 0 &&
+          html`
+            <ul className="tip-list">
+              ${items.map(function (item, idx) {
+                return html`
+                  <li key=${idx} className="tip-list-item">
+                    <span className="tip-bullet" aria-hidden="true"></span>
+                    <span>${item}</span>
+                  </li>
+                `;
+              })}
+            </ul>
+          `}
+
+          ${noteBody &&
+          html`
+            <div className="tip-note">
+              ${noteTitle && html`<div className="tip-note-title">${noteTitle}</div>`}
+              <p className="tip-note-body">${noteBody}</p>
+            </div>
+          `}
+
+          ${footerActionLabel &&
+          onFooterAction &&
+          html`
+            <div className="tip-footer">
+              <button
+                type="button"
+                className="tip-footer-btn"
+                onClick=${function () {
+                  closeAll();
+                  onFooterAction();
+                }}
+              >
+                <span>${footerActionLabel}</span>
+                <${Icons.ArrowRight} className="icon-xs" />
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+
+      if (ReactDOM && ReactDOM.createPortal && typeof document !== 'undefined' && document.body) {
+        popoverNode = ReactDOM.createPortal(content, document.body);
+      } else {
+        popoverNode = content;
+      }
+    }
+
+    return html`
+      <span className="inline-tip-wrap">
+        <button
+          ref=${triggerRef}
+          type="button"
+          className="inline-tip-trigger"
+          aria-haspopup="dialog"
+          aria-expanded=${open ? 'true' : 'false'}
+          onPointerEnter=${handlePointerEnter}
+          onPointerLeave=${handlePointerLeave}
+          onClick=${function (e) {
+            e.stopPropagation();
+            clearCloseTimer();
+            if (pinned) {
+              setPinned(false);
+              setHovered(false);
+            } else {
+              setPinned(true);
+            }
+          }}
+        >
+          <span>${label}</span>
+          <${Icons.Info} className="icon-xs inline-tip-icon" />
+        </button>
+        ${popoverNode}
+      </span>
+    `;
+  }
+
   NCA.UI = {
     html: html,
     cn: cn,
@@ -249,5 +499,6 @@
     TabsTrigger: TabsTrigger,
     MatrixCellBadge: MatrixCellBadge,
     LanguageSelector: LanguageSelector,
+    ClickTooltip: ClickTooltip,
   };
 })();

@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Schließt Stellen aus, die Foundation-KI-Modelle mit öffentlichen Werken trainieren oder beauftragen und dabei rechtmäßige Forschung einschränken oder Spitzenmodelle abschotten – mit Ausnahmen und 30-Tage-Heilungsfrist.',
+    card2ExceptionsTerm: 'Ausnahmen',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Schließt Anthropic und dessen Unternehmensgruppe dauerhaft aus, ebenso Anthropic-spezifische Teile von Multi-Modell-Anbietern sowie alle wissentlichen Nutzer von Claude oder Claude Code.',

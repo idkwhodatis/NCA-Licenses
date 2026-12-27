@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       '公開作品で基盤AIモデルを学習・委託しながら、適法な研究を制限したり最先端モデルへのアクセスを閉鎖的にする主体を除外します（例外および30日の是正期間あり）。',
+    card2ExceptionsTerm: '例外',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Anthropic およびその支配グループ、マルチモデル提供者の Anthropic 向け運用、そして Claude や Claude Code を認識しつつ実際に利用する主体を除外します。',

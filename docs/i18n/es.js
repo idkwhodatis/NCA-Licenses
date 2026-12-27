@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       'Excluye a entidades que entrenan o encargan modelos de IA fundacionales con obras públicas mientras limitan la investigación lícita o el acceso de frontera, con excepciones y 30 días para corregir.',
+    card2ExceptionsTerm: 'excepciones',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Excluye permanentemente a Anthropic y su grupo controlado, las operaciones dedicadas a Anthropic en proveedores multimodelo y a quien use conscientemente Claude o Claude Code.',

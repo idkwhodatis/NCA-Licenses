@@ -39,6 +39,63 @@
   var TabsTrigger = UI.TabsTrigger;
   var MatrixCellBadge = UI.MatrixCellBadge;
   var LanguageSelector = UI.LanguageSelector;
+  var ClickTooltip = UI.ClickTooltip;
+
+  function splitExceptionItems(text) {
+    if (!text) return [];
+    var parts;
+    if (/[;；؛]/.test(text)) {
+      parts = text.split(/[;；؛]\s*/);
+    } else if (/、/.test(text)) {
+      parts = text.split(/、\s*/);
+    } else {
+      parts = text.split(/,\s*/);
+    }
+    return parts
+      .map(function (item) {
+        return item.replace(/[.。।]+$/, '').trim();
+      })
+      .filter(Boolean);
+  }
+
+  function renderWithInlineTooltip(fullText, targetTerm, tooltipEl) {
+    if (!fullText || !targetTerm) return fullText;
+    var idx = fullText.indexOf(targetTerm);
+    if (idx < 0) return fullText;
+    var before = fullText.slice(0, idx);
+    var after = fullText.slice(idx + targetTerm.length);
+    return html`${before}${tooltipEl}${after}`;
+  }
+
+  function NoCaptureExceptionsTooltip(props) {
+    var t = props.t;
+    var label = props.label;
+    var navigate = props.navigate;
+    var showExploreLink = Boolean(props.showExploreLink && navigate);
+    var clauseC = t.explore.clauses.c;
+    var clauseG = t.explore.clauses.g;
+    var items = useMemo(
+      function () {
+        return splitExceptionItems(clauseC.exceptions);
+      },
+      [clauseC.exceptions]
+    );
+
+    return html`
+      <${ClickTooltip}
+        label=${label}
+        title=${clauseC.name}
+        subtitle=${clauseC.target}
+        items=${items}
+        noteTitle=${clauseG.name}
+        noteBody=${clauseG.scope}
+        footerActionLabel=${showExploreLink ? t.explore.tabNca : ''}
+        onFooterAction=${showExploreLink
+          ? function () { navigate({ view: 'explore', tab: 'nca' }); }
+          : null}
+      />
+    `;
+  }
 
   function parseHash() {
     var raw = (window.location.hash || '').replace(/^#/, '');
@@ -307,7 +364,18 @@
             <${CardHeader}>
               <div className="feature-icon"><${Icons.ShieldCheck} /></div>
               <${CardTitle}>${t.home.card2Title}<//>
-              <${CardDescription}>${t.home.card2Desc}<//>
+              <${CardDescription}>
+                ${renderWithInlineTooltip(
+                  t.home.card2Desc,
+                  t.home.card2ExceptionsTerm,
+                  html`<${NoCaptureExceptionsTooltip}
+                    t=${t}
+                    label=${t.home.card2ExceptionsTerm}
+                    navigate=${navigate}
+                    showExploreLink=${true}
+                  />`
+                )}
+              <//>
             <//>
           <//>
 
@@ -490,7 +558,19 @@
                       <td className="sticky-col cell-strong">${clause.name}</td>
                       <td className="cell-muted">${clause.target}</td>
                       <td className="cell-text">${clause.scope}</td>
-                      <td className="cell-muted">${clause.exceptions}</td>
+                      <td className="cell-muted">
+                        ${key === 'b'
+                          ? renderWithInlineTooltip(
+                              clause.exceptions,
+                              '§2(c)',
+                              html`<${NoCaptureExceptionsTooltip}
+                                t=${t}
+                                label="§2(c)"
+                                showExploreLink=${false}
+                              />`
+                            )
+                          : clause.exceptions}
+                      </td>
                       <td className="cell-muted">${clause.cure}</td>
                     </tr>
                   `;
@@ -891,7 +971,20 @@
                       return html`
                         <li key=${k} className="breakdown-item">
                           <${Icons.ShieldCheck} className="tone-primary" />
-                          <span>${t.pick.ncaItems[k]}</span>
+                          <span>
+                            ${k === 'noCapture'
+                              ? renderWithInlineTooltip(
+                                  t.pick.ncaItems[k],
+                                  '§2(c)',
+                                  html`<${NoCaptureExceptionsTooltip}
+                                    t=${t}
+                                    label="§2(c)"
+                                    navigate=${navigate}
+                                    showExploreLink=${true}
+                                  />`
+                                )
+                              : t.pick.ncaItems[k]}
+                          </span>
                         </li>
                       `;
                     })}

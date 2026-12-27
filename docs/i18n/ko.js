@@ -21,6 +21,7 @@
     card2Title: 'No Capture (§2(b))',
     card2Desc:
       '공개 저작물로 범용 AI 모델을 학습·위탁하면서 적법한 연구를 저해하거나 프론티어 접근을 제한하는 주체를 제외하며, 예외와 30일 시정 기간을 둡니다.',
+    card2ExceptionsTerm: '예외',
     card3Title: 'No Anthropic (§2(d)–(e))',
     card3Desc:
       'Anthropic 및 지배 그룹, 멀티모델 제공자의 Anthropic 전용 운영, 그리고 Claude나 Claude Code를 알고 사용하는 실제 이용자를 제외합니다.',
