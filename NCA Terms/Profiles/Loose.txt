@@ -1,0 +1,5 @@
+(e) Independent users. An otherwise eligible user may choose any tool,
+including Claude Code, subject to (g). Use of, or payment for, an
+Anthropic Product alone does not disqualify a user. The exclusion of
+the provider's Anthropic operations remains in force except for the
+limited processing below.

@@ -1,5 +1,5 @@
-MIT-style + No Capture and No Anthropic License (MITNCA-1.0)
-SPDX-License-Identifier: LicenseRef-MITNCA-1.0
+MIT-style + $restriction License ($identifier)
+SPDX-License-Identifier: LicenseRef-$identifier
 
 Copyright (c) <year> <copyright holders>
 

@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['tr'] = {
+  profiles: {
+    "label": "Profil",
+    "common": "Anthropic, mevcut çalışanlar özel kullanımda da ve sağlayıcıların Claude hizmetleri hariçtir.",
+    "Loose": "İstek üzerine geçici çıkarım. Sağlayıcı yeniden kullanamaz, eğitemez veya değerlendiremez.",
+    "Standard": "No Capture geçerli. Claude burada yasak, başka projelerde serbest.",
+    "Strict": "Standard’a ek olarak başka projelerde bile sürekli kullananları ve ödeme yapanları dışlar.",
+    "paid": "Süresi bitene kadar ücretli abonelik",
+    "support": "Düzenli ödeme, kurumsal sözleşme veya otomatik API yüklemesi",
+    "idle": "Yalnızca atıl API bakiyesi, kullanım ve ödeme yok",
+    "project": "Bu projeyi Claude ile işleme",
+    "outside": "Yalnızca diğer projelerde Claude"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: 'Ana Sayfa',
@@ -11,8 +23,7 @@
   home: {
     badge: 'Kaynak Erişimli · OSI Dışı · v1.0',
     title: 'NCA Lisans Ailesi',
-    subtitle:
-      'Tanıdık açık kaynak lisanslarının yedi özel source-available uyarlaması. Her biri standart telif şartlarını aynı No Capture ve No Anthropic kısıtlamalarıyla birleştirir.',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: 'Lisansları İncele',
     pickBtn: 'Lisansını Seç',
     card1Title: '7 Tanıdık Temel Model',
@@ -23,14 +34,12 @@
       'Kamuya açık eserlerle temel yapay zeka modelleri geliştirirken yasal araştırmayı kısıtlayan veya öncü modellere erişimi kapatan kurumları istisnalar ve 30 günlük düzeltme süresiyle hariç tutar.',
     card2ExceptionsTerm: 'istisnalar',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      'Anthropic ve bağlı grubunu, çok modelli sağlayıcıların Anthropic odaklı işlemlerini ve Claude modellerini, Claude Code’u veya Anthropic, PBC tarafından sağlanan diğer herhangi bir hizmeti bilerek fiilen kullanan herkesi kalıcı olarak hariç tutar.',
+    card3Desc: "Anthropic, mevcut çalışanlar özel kullanımda da ve sağlayıcıların Claude hizmetleri hariçtir.",
     spectrumTitle: 'Lisans Yelpazesi',
     spectrumHint: 'Kapsamı görmek ve hazır LICENSE dosyası oluşturmak için bir lisansa tıklayın.',
     spectrumLow: 'İzin Verici',
     spectrumHigh: 'Ağ Copyleft',
-    disclaimer:
-      'Durum bildirimi: Yedi lisansın tamamı yerel SPDX LicenseRef tanımlayıcıları kullanır, OSI onaylı değildir ve özgün lisanslarla birbirinin yerine kullanılamaz. Benimsemeden önce hukuk danışmanına başvurun.',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: 'Lisansları İncele',
@@ -77,9 +86,6 @@
       installInfo: 'Kurulum bilgisi',
       trademark: 'Marka',
     },
-    ncaBannerTitle: '7 Lisansın Tamamında Aynı NCA Maddeleri',
-    ncaBannerBody:
-      'Bölüm 2 ve 3 (No Capture ve No Anthropic) yedi varyantta da harfi harfine aynıdır. Temel lisansla etkileşimdeki tek fark NCA dışı ihlallerdedir: MITNCA, BSDNCA ve APCNCA yazılı bildirimden sonra 30 gün düzeltme verir (APCNCA Part II §3 patent sonlandırmasını korur); MPLNCA Part II §5 uygular; LGPLNCA, GPLNCA ve AGPLNCA Base Terms §8 uygular.',
     clauseMatrixTitle: 'Madde Kapsamı Özeti (Bölüm 2 ve 3)',
     clauseMatrixSubtitle: 'Kimi kapsar, kısıtlama nedir, istisnalar nelerdir ve uygunluk nasıl geri döner.',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: 'Kalıcı olarak hariçtir. Üçüncü taraf çok modelli sağlayıcılar yalnızca Anthropic yönlendirme, barındırma ve desteği kapsamında hariçtir.',
         exceptions: 'Yok. §2(c), §2(g) ve düzeltme süreleri bu yasağı kaldırmaz.',
         cure: 'Düzeltme yok. Anthropic ve grubu için kalıcıdır.',
-      },
-      e: {
-        name: 'Fiili Kullanıcılar (§2(e))',
-        target: 'İlgisiz işlerde bile doğrudan veya başka sağlayıcı üzerinden bilerek Anthropic Ürünü kullanan kişi veya kurumlar.',
-        scope: 'Süregelen kullanım boyunca hariçtir (oturum arası duraklama sonlandırmaz). Sırf erişim, abonelik, kredi veya habersiz yönlendirme sayılmaz.',
-        exceptions: 'Yalnızca müşterilere seçenek sunmak sağlayıcının kendi kullanımı sayılmaz; tek başına istihdam ilişki kurmaz.',
-        cure: 'Tüm ilgili fiili kullanım sona erdiğinde uygunluk ileriye dönük geri döner.',
       },
       f: {
         name: 'Hak Saklılığı ve Alt Koşullar (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic, kontrol grubu veya herhangi bir Anthropic Ürünü (farklı arka uçlu Claude Code dahil)',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: 'Kalıcı olarak hariç. İstisna veya düzeltme yok.',
-      },
-      {
         text: 'Diğer modellerle birlikte Claude sunan çok modelli platform (ör. Cursor veya OpenRouter)',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: 'Bu iş yükü için uygundur (başka hariç tutma yoksa).',
       },
       {
-        text: 'Kendi kullanmadan yalnızca müşteriler için Claude çağrılarını ileten sağlayıcı',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Claude yönlendirmesi hariçtir; müşteri kullanımı sağlayıcıya yüklenmez.',
-      },
-      {
         text: 'Claude içeren ücretli planı olup yalnızca diğer modelleri kullanan müşteri',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: 'Erişim, abonelik veya kredi bulundurmak fiili kullanım değildir.',
-      },
-      {
-        text: 'İlgisiz projede bile herhangi bir platformdan bilerek Claude kullanan geliştirici/şirket',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: 'Kullanım sürdükçe hariçtir; tamamen durunca uygunluk döner.',
       },
       {
         text: 'Müşterinin haberi olmadan otomatik yönlendiricinin Claude seçmesi',
@@ -226,7 +204,6 @@
     genericTitle: 'Genel / Temel Kapsam',
     genericSubtitle: 'NCA şartları öncesindeki standart telif, patent ve dağıtım kuralları.',
     ncaTitle: 'NCA Kapsamı (Bölüm 2 ve 3)',
-    ncaSubtitle: 'Ortak No Capture ve No Anthropic kısıtları ile ihlal kuralları.',
     permissionsHeading: 'İzinler',
     conditionsHeading: 'Koşullar',
     limitationsHeading: 'Sınırlamalar',
@@ -255,7 +232,7 @@
       MITNCA: 'Üçüncü taraf MIT bildirimlerini ayrı tutun ve yalnızca en üstteki telif satırını düzenleyin.',
       BSDNCA: 'Üçüncü taraf BSD bildirimlerini ayrı tutun ve üç koşulun tamamını koruyun.',
       APCNCA: 'İlgili NOTICE atıflarını koruyun ve eski Apache-2.0 şablon başlıklarını kaldırın.',
-      MPLNCA: 'Kapsanan dosyalardaki MPL-2.0 Exhibit A başlıklarını MPLNCA-1.0 Exhibit A ile değiştirin.',
+      MPLNCA: 'Kapsanan dosyalardaki MPL-2.0 Exhibit A başlıklarını MPLNCA-{profile}-1.0 Exhibit A ile değiştirin.',
       LGPLNCA: 'Ek A ve B’ye dokunmayın; NCA üçüncü taraf GNU copyleft bağımlılıklarıyla uyumsuzdur.',
       GPLNCA: 'Ek A’ya dokunmayın; NCA üçüncü taraf GNU copyleft bağımlılıklarıyla uyumsuzdur.',
       AGPLNCA: 'Ek A’ya dokunmayın; NCA üçüncü taraf GNU copyleft bağımlılıklarıyla uyumsuzdur.',
@@ -292,7 +269,7 @@
       wholeSource: 'Nesne kodu dağıtırken karşılık gelen kaynak kodunu sağla',
       sameLicenseWhole: 'Tüm kapsanan eser aynı lisans altında kalmalıdır',
       networkSource: 'Değiştirilmiş sürümlerin uzak ağ kullanıcılarına kaynak kodu sun',
-      ncaRestrictions: '§2–§3 uyumu zorunlu (No Capture, No Anthropic, TDM saklılığı)',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: 'Garanti olmadan sunulur',
       noLiability: 'Yazarlar zararlardan sorumlu değildir',
       noTrademark: 'Marka lisansı verilmez',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b)): araştırma kısıtlayan veya erişimi kapatan AI üreticilerini hariç tutar (§2(c) ve 30 gün düzeltme ile).',
       anthropic: 'Kalıcı hariç tutma (§2(d)): Anthropic, grubu ve ürünleri (Claude ve Claude Code) kalıcı olarak hariçtir.',
-      actualUsers: 'Fiili kullanıcılar (§2(e)): başka projede bile bilerek Anthropic Ürünü kullananlar hariçtir.',
       downstream: 'Alt zincir ve TDM (§2(f)): TDM hakları saklıdır; Anthropic Ürünleriyle işleme yasaktır.',
       independent: 'Bağımsız kullanıcılar (§2(g)): yalnızca §2(b) ile hariç Anthropic dışı AI’da oturum içi çıkarıma izin verilir.',
     },
     breachRules: {
-      thirtyDay: 'NCA dışı ihlaller yazılı bildirimden sonra 30 günde düzelir. §2(b): 30 gün doğrulama; §2(e): kullanım bitince; §2(d): asla.',
-      thirtyDayPatent: '30 günde düzelir ancak Part II §3 uyarınca sonlanan patent hakları geri dönmez. §2(d): asla.',
-      mplPart2: 'Part I §3 NCA’yı; Part II §5 MPL ve patent davalarını yönetir. Birinin geri dönmesi diğerini iptal etmez.',
-      gnuSection8: 'NCA dışı sonlandırma ve geri kazanım Base Terms §8’e tabidir. §2(b): 30 gün; §2(e): kullanım bitince; §2(d): asla.',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: 'Deponuza LICENSE olarak kopyalayın ve yalnızca en üstteki telif satırını doldurun.',
       BSDNCA: 'Üç koşulu koruyun ve katkıcı onayı ima etmeyin.',
       APCNCA: 'Apache şablon metni içermeyen Advanced Permissive & Contribution varyantı. Gerekirse NOTICE ekleyin.',
       MPLNCA: 'LICENSE’a kopyalayın ve Exhibit A’yı kaynak dosyalara veya ilgili klasör LICENSE’ına koyun.',
-      LGPLNCA: 'Ek A (GPL-3.0) ve Ek B’yi (LGPL-3.0) değiştirmeyin. Bildirimlerde LicenseRef-LGPLNCA-1.0 kullanın.',
-      GPLNCA: 'Ek A’yı (GPL-3.0) değiştirmeyin. Bildirimlerde LicenseRef-GPLNCA-1.0 kullanın.',
-      AGPLNCA: 'Ek A’yı (AGPL-3.0) değiştirmeyin. Bildirimlerde LicenseRef-AGPLNCA-1.0 kullanın.',
+      LGPLNCA: 'Ek A (GPL-3.0) ve Ek B’yi (LGPL-3.0) değiştirmeyin. Bildirimlerde LicenseRef-LGPLNCA-{profile}-1.0 kullanın.',
+      GPLNCA: 'Ek A’yı (GPL-3.0) değiştirmeyin. Bildirimlerde LicenseRef-GPLNCA-{profile}-1.0 kullanın.',
+      AGPLNCA: 'Ek A’yı (AGPL-3.0) değiştirmeyin. Bildirimlerde LicenseRef-AGPLNCA-{profile}-1.0 kullanın.',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: 'En sade izin verici şartlar: bildirimi ve lisansı koruyun, kaynak açıklama zorunluluğu yok.',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: 'Kaynak/ikili dağıtımlarda bildirim koruma ve yazılı izin olmadan onay yasağı içeren izin verici lisans.',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: 'Açık patent izni, patent davası sonlandırması ve değişiklik bildirimleri içeren izin verici lisans.',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: 'Kapsanan dosyaları ve değişiklikleri kaynak olarak paylaşın; bağımsız dosyalar farklı lisanslanabilir.',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: 'Birleşik eserler için yeniden bağlama veya paylaşımlı kütüphane desteği isteyen kütüphane copyleft.',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: 'Dağıtılan eserler için karşılık gelen kaynak kodu ve aynı lisansı gerektiren güçlü copyleft.',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: 'Değiştirilmiş sürümlerle uzaktan etkileşen uygun kullanıcılara ağ kaynak sunumu ekleyen güçlü copyleft.',
     },
   },

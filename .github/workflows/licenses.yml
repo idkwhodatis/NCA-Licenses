@@ -7,6 +7,10 @@ on:
       - 'NCA Terms/**'
       - 'Sources/**'
       - 'generate.py'
+      - 'tests/profiles.cjs'
+      - 'docs/data/licenses.js'
+      - 'docs/i18n/**'
+      - 'docs/app.js'
       - '.github/workflows/licenses.yml'
   workflow_dispatch:
 
@@ -29,6 +33,8 @@ jobs:
         run: |
           python3 generate.py
           python3 generate.py --check
+          node --check docs/app.js
+          node tests/profiles.cjs
       - name: Commit changed licenses to the same branch
         run: |
           paths=$(python3 generate.py --list)

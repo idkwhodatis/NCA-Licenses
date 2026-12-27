@@ -7,22 +7,21 @@
 
   var STATUS_MARKER = 'LICENSE STATUS AND INDEPENDENCE';
 
-  var MPL_EXHIBIT_A = [
-    'Exhibit A - Source Code Form License Notice',
-    '-------------------------------------------',
-    '',
-    '  This Source Code Form is governed by the File Copyleft + No Capture',
-    '  and No Anthropic License (MPLNCA-1.0). See the accompanying LICENSE',
-    '  file for the complete terms.',
-    '',
-    'This notice may be placed in the source file or in a LICENSE file in a',
-    'relevant directory where a recipient would be likely to find it.',
-  ].join('\n');
+  var profiles = ['Loose', 'Standard', 'Strict'];
+
+  function variant(id, profile) {
+    var base = LICENSE_MAP[id];
+    if (!base || !profiles.includes(profile)) throw new Error('Invalid license selection');
+    return Object.assign({}, base, {
+      path: profile + '/' + id,
+      spdx: 'LicenseRef-' + id + '-' + profile + '-1.0',
+      profile: profile,
+    });
+  }
 
   var LICENSES = [
     {
       id: 'MITNCA',
-      spdx: 'LicenseRef-MITNCA-1.0',
       upstream: 'MIT',
       categoryKey: 'permissive',
       spectrumLevel: 1,
@@ -63,7 +62,6 @@
     },
     {
       id: 'BSDNCA',
-      spdx: 'LicenseRef-BSDNCA-1.0',
       upstream: 'BSD-3-Clause',
       categoryKey: 'permissive',
       spectrumLevel: 2,
@@ -104,7 +102,6 @@
     },
     {
       id: 'APCNCA',
-      spdx: 'LicenseRef-APCNCA-1.0',
       upstream: 'Apache-2.0',
       categoryKey: 'permissivePatent',
       spectrumLevel: 3,
@@ -145,12 +142,10 @@
     },
     {
       id: 'MPLNCA',
-      spdx: 'LicenseRef-MPLNCA-1.0',
       upstream: 'MPL-2.0',
       categoryKey: 'fileCopyleft',
       spectrumLevel: 4,
       hasAppendices: false,
-      exhibitA: MPL_EXHIBIT_A,
       copyright: {
         exact: 'Copyright (c) <year> <copyright holder>',
         defaultYear: '<year>',
@@ -187,7 +182,6 @@
     },
     {
       id: 'LGPLNCA',
-      spdx: 'LicenseRef-LGPLNCA-1.0',
       upstream: 'LGPL-3.0',
       categoryKey: 'libraryCopyleft',
       spectrumLevel: 5,
@@ -228,7 +222,6 @@
     },
     {
       id: 'GPLNCA',
-      spdx: 'LicenseRef-GPLNCA-1.0',
       upstream: 'GPL-3.0',
       categoryKey: 'strongCopyleft',
       spectrumLevel: 6,
@@ -269,7 +262,6 @@
     },
     {
       id: 'AGPLNCA',
-      spdx: 'LicenseRef-AGPLNCA-1.0',
       upstream: 'AGPL-3.0',
       categoryKey: 'networkCopyleft',
       spectrumLevel: 7,
@@ -363,13 +355,14 @@
 
   var licenseCache = new Map();
 
-  function fetchLicenseText(id) {
+  function fetchLicenseText(license) {
+    var id = license.path;
     if (licenseCache.has(id)) {
       return Promise.resolve(licenseCache.get(id));
     }
 
     var coords = getRepoCoords();
-    var marker = 'SPDX-License-Identifier: LicenseRef-' + id + '-1.0';
+    var marker = 'SPDX-License-Identifier: ' + license.spdx;
 
     var candidates = [
       { source: 'local', url: '../' + id },
@@ -427,7 +420,8 @@
     DEFAULT_REPO: DEFAULT_REPO,
     DEFAULT_BRANCH: DEFAULT_BRANCH,
     STATUS_MARKER: STATUS_MARKER,
-    MPL_EXHIBIT_A: MPL_EXHIBIT_A,
+    profiles: profiles,
+    variant: variant,
     LICENSES: LICENSES,
     LICENSE_MAP: LICENSE_MAP,
     getRepoCoords: getRepoCoords,

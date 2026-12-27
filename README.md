@@ -1,24 +1,66 @@
 # NCA Licenses
 
-Choose **one** standalone file for a project you have authority to license.
-All seven are custom, source-available licenses with the same No Capture
-and No Anthropic restrictions. They are not OSI-approved or interchangeable
-with their upstream licenses. Identifiers are local SPDX LicenseRefs.
+Choose **one profile and one license family**. Each of the 21 standalone
+files is version 1.0. These are custom source-available licenses with
+local SPDX identifiers. They are not OSI-approved or interchangeable
+with upstream licenses.
 
-Use the [web explorer & generator](https://idkwhodatis.github.io/NCA-Licenses/)
-to compare coverage matrices and generate a ready-to-use `LICENSE` file.
+[Compare the profiles](https://idkwhodatis.github.io/NCA-Licenses/#explore/nca)
+or [generate a LICENSE](https://idkwhodatis.github.io/NCA-Licenses/#pick/MITNCA/Standard).
+The website starts with Standard. Only the selected text governs a project.
 
-## Choose a license
+## Choose a profile
 
-| File | Identifier | What eligible recipients must consider |
-| --- | --- | --- |
-| [MITNCA](MITNCA) | `LicenseRef-MITNCA-1.0` | Keep the license and copyright notice. No source disclosure requirement. |
-| [BSDNCA](BSDNCA) | `LicenseRef-BSDNCA-1.0` | Preserve notices in source and binary distributions. No endorsement without written permission. |
-| [APCNCA](APCNCA) | `LicenseRef-APCNCA-1.0` | Express contributor patent grant, patent litigation termination, change notices and applicable NOTICE obligations. |
-| [MPLNCA](MPLNCA) | `LicenseRef-MPLNCA-1.0` | Share covered files and modifications in source form when distributing. Independent files may use separate terms. |
-| [LGPLNCA](LGPLNCA) | `LicenseRef-LGPLNCA-1.0` | Library copyleft. Combined works must meet notice, modification and relinking or shared-library requirements. |
-| [GPLNCA](GPLNCA) | `LicenseRef-GPLNCA-1.0` | Strong copyleft for conveyed covered works, including corresponding source obligations for object code. |
-| [AGPLNCA](AGPLNCA) | `LicenseRef-AGPLNCA-1.0` | Network copyleft. Offer corresponding source to eligible users interacting remotely with a modified version. |
+All three exclude Anthropic and its controlled group permanently, current
+employees even in a personal capacity, and agents or contractors acting for
+them. For an independent provider, the exclusion covers only the Claude
+business and associated operations. Other grounds apply independently.
+
+| Scenario, assuming no other exclusion | Loose | Standard | Strict |
+| --- | --- | --- | --- |
+| Provider builds or improves a Claude integration using the work | Excluded | Excluded | Excluded |
+| User requests Claude processing of this project, directly or via Cursor or OpenRouter | Session only | Prohibited | Prohibited |
+| Provider uses the work for its own Claude training or evaluation | Prohibited | Prohibited | Prohibited |
+| Non-Claude workload on shared infrastructure | Eligible | Eligible | Eligible |
+| User knowingly uses Claude only on unrelated work, even for free | Eligible | Eligible | Excluded |
+| Active paid Claude subscription, including the paid period after cancellation | Eligible | Eligible | Excluded |
+| API auto-recharge, enterprise commitment or ongoing Anthropic-specific funding | Eligible | Eligible | Excluded |
+| Old unused prepaid credits with no current use, payment or auto-recharge | Eligible | Eligible | Eligible |
+| General multi-model plan with no Claude use or dedicated purchase | Eligible | Eligible | Eligible |
+| AI lab meeting the No Capture criteria after exceptions | Eligible on this ground | Excluded | Excluded |
+
+**Loose** permits user-directed transmission, ephemeral inference, transient
+caching and legally required logging under §2(g). Providers have no independent
+reuse rights. **Standard** prohibits processing the project with Anthropic
+Products, including Claude Code with another backend. Its No Capture rules
+cover asymmetric research restrictions and selective frontier access,
+subject to §2(c) exceptions and 30 days of verifiable correction.
+
+**Strict** adds independent use and funding tests to Standard. Use ends
+when invocations cease, active integrations are disabled and there is no
+intent to resume. All subscriptions and ongoing support must also end.
+An unused employer-provided seat alone does not make an employee a subscriber.
+Unknowing routing alone does not exclude the user, but Standard and Strict
+still prohibit Anthropic processing of the work. Review §§2–3 and applicable
+law before adoption. No enforceability or compatibility is assumed.
+
+## Choose a family
+
+| Family | Loose | Standard | Strict | Obligations for eligible recipients |
+| --- | --- | --- | --- | --- |
+| MITNCA | [Loose](Loose/MITNCA) | [Standard](Standard/MITNCA) | [Strict](Strict/MITNCA) | Keep the license and copyright notice. No source disclosure requirement. |
+| BSDNCA | [Loose](Loose/BSDNCA) | [Standard](Standard/BSDNCA) | [Strict](Strict/BSDNCA) | Preserve notices in source and binary distributions. No endorsement without written permission. |
+| APCNCA | [Loose](Loose/APCNCA) | [Standard](Standard/APCNCA) | [Strict](Strict/APCNCA) | Express contributor patent grant, patent litigation termination, change notices and applicable NOTICE obligations. |
+| MPLNCA | [Loose](Loose/MPLNCA) | [Standard](Standard/MPLNCA) | [Strict](Strict/MPLNCA) | Share covered files and modifications in source form when distributing. Independent files may use separate terms. |
+| LGPLNCA | [Loose](Loose/LGPLNCA) | [Standard](Standard/LGPLNCA) | [Strict](Strict/LGPLNCA) | Library copyleft. Combined works must meet notice, modification and relinking or shared-library requirements. |
+| GPLNCA | [Loose](Loose/GPLNCA) | [Standard](Standard/GPLNCA) | [Strict](Strict/GPLNCA) | Strong copyleft for conveyed covered works, including corresponding source obligations for object code. |
+| AGPLNCA | [Loose](Loose/AGPLNCA) | [Standard](Standard/AGPLNCA) | [Strict](Strict/AGPLNCA) | Network copyleft. Offer corresponding source to eligible users interacting remotely with a modified version. |
+
+Each path is `<Profile>/<Family>` and each identifier is
+`LicenseRef-<Family>-<Profile>-1.0`, for example `LicenseRef-MITNCA-Standard-1.0`.
+Use the exact identifier from the chosen file. Switching profiles changes the
+license even when the version number stays the same. The previous unprofiled
+files are [archived in Git](https://github.com/idkwhodatis/NCA-Licenses/tree/ecb8b994efa27be2667181a7bf29eb2a4221389f).
 
 Copy the chosen file to your project's LICENSE. Fill in only the project
 copyright placeholders near the top. Keep all appendices intact. For
@@ -43,51 +85,12 @@ under their earlier license.
   compatible with third-party GNU copyleft dependencies.)*
 - **Update the repo:** Bump the version and note the non-OSI change in
   release notes; replace `LICENSE` (top copyright line only); update SPDX
-  IDs (`LicenseRef-<NAME>-1.0`) in manifests/headers; swap `MPLNCA`
+  IDs (`LicenseRef-<Family>-<Profile>-1.0`) in manifests/headers; swap `MPLNCA`
   Exhibit A or preserve `APCNCA` `NOTICE`; remove old OSI/upstream badges.
-- **Audit AI tooling (§2(f)):** Remove any Claude or Claude Code bots,
-  review actions, or workflows from the repository.
-
-## Shared restrictions
-
-All seven files include the same [status and independence disclaimer](NCA%20Terms/Disclaimer.txt)
-after the project copyright notice.
-
-[Sections 2 and 3](NCA%20Terms/NCA.txt) apply to all seven files.
-
-- No Capture covers asymmetric restrictions on lawful research and selective
-  access to frontier capabilities, subject to specific exceptions and a
-  30-day correction period.
-- Anthropic and its controlled group are permanently excluded. Claude Code
-  with another backend and Claude via another provider are both covered.
-- Only the provider activities serving an Anthropic Product are excluded
-  on that basis. Knowingly making actual use of Claude models, Claude Code,
-  or any other services provided by Anthropic, PBC for one's own purposes
-  is a separate ground, even on unrelated projects, until that use ends.
-
-### Examples under sections 2(d) and 2(e)
-
-Assume no independent exclusion applies. These examples illustrate possible
-uses of multi-model platforms and do not classify any company as a whole.
-
-| Scenario | Result |
-| --- | --- |
-| Cursor or OpenRouter offers Claude alongside other models | Only the Claude offering and its operation are excluded |
-| Shared gateway processes a non-Anthropic model request | Eligible for that workload |
-| Provider forwards Claude calls solely for customers | Claude routing is excluded. Customer use is not attributed to the whole provider |
-| Customer has a paid plan but only uses other models | Eligible |
-| Customer knowingly uses Claude through either platform, even elsewhere | Excluded while that use continues |
-| Router selects Claude without the customer's knowledge | No user exclusion solely for that event. Processing the Work with Claude remains prohibited under 2(f) |
-| Provider separately uses Claude internally for its own development | Assess its own use under 2(e) |
-
-These provisions affect eligibility, including for network deployments.
-Under section 2(f), repositories adopting these licenses must not be
-processed with Anthropic Products (including Claude or Claude Code),
-even for transient inference or caching. Review these terms with counsel
-before adoption. No enforceability or compatibility with third-party
-copyleft terms is assumed. See [AGENTS.md](AGENTS.md) for concise
-instructions on maintaining this repository or applying a license to
-another project.
+- **Audit AI tooling.** Under Loose, verify that processing meets §2(g).
+  Under Standard or Strict, disable Claude workflows for the project.
+  Under Strict, also check ongoing use and payments outside the project.
+  See [AGENTS.md](AGENTS.md) for guidance.
 
 ## Regenerate
 
@@ -100,15 +103,20 @@ python3 generate.py
 python3 generate.py --check
 ```
 
-- `--list` prints the managed root filenames. Only the middle command writes.
-- Edit [NCA.txt](NCA%20Terms/NCA.txt) to update all seven licenses.
+- `--list` prints the 21 managed paths. Only the middle command writes.
+- Edit [NCA.txt](NCA%20Terms/NCA.txt) for common language.
+  [Profile clauses](NCA%20Terms/Profiles/) determine which exclusions,
+  exceptions and recovery rules apply. All variants include the
+  [shared disclaimer](NCA%20Terms/Disclaimer.txt).
   Each file has a matching template in [NCA Terms](NCA%20Terms/).
   [GPL-family.txt](NCA%20Terms/GPL-family.txt) supplies common incorporation
   terms for GPLNCA and LGPLNCA.
 - The generator checks SHA-256 pins and assembles every output before
   writing. `--check` fails if any output is missing or differs byte for byte.
 - The [workflow](.github/workflows/licenses.yml) runs on branch pushes
-  affecting `NCA Terms/`, `Sources/`, the generator or the workflow itself.
+  affecting templates, sources, the generator, website scripts, locale files,
+  profile tests or the workflow itself. It runs `node tests/profiles.cjs` to
+  cross-check the website, README links and all 21 generated files.
   It can also run manually on a branch. It reads the same list of outputs,
   commits only changed license files and pushes to the originating branch.
   The branch must allow writes by the Actions bot.

@@ -97,7 +97,7 @@
     `;
   }
 
-  function parseHash() {
+  function parsePage() {
     var raw = (window.location.hash || '').replace(/^#/, '');
     if (!raw || raw === 'home') {
       return { view: 'home', tab: 'source', licenseId: 'MITNCA' };
@@ -112,7 +112,7 @@
       return { view: 'pick', tab: 'source', licenseId: 'MITNCA' };
     }
     if (raw.indexOf('pick/') === 0) {
-      var id = raw.slice('pick/'.length).toUpperCase();
+      var id = raw.split('/')[1].toUpperCase();
       if (LICENSE_MAP[id]) {
         return { view: 'pick', tab: 'source', licenseId: id };
       }
@@ -121,12 +121,19 @@
     return { view: 'home', tab: 'source', licenseId: 'MITNCA' };
   }
 
+  function parseHash() {
+    var page = parsePage();
+    var profile = window.location.hash.split('/')[2];
+    page.profile = data.profiles.includes(profile) ? profile : 'Standard';
+    return page;
+  }
+
   function buildHash(route) {
     if (route.view === 'home') return '#home';
     if (route.view === 'explore') {
       return route.tab === 'nca' ? '#explore/nca' : '#explore';
     }
-    return '#pick/' + (route.licenseId || 'MITNCA');
+    return '#pick/' + (route.licenseId || 'MITNCA') + '/' + route.profile;
   }
 
   function readInitialTheme() {
@@ -363,7 +370,7 @@
           <${Card}>
             <${CardHeader}>
               <div className="feature-icon"><${Icons.ShieldCheck} /></div>
-              <${CardTitle}>${t.home.card2Title}<//>
+              <${CardTitle}>Standard / Strict · ${t.home.card2Title}<//>
               <${CardDescription}>
                 ${renderWithInlineTooltip(
                   t.home.card2Desc,
@@ -382,7 +389,7 @@
           <${Card}>
             <${CardHeader}>
               <div className="feature-icon"><${Icons.Ban} /></div>
-              <${CardTitle}>${t.home.card3Title}<//>
+              <${CardTitle}>§2(d) · Anthropic<//>
               <${CardDescription}>${t.home.card3Desc}<//>
             <//>
           <//>
@@ -520,23 +527,61 @@
     `;
   }
 
+  function ProfileMatrix(props) {
+    var t = props.t;
+    var p = t.profiles;
+    var scenarios = t.explore.scenarios;
+    var rows = [
+      [p.common, 'excluded', 'excluded', 'excluded'],
+      [scenarios[0].text, 'scoped', 'scoped', 'scoped'],
+      [scenarios[1].text, 'eligible', 'eligible', 'eligible'],
+      [scenarios[2].text, 'eligible', 'eligible', 'eligible'],
+      [p.project + ' · §2(f–g)', 'limited', 'prohibited', 'prohibited'],
+      [scenarios[3].text + ' · §2(f–g)', 'limited', 'prohibited', 'prohibited'],
+      [p.outside, 'allowed', 'allowed', 'excluded'],
+      [p.paid, 'eligible', 'eligible', 'excluded'],
+      [p.support, 'eligible', 'eligible', 'excluded'],
+      [p.idle, 'eligible', 'eligible', 'eligible'],
+      [t.explore.clauses.b.name, 'na', 'excluded', 'excluded'],
+      [scenarios[4].text + ' · §2(c)', 'na', 'eligible', 'eligible'],
+      [scenarios[5].text, 'na', 'limited', 'limited']
+    ];
+    return html`
+      <${Card} className="card-overflow">
+        <${CardHeader}>
+          <${CardTitle}>${t.explore.scenariosTitle}<//>
+          <${CardDescription}>${t.explore.scenariosSubtitle}<//>
+        <//>
+        <div className="table-scroll">
+          <table className="matrix-table profile-table">
+            <thead><tr><th>${t.explore.scenarioCols.scenario}</th>
+              ${data.profiles.map(id => html`<th key=${id}>${id}</th>`)}
+            </tr></thead>
+            <tbody>${rows.map(([label, ...cells], i) => html`
+              <tr key=${i}><td>${label}</td>
+              ${cells.map((cell,j) => html`<td key=${j}><${MatrixCellBadge}
+                tone=${statusTagTone(cell)} label=${t.explore.statusTags[cell] || '—'} /></td>`)}
+              </tr>
+            `)}</tbody>
+          </table>
+        </div>
+        <${CardContent}>${data.profiles.map(id => html`
+          <p key=${id} className="note-box-text"><strong>${id}</strong> · ${p[id]}</p>
+        `)}<//>
+      <//>
+    `;
+  }
+
   function NcaMatrixTab(props) {
     var t = props.t;
-    var clauseKeys = ['b', 'c', 'd', 'e', 'f', 'g'];
+    var clauseKeys = ['b', 'c', 'd', 'f', 'g'];
 
     return html`
       <div className="stack-md">
-        <div className="callout callout-muted">
-          <${Icons.ShieldCheck} className="icon-lg mt-top" />
-          <div className="callout-body">
-            <h3 className="callout-title">${t.explore.ncaBannerTitle}</h3>
-            <p className="callout-text">${t.explore.ncaBannerBody}</p>
-          </div>
-        </div>
-
+        <${ProfileMatrix} t=${t} />
         <${Card} className="card-overflow">
           <${CardHeader}>
-            <${CardTitle} className="card-title-lg">${t.explore.clauseMatrixTitle}<//>
+            <${CardTitle} className="card-title-lg">Standard / Strict · ${t.explore.clauseMatrixTitle}<//>
             <${CardDescription}>${t.explore.clauseMatrixSubtitle}<//>
           <//>
           <div className="table-scroll matrix-table-border-top">
@@ -580,48 +625,6 @@
           </div>
         <//>
 
-        <${Card} className="card-overflow">
-          <${CardHeader}>
-            <${CardTitle} className="card-title-lg">${t.explore.scenariosTitle}<//>
-            <${CardDescription}>${t.explore.scenariosSubtitle}<//>
-          <//>
-          <div className="table-scroll matrix-table-border-top">
-            <table className="matrix-table">
-              <thead>
-                <tr>
-                  <th className="min-w-col-lg">${t.explore.scenarioCols.scenario}</th>
-                  <th className="th-center min-w-sm">${t.explore.scenarioCols.eligible}</th>
-                  <th className="th-center min-w-sm">${t.explore.scenarioCols.processing}</th>
-                  <th className="th-center min-w-sm">${t.explore.scenarioCols.section}</th>
-                  <th className="min-w-col">${t.explore.scenarioCols.outcome}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${t.explore.scenarios.map(function (row, i) {
-                  return html`
-                    <tr key=${i}>
-                      <td className="cell-strong">${row.text}</td>
-                      <td className="td-center">
-                        <${MatrixCellBadge}
-                          tone=${statusTagTone(row.eligible)}
-                          label=${t.explore.statusTags[row.eligible] || row.eligible}
-                        />
-                      </td>
-                      <td className="td-center">
-                        <${MatrixCellBadge}
-                          tone=${statusTagTone(row.processing)}
-                          label=${t.explore.statusTags[row.processing] || row.processing}
-                        />
-                      </td>
-                      <td className="td-center cell-mono-xs">${row.section}</td>
-                      <td className="cell-muted">${row.outcome}</td>
-                    </tr>
-                  `;
-                })}
-              </tbody>
-            </table>
-          </div>
-        <//>
       </div>
     `;
   }
@@ -679,6 +682,12 @@
     return html`<pre className="license-pre">${before}<span className="copyright-highlight">${filledLine}</span>${after}</pre>`;
   }
 
+  function profileWarning(license) {
+    if (license.profile === 'Loose') return 'Allow only eligible user-directed session processing under §2(g). No provider reuse, training or evaluation.';
+    return 'Do not process this project with Anthropic Products (§2(f)).' +
+      (license.profile === 'Strict' ? ' Check ongoing use, active subscriptions and financial support even outside this project (§2(e)).' : '');
+  }
+
   function buildAgentPrompt(license, filledLine, rawUrl, repoUrl) {
     var lines = [
       'Apply the ' + license.id + ' (' + license.spdx + ') custom source-available license to this repository.',
@@ -688,7 +697,7 @@
       '',
       'Steps:',
       '1. Check if this repository already has a LICENSE file or includes third-party code. If so, stop and ask me to confirm I have rights to (re)license it before overwriting anything.',
-      '2. Download the raw text of ' + license.id + ' with LF line endings and save it to `LICENSE` at the repository root.',
+      '2. Download the raw text of ' + license.path + ' with LF line endings and save it to `LICENSE` at the repository root.',
       '3. Replace ONLY the single top copyright placeholder line before `LICENSE STATUS AND INDEPENDENCE`:',
       '   - Replace: `' + license.copyright.exact + '`',
       '   - With:    `' + filledLine + '`',
@@ -700,7 +709,7 @@
     }
 
     lines.push(
-      '4. Update repository metadata to declare `' + license.spdx + '` where applicable (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.) and add a brief notice in `README.md` stating the project uses `' + license.id + '` (`' + license.spdx + '`), a non-OSI custom source-available license with No Capture and No Anthropic restrictions.'
+      '4. Update repository metadata to declare `' + license.spdx + '` where applicable (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.) and add a brief notice in `README.md` stating the project uses `' + license.id + '` (`' + license.spdx + '`), a non-OSI custom source-available license under the ' + license.profile + ' profile.'
     );
 
     if (license.id === 'MPLNCA') {
@@ -712,7 +721,7 @@
     }
 
     lines.push('');
-    lines.push('Important (§2(f)): Do NOT use Anthropic Products (including Claude or Claude Code) to process Covered Artifacts in this repository, even for transient inference, review, or caching.');
+    lines.push(profileWarning(license));
 
     return lines.join('\n');
   }
@@ -726,13 +735,13 @@
       '',
       'Steps:',
       '1. Audit existing `LICENSE`, contributor history, and third-party/vendored code. Stop and confirm I have rights to relicense before overwriting anything. Do NOT rewrite Git history or past releases (relicensing is prospective only).',
-      '2. Fetch `' + license.id + '` (LF line endings) and write it to `LICENSE`, replacing ONLY `' + license.copyright.exact + '` before `LICENSE STATUS AND INDEPENDENCE` with `' + filledLine + '`.',
+      '2. Fetch `' + license.path + '` (LF line endings) and write it to `LICENSE`, replacing ONLY `' + license.copyright.exact + '` before `LICENSE STATUS AND INDEPENDENCE` with `' + filledLine + '`.',
     ];
 
     if (license.hasAppendices) {
       lines.push('   - Keep `APPENDIX A:` (and `APPENDIX B:` if present) byte-for-byte untouched. Flag any third-party GNU copyleft dependencies—NCA terms are incompatible with them.');
     } else if (license.id === 'MPLNCA') {
-      lines.push('   - Replace upstream MPL-2.0 `Exhibit A` headers in covered files with the `MPLNCA-1.0` `Exhibit A` notice.');
+      lines.push('   - Replace upstream MPL-2.0 `Exhibit A` headers in covered files with the `MPLNCA-' + license.profile + '-1.0` `Exhibit A` notice.');
     } else if (license.id === 'APCNCA') {
       lines.push('   - Preserve applicable `NOTICE` attributions and remove upstream Apache-2.0 boilerplate headers.');
     } else {
@@ -741,9 +750,7 @@
 
     lines.push(
       '3. Update metadata/headers to `' + license.spdx + '` (`package.json`, `pyproject.toml`, `Cargo.toml`, `README.md`, source headers), remove outdated OSI/upstream badges, bump the version, and note the non-OSI license change in release notes/changelog.',
-      '4. Audit CI/CD and repo automation and remove any Claude or Claude Code bots, review actions, or workflows (§2(f)).',
-      '',
-      'Important (§2(f)): Do NOT use Anthropic Products (including Claude models, Claude Code, or other Anthropic, PBC services) to process Covered Artifacts.'
+      '4. Audit CI/CD and automation. ' + profileWarning(license)
     );
 
     return lines.join('\n');
@@ -755,7 +762,9 @@
     var lang = props.lang;
     var t = props.t;
 
-    var license = LICENSE_MAP[licenseId] || LICENSES[0];
+    var profile = props.profile;
+    var license = useMemo(() => data.variant(licenseId, profile), [licenseId, profile]);
+    var localized = text => text.replace(/\{profile\}/g, profile);
     var currentYear = useMemo(function () { return String(new Date().getFullYear()); }, []);
 
     var yearState = useState(currentYear);
@@ -767,7 +776,7 @@
     var setAuthor = authorState[1];
 
     var rawState = useState(null);
-    var rawData = rawState[0];
+    var rawData = rawState[0] && rawState[0].path === license.path ? rawState[0] : null;
     var setRawData = rawState[1];
 
     var loadState = useState(true);
@@ -793,14 +802,15 @@
     useEffect(
       function () {
         var cancelled = false;
+        setCopiedKey('');
         setLoading(true);
         setError('');
         setRawData(null);
 
-        fetchLicenseText(license.id)
+        fetchLicenseText(license)
           .then(function (res) {
             if (!cancelled) {
-              setRawData(res);
+              setRawData({ ...res, path: license.path });
               setLoading(false);
             }
           })
@@ -815,7 +825,7 @@
           cancelled = true;
         };
       },
-      [license.id, reloadTick]
+      [license, reloadTick]
     );
 
     var applied = useMemo(
@@ -862,7 +872,9 @@
     );
 
     var licInfo = t.licenses[license.id];
-    var ncaBullets = ['noCapture', 'anthropic', 'actualUsers', 'downstream', 'independent'];
+    var ncaBullets = profile === 'Loose' ? [] : ['noCapture', 'downstream', 'independent'];
+    var exhibit = rawData ? rawData.text.split('Exhibit A - Source Code Form License Notice') : [];
+    var exhibitA = exhibit.length === 2 ? 'Exhibit A - Source Code Form License Notice' + exhibit[1] : '';
 
     return html`
       <div className="page-view">
@@ -871,6 +883,17 @@
           <p className="page-subtitle">${t.pick.subtitle}</p>
         </div>
 
+        <section className="profile-picker">
+          <strong>${t.profiles.label}</strong>
+          <div className="profile-buttons">
+            ${data.profiles.map(id => html`
+              <button type="button" key=${id} aria-pressed=${id === profile}
+                onClick=${() => navigate({ view: 'pick', licenseId, profile: id })}>
+                <strong>${id}</strong><span>${t.profiles[id]}</span>
+              </button>
+            `)}
+          </div>
+        </section>
         <div className="pick-layout">
           <aside className="pick-sidebar">
             <h2 className="sidebar-heading">${t.pick.listHeading}</h2>
@@ -890,7 +913,7 @@
                         ${t.categories[item.categoryKey]}
                       <//>
                     </div>
-                    <span className="sidebar-item-spdx">${item.spdx}</span>
+                    <span className="sidebar-item-spdx">${data.variant(item.id,profile).spdx}</span>
                   </button>
                 `;
               })}
@@ -912,7 +935,7 @@
                 <div className="header-split">
                   <div className="stack-sm">
                     <${CardTitle} className="card-title-xl">
-                      ${license.id} — ${licInfo.fullName}
+                      ${license.id} — ${profile}
                     <//>
                     <${CardDescription}>${licInfo.summary}<//>
                   </div>
@@ -949,7 +972,7 @@
                         return html`
                           <li key=${k} className="breakdown-item">
                             <${Icons.Check} className="tone-success" />
-                            <span>${t.pick.items[k]}</span>
+                            <span>${localized(t.pick.items[k])}</span>
                           </li>
                         `;
                       })}
@@ -963,7 +986,7 @@
                         return html`
                           <li key=${k} className="breakdown-item">
                             <${Icons.Info} className="tone-info" />
-                            <span>${t.pick.items[k]}</span>
+                            <span>${localized(t.pick.items[k])}</span>
                           </li>
                         `;
                       })}
@@ -977,7 +1000,7 @@
                         return html`
                           <li key=${k} className="breakdown-item">
                             <${Icons.AlertCircle} className="tone-warning" />
-                            <span>${t.pick.items[k]}</span>
+                            <span>${localized(t.pick.items[k])}</span>
                           </li>
                         `;
                       })}
@@ -987,7 +1010,7 @@
                   <div className="note-box">
                     <div className="note-box-title">${t.pick.adoptionHeading}</div>
                     <p className="note-box-text">
-                      ${t.pick.adoptionNotes[license.breakdown.adoptionKey]}
+                      ${localized(t.pick.adoptionNotes[license.breakdown.adoptionKey])}
                     </p>
                   </div>
                 <//>
@@ -999,10 +1022,12 @@
                     <${Icons.ShieldAlert} className="tone-muted" />
                     <span>${t.pick.ncaTitle}</span>
                   <//>
-                  <${CardDescription}>${t.pick.ncaSubtitle}<//>
+                  <${CardDescription}>${profile} · ${t.profiles.common}<//>
                 <//>
                 <${CardContent} className="space-y-4">
                   <ul className="breakdown-list">
+                    <li className="breakdown-item">${t.profiles[profile]}</li>
+                    ${profile === 'Strict' && html`<li className="breakdown-item">§2(e) · ${t.profiles.paid} · ${t.profiles.support}</li>`}
                     ${ncaBullets.map(function (k) {
                       return html`
                         <li key=${k} className="breakdown-item">
@@ -1106,7 +1131,7 @@
                           buildAgentPrompt(
                             license,
                             applied.filledLine,
-                            getGithubRawUrl(license.id),
+                            getGithubRawUrl(license.path),
                             getGithubRepoUrl()
                           )
                         );
@@ -1119,7 +1144,7 @@
                     <//>
 
                     <a
-                      href=${getGithubRawUrl(license.id)}
+                      href=${getGithubRawUrl(license.path)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-outline btn-md action-end"
@@ -1129,12 +1154,12 @@
                     </a>
                   </div>
 
-                  ${license.exhibitA &&
+                  ${exhibitA &&
                   html`
                     <div className="action-row">
                       <${Button}
                         variant="outline"
-                        onClick=${function () { handleCopy('exhibitA', license.exhibitA); }}
+                        onClick=${function () { handleCopy('exhibitA', exhibitA); }}
                       >
                         ${copiedKey === 'exhibitA'
                           ? html`<${Icons.Check} className="tone-success" />`
@@ -1186,7 +1211,7 @@
                               <span>${t.pick.retry}</span>
                             <//>
                             <a
-                              href=${getGithubRawUrl(license.id)}
+                              href=${getGithubRawUrl(license.path)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="btn btn-outline btn-sm"
@@ -1243,11 +1268,11 @@
                     </li>
                     <li className="migrate-item">
                       <span className="migrate-bullet" aria-hidden="true"></span>
-                      <span>${t.pick.migrateVariant[license.id]}</span>
+                      <span>${localized(t.pick.migrateVariant[license.id])}</span>
                     </li>
                     <li className="migrate-item">
                       <span className="migrate-bullet" aria-hidden="true"></span>
-                      <span>${t.pick.migrateAi}</span>
+                      <span>${profile === 'Loose' ? t.profiles.Loose : t.pick.migrateAi}</span>
                     </li>
                   </ul>
 
@@ -1261,7 +1286,7 @@
                           buildMigrationPrompt(
                             license,
                             applied.filledLine,
-                            getGithubRawUrl(license.id),
+                            getGithubRawUrl(license.path),
                             getGithubRepoUrl()
                           )
                         );
@@ -1347,6 +1372,7 @@
     var navigate = useCallback(function (next) {
       setRoute(function (prev) {
         var merged = {
+          profile: next.profile || prev.profile || 'Standard',
           view: next.view || prev.view,
           tab: next.tab || prev.tab || 'source',
           licenseId: next.licenseId || prev.licenseId || 'MITNCA',
@@ -1383,7 +1409,7 @@
             ? html`<${HomeView} navigate=${navigate} t=${t} />`
             : route.view === 'explore'
             ? html`<${ExploreView} tab=${route.tab} navigate=${navigate} t=${t} />`
-            : html`<${PickView} licenseId=${route.licenseId} navigate=${navigate} lang=${lang} t=${t} />`}
+            : html`<${PickView} profile=${route.profile} licenseId=${route.licenseId} navigate=${navigate} lang=${lang} t=${t} />`}
         </main>
 
         <footer className="site-footer">

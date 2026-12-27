@@ -1,7 +1,7 @@
-MIT-style + No Capture and No Anthropic License (MITNCA-1.0)
-SPDX-License-Identifier: LicenseRef-MITNCA-1.0
+Three-Clause + No Capture and No Anthropic License (BSDNCA-Standard-1.0)
+SPDX-License-Identifier: LicenseRef-BSDNCA-Standard-1.0
 
-Copyright (c) <year> <copyright holders>
+Copyright (c) <year> <owner>.
 
 LICENSE STATUS AND INDEPENDENCE
 
@@ -17,18 +17,18 @@ their respective owners.
 
 1. LICENSE GRANT
 
-Only recipients who are not Excluded Parties are eligible. The Software
-includes the Work. All permissions below are subject to sections 2 and 3,
-which form part of this permission notice.
+The software is the Work. Only persons and entities other than Excluded
+Parties may exercise the permissions below. The following three conditions
+and sections 2 and 3 of this License apply together. Retain the complete
+License when satisfying the source and binary notice requirements.
 
-Permission is hereby granted, free of charge, to any eligible recipient obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
-The above copyright notice and this permission notice shall be included in all copies or substantial
-portions of the Software.
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 2. NO CAPTURE AND NO ANTHROPIC
 
@@ -92,8 +92,10 @@ alone triggers (b):
   (v) Public Terms pricing, usage quotas or objective capacity waitlists.
 
 (d) Permanent exclusion. Anthropic, PBC and its Controlled Group are
-permanently excluded. Personnel and agents are excluded while acting for
-them. An Anthropic Product means any past, present or future model, tool,
+permanently excluded. All current employees are excluded, even in
+their personal capacity, until employment ends. Contractors and
+agents are excluded while acting for the group.
+An Anthropic Product means any past, present or future model, tool,
 product or service developed or provided by that group, including Claude,
 Claude Code, APIs, SDKs and agents, regardless of branding, host, gateway,
 reseller or underlying model.
@@ -107,37 +109,21 @@ provider's other business nor its other models, customer workloads or
 personnel are excluded merely by association. An independent multi-model
 service does not itself become an Anthropic Product by offering one.
 
-Sections 2(c), 2(g) and the cure periods below do not lift this exclusion
-or authorize processing by an Anthropic Product.
+(e) Project use. Use of or payment for an Anthropic Product outside
+the Work does not by itself disqualify a recipient under this paragraph.
 
-(e) Actual users. A person or entity is excluded while knowingly making
-actual use of an Anthropic Product, directly or through another provider,
-even for work unrelated to the Work. This includes knowingly invoking
-one through an API, agent or automatic router. Merely having access, a
-subscription, credits, an unused integration or a selectable option is
-not actual use. Unknowing routing alone does not trigger this paragraph.
-A pause between sessions does not end ongoing use. Ongoing use ends
-only when the person or entity stops invoking Anthropic Products,
-disables active workflows or integrations that invoke them, and does
-not intend to resume use. Past use alone does not count.
-
-Providing the option described in 2(d), including the integration and
-calls needed solely to deliver it to customers, does not itself count
-as the provider's or its personnel's own use under 2(e). Customers'
-choices are not attributed to the provider or other customers. A
-provider's separate use for its own purposes and independent grounds
-under 2(b) remain subject to their respective rules. An entity's use
-includes authorized use on its behalf. Employment alone does not attribute
-an employer's use to an individual, or private use to an employer.
-
-(f) Reservation and downstream conditions. No rights, including copyright,
-patent or database permissions, pass under this License to Excluded Parties.
-All reservable text and data mining rights, including under Article 4(3)
-of EU Directive 2019/790, are reserved against them. No licensee may use
-an Anthropic Product to process a Covered Artifact, even for transient
-inference or caching. No licensee may knowingly supply or sublicense one
-to an Excluded Party or evade these limits through a proxy. Prohibited
-processing by or for an Excluded Party includes access, copying, scraping,
+(f) Reservation and downstream conditions. Subject only to the express
+processing exceptions in (g), no rights, including copyright, patent or
+database permissions, pass under this License to Excluded Parties. All
+reservable text and data mining rights, including under Article 4(3)
+of EU Directive 2019/790, are reserved against them.
+No licensee may process a Covered Artifact with any Anthropic Product,
+including through agents or intermediaries, even for transient inference
+or caching. This applies even if a router's choice of model alone does
+not make the user an Excluded Party.
+No licensee may knowingly supply or sublicense a Covered Artifact
+to an Excluded Party outside (g) or evade these limits through a proxy.
+Except under (g), prohibited processing by or for an Excluded Party includes access, copying, scraping,
 indexing, inference, training, fine-tuning, distillation, evaluation,
 benchmarking, synthetic data generation, modification and distribution.
 Mere public hosting is not itself a breach. Preserve this entire License,
@@ -158,13 +144,15 @@ knowledge or written notice. Neither exception overrides (d) or (e).
 
 Exclusion ends permissions immediately and prospectively on all copies.
 Earlier compliant acts remain unaffected. Each ground operates independently.
+No cure lifts the permanent group exclusion. Employees, agents and
+providers cease to be excluded under 2(d) when the qualifying role or
+activity ends.
 Exclusion under 2(b) ends only after 30 consecutive days of publicly
 verifiable correction of all triggering conduct by the group, including
 for later-formed members. An intermediary excluded solely for supporting
-the group may instead cease all such support for that period. Exclusion
-under 2(e) ends when all qualifying actual use ceases.
-Eligibility then returns prospectively unless another exclusion or an
-uncured termination applies. No cure restores rights under 2(d).
+the group may instead cease all such support for that period.
+Eligibility returns prospectively unless another exclusion or an
+uncured termination applies.
 
 A breach terminates permissions. For otherwise eligible recipients,
 termination and reinstatement for breaches of other parts of this
@@ -178,8 +166,4 @@ authority.
 
 4. WARRANTY AND LIABILITY
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
-EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-USE OR OTHER DEALINGS IN THE SOFTWARE.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

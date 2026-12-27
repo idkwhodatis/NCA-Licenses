@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['zh-TW'] = {
+  profiles: {
+    "label": "限制級別",
+    "common": "排除 Anthropic、在職員工（含私人用途）及第三方平台的 Claude 業務。",
+    "Loose": "使用者可要求 Claude 暫時推論。禁止供應商自行重用、訓練或評估。",
+    "Standard": "適用 No Capture。禁止用 Claude 處理本專案，允許其他專案使用。",
+    "Strict": "在 Standard 基礎上排除持續使用者（含其他專案）與持續付費者。",
+    "paid": "有效 Claude 付費訂閱（含取消後尚未到期）",
+    "support": "持續付款、企業合約或 API 自動儲值",
+    "idle": "僅剩閒置 API 餘額，無持續使用或付款",
+    "project": "用 Claude 處理本專案",
+    "outside": "僅在無關專案使用 Claude"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: '首頁',
@@ -11,8 +23,7 @@
   home: {
     badge: '原始碼可用 · 非 OSI 認證 · v1.0',
     title: 'NCA 授權條款家族',
-    subtitle:
-      '七份改編自常見開源授權的自訂原始碼可用授權條款。每份皆在標準著作權條款之上，附加完全相同的 No Capture 與 No Anthropic 限制。',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: '瀏覽授權條款',
     pickBtn: '選擇你的授權條款',
     card1Title: '7 種熟悉的基礎模型',
@@ -23,14 +34,12 @@
       '排除利用公開第三方作品訓練或委託訓練通用／基礎 AI 模型，同時不對稱地削弱合法研究或限制前沿模型存取的實體，並提供例外情形與 30 天糾正期。',
     card2ExceptionsTerm: '例外情形',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      '永久排除 Anthropic 及其受控集團、多模型平台中專門服務於 Anthropic 的部分，以及任何明知並實際使用 Claude 模型、Claude Code 或 Anthropic, PBC 提供的任何其他服務的個人或實體。',
+    card3Desc: "排除 Anthropic、在職員工（含私人用途）及第三方平台的 Claude 業務。",
     spectrumTitle: '授權條款光譜',
     spectrumHint: '點擊任意授權條款檢視涵蓋範圍並產生立即可用的 LICENSE 檔案。',
     spectrumLow: '寬鬆型',
     spectrumHigh: '網路 Copyleft',
-    disclaimer:
-      '狀態聲明：全部七份授權使用本地 SPDX LicenseRef 識別碼，未獲 OSI 核准，亦不可與上游原版授權互換。採用前請先諮詢法律顧問。',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: '瀏覽授權條款',
@@ -77,9 +86,6 @@
       installInfo: '安裝資訊',
       trademark: '商標',
     },
-    ncaBannerTitle: '全部 7 份授權的 NCA 條款完全相同',
-    ncaBannerBody:
-      '第 2 條與第 3 條（No Capture 與 No Anthropic）在七份授權中逐字相同。與基礎授權互動的唯一差異在於非 NCA 違約的終止與恢復規則：MITNCA、BSDNCA、APCNCA 採書面通知後 30 天糾正期（APCNCA 保留 Part II §3 的專利終止）；MPLNCA 適用 Part II §5；LGPLNCA、GPLNCA、AGPLNCA 適用併入的 Base Terms §8。',
     clauseMatrixTitle: '條款涵蓋總覽（第 2、3 條）',
     clauseMatrixSubtitle: '涵蓋對象、限制規則、適用例外與資格恢復方式。',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: '永久排除。第三方多模型服務商僅在啟用、託管、路由、營運或分發 Anthropic 產品的範圍內被排除。',
         exceptions: '無。§2(c)、§2(g) 及糾正期皆不得解除此排除。',
         cure: '無糾正期，對 Anthropic 及其受控集團永久有效。',
-      },
-      e: {
-        name: '實際使用者 (§2(e))',
-        target: '任何明知並實際使用 Anthropic 產品的個人或實體（直接或經由第三方），即使僅用於無關專案。',
-        scope: '在持續使用期間排除（會話間隔不代表停止）。僅有存取權、訂閱、額度、未使用整合或不知情自動路由不計入實際使用。',
-        exceptions: '僅為客戶提供 Anthropic 選項不計為服務商自身使用；單純僱傭關係不互相歸責使用。',
-        cure: '停止所有符合條件的實際使用後，資格面向未來恢復。',
       },
       f: {
         name: '權利保留與下游條件 (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic、其受控集團或任何 Anthropic 產品（包括更換其他後端的 Claude Code）',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: '永久排除，無例外或糾正期。',
-      },
-      {
         text: '多模型平台（如 Cursor 或 OpenRouter）在提供其他模型的同時提供 Claude',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: '該非 Anthropic 工作負載合格（假設無其他獨立排除）。',
       },
       {
-        text: '服務商僅為客戶轉發 Claude 呼叫，自身不使用 Claude',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Claude 路由本身被排除，但客戶使用不歸責於服務商整體。',
-      },
-      {
         text: '客戶訂閱含 Claude 的多模型付費方案，但僅使用其他模型',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: '僅有存取權、訂閱或額度不構成實際使用。',
-      },
-      {
-        text: '開發者或公司明知並經由任意平台使用 Claude（即使於無關專案）',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: '持續使用期間排除，完全停止後恢復資格。',
       },
       {
         text: '自動路由器在客戶不知情的情況下選中 Claude',
@@ -226,7 +204,6 @@
     genericTitle: '通用 / 基礎涵蓋',
     genericSubtitle: '加上 NCA 條款前的標準著作權、專利與散佈規則。',
     ncaTitle: 'NCA 涵蓋（第 2、3 條）',
-    ncaSubtitle: '共通的 No Capture 與 No Anthropic 限制及本版本的違約規則。',
     permissionsHeading: '權限',
     conditionsHeading: '條件',
     limitationsHeading: '限制',
@@ -255,7 +232,7 @@
       MITNCA: '保留第三方 MIT 聲明，僅替換頂部著作權行。',
       BSDNCA: '保留第三方 BSD 聲明及全部三項條件。',
       APCNCA: '保留適用的 NOTICE 歸屬聲明，移除原 Apache-2.0 樣板檔頭。',
-      MPLNCA: '將受涵蓋檔案中的 MPL-2.0 Exhibit A 替換為 MPLNCA-1.0 Exhibit A。',
+      MPLNCA: '將受涵蓋檔案中的 MPL-2.0 Exhibit A 替換為 MPLNCA-{profile}-1.0 Exhibit A。',
       LGPLNCA: '保持附錄 A 與 B 原樣；NCA 與第三方 GNU copyleft 相依套件不相容。',
       GPLNCA: '保持附錄 A 原樣；NCA 與第三方 GNU copyleft 相依套件不相容。',
       AGPLNCA: '保持附錄 A 原樣；NCA 與第三方 GNU copyleft 相依套件不相容。',
@@ -292,7 +269,7 @@
       wholeSource: '傳遞目的碼時提供對應原始碼',
       sameLicenseWhole: '整體受涵蓋作品必須維持使用本授權',
       networkSource: '向合格的遠端網路使用者提供修改版本的對應原始碼',
-      ncaRestrictions: '必須遵守 §2–§3（No Capture、No Anthropic 與 TDM 保留）',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: '按現狀提供，不附擔保',
       noLiability: '作者不對損害承擔責任',
       noTrademark: '不授予商標授權',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b))：排除削弱合法研究或限制前沿存取的基礎 AI 建構者，附 §2(c) 例外與 30 天糾正期。',
       anthropic: '永久排除 (§2(d))：Anthropic、其受控集團及產品（含 Claude 與 Claude Code）永久排除。',
-      actualUsers: '實際使用者 (§2(e))：明知使用 Anthropic 產品期間（即使於無關專案）皆被排除，直至停止。',
       downstream: '下游與 TDM (§2(f))：對被排除方保留所有可保留之 TDM 權利；禁止以 Anthropic 產品處理受涵蓋產物。',
       independent: '獨立使用者 (§2(g))：合格使用者可於僅因 §2(b) 被排除的非 Anthropic AI 進行會話級推論。',
     },
     breachRules: {
-      thirtyDay: '非 NCA 違約可於書面通知後 30 天內糾正。§2(b) 需連續 30 天驗證糾正；§2(e) 於停止使用後解除；§2(d) 永久不可恢復。',
-      thirtyDayPatent: '非 NCA 違約可於書面通知後 30 天內糾正，但恢復授權不會恢復依 Part II §3 終止的專利權。§2(d) 永久不可恢復。',
-      mplPart2: 'Part I §3 規範 NCA 排除／違約；Part II §5 規範 MPL 條款與專利訴訟。恢復一部分不會撤銷另一部分的終止。',
-      gnuSection8: 'Base Terms §8 規範合格接收者的非 NCA 違約終止與恢復。§2(b) 糾正期 30 天；§2(e) 停止使用後解除；§2(d) 永久不可恢復。',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: '複製到儲存庫並命名為 LICENSE，僅填寫頂部著作權行。',
       BSDNCA: '完整保留全部三項條件，不得暗示獲得貢獻者背書。',
       APCNCA: 'Advanced Permissive & Contribution 變體，不含上游 Apache 樣板聲明；如需要請附上 NOTICE。',
       MPLNCA: '複製到 LICENSE，並將 Exhibit A 聲明放置於原始碼檔案或相關目錄的 LICENSE 中。',
-      LGPLNCA: '保持附錄 A（GPL-3.0）與附錄 B（LGPL-3.0）未修改，於自己的聲明中使用 LicenseRef-LGPLNCA-1.0。',
-      GPLNCA: '保持附錄 A（GPL-3.0）未修改，於自己的聲明中使用 LicenseRef-GPLNCA-1.0。',
-      AGPLNCA: '保持附錄 A（AGPL-3.0）未修改，於自己的聲明中使用 LicenseRef-AGPLNCA-1.0。',
+      LGPLNCA: '保持附錄 A（GPL-3.0）與附錄 B（LGPL-3.0）未修改，於自己的聲明中使用 LicenseRef-LGPLNCA-{profile}-1.0。',
+      GPLNCA: '保持附錄 A（GPL-3.0）未修改，於自己的聲明中使用 LicenseRef-GPLNCA-{profile}-1.0。',
+      AGPLNCA: '保持附錄 A（AGPL-3.0）未修改，於自己的聲明中使用 LicenseRef-AGPLNCA-{profile}-1.0。',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: '最簡寬鬆條款：保留著作權與授權聲明，無原始碼揭露要求。',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: '寬鬆條款，要求於原始碼與二進位散佈中保留聲明，且未經書面許可不得背書。',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: '寬鬆條款，包含明確貢獻者專利授權、專利訴訟終止與變更聲明。',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: '散佈時須以原始碼形式分享受涵蓋檔案與修改，獨立檔案可採用其他授權。',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: '函式庫級 Copyleft，組合作品須支援重新連結或共享函式庫機制。',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: '強 Copyleft，散佈作品須提供對應原始碼並維持相同授權。',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: '強 Copyleft 外加網路原始碼提供義務，適用於與修改版本遠端互動的合格使用者。',
     },
   },

@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['vi'] = {
+  profiles: {
+    "label": "Hồ sơ",
+    "common": "Loại trừ Anthropic, nhân viên hiện tại kể cả dùng riêng và dịch vụ Claude của nhà cung cấp.",
+    "Loose": "Suy luận tạm thời theo yêu cầu. Nhà cung cấp không được tái dùng, huấn luyện hay đánh giá.",
+    "Standard": "Áp dụng No Capture. Cấm Claude ở đây, cho phép ở dự án khác.",
+    "Strict": "Ngoài Standard, loại trừ người dùng liên tục kể cả nơi khác và người chi trả thường xuyên.",
+    "paid": "Gói trả phí đến ngày hết hạn",
+    "support": "Chi trả định kỳ, hợp đồng doanh nghiệp hoặc tự nạp API",
+    "idle": "Chỉ còn số dư API, không dùng hay thanh toán",
+    "project": "Xử lý dự án này bằng Claude",
+    "outside": "Claude chỉ ở dự án khác"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: 'Trang chủ',
@@ -11,8 +23,7 @@
   home: {
     badge: 'Mã nguồn sẵn có · Không thuộc OSI · v1.0',
     title: 'Gia đình Giấy phép NCA',
-    subtitle:
-      'Bảy bản chuyển thể mã nguồn sẵn có tùy chỉnh từ các giấy phép nguồn mở quen thuộc. Mọi biến thể đều kết hợp điều khoản bản quyền tiêu chuẩn với cùng các hạn chế No Capture và No Anthropic.',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: 'Khám phá giấy phép',
     pickBtn: 'Chọn giấy phép của bạn',
     card1Title: '7 mô hình cơ sở quen thuộc',
@@ -23,14 +34,12 @@
       'Loại trừ các tổ chức huấn luyện hoặc đặt hàng mô hình AI nền tảng từ tác phẩm công khai trong khi cản trở nghiên cứu hợp pháp hoặc hạn chế truy cập tiên tiến, có ngoại lệ và thời gian khắc phục 30 ngày.',
     card2ExceptionsTerm: 'ngoại lệ',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      'Loại trừ vĩnh viễn Anthropic và tập đoàn kiểm soát, hoạt động phục vụ riêng Anthropic trên nền tảng đa mô hình, cùng bất kỳ ai cố ý sử dụng thực tế các mô hình Claude, Claude Code hoặc bất kỳ dịch vụ nào khác do Anthropic, PBC cung cấp.',
+    card3Desc: "Loại trừ Anthropic, nhân viên hiện tại kể cả dùng riêng và dịch vụ Claude của nhà cung cấp.",
     spectrumTitle: 'Phổ giấy phép',
     spectrumHint: 'Nhấp vào bất kỳ giấy phép nào để xem phạm vi và tạo tệp LICENSE sẵn dùng.',
     spectrumLow: 'Dễ dãi',
     spectrumHigh: 'Copyleft mạng',
-    disclaimer:
-      'Lưu ý trạng thái: Cả bảy giấy phép đều dùng mã định danh cục bộ SPDX LicenseRef, không được OSI phê duyệt và không thể thay thế cho giấy phép gốc. Hãy tham khảo luật sư trước khi áp dụng.',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: 'Khám phá giấy phép',
@@ -77,9 +86,6 @@
       installInfo: 'Thông tin cài đặt',
       trademark: 'Nhãn hiệu',
     },
-    ncaBannerTitle: 'Điều khoản NCA giống hệt nhau trên cả 7 giấy phép',
-    ncaBannerBody:
-      'Mục 2 và 3 (No Capture và No Anthropic) giống nhau nguyên văn ở cả bảy biến thể. Điểm khác biệt duy nhất là xử lý vi phạm ngoài NCA: MITNCA, BSDNCA và APCNCA có 30 ngày khắc phục sau thông báo bằng văn bản (APCNCA giữ nguyên chấm dứt sáng chế Part II §3); MPLNCA dùng Part II §5; LGPLNCA, GPLNCA và AGPLNCA dùng Base Terms §8.',
     clauseMatrixTitle: 'Tóm tắt phạm vi điều khoản (Mục 2 & 3)',
     clauseMatrixSubtitle: 'Ai chịu tác động, quy tắc hạn chế, ngoại lệ và cách khôi phục tư cách.',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: 'Loại trừ vĩnh viễn. Nhà cung cấp đa mô hình bên thứ ba chỉ bị loại trừ trong phạm vi vận hành, định tuyến và hỗ trợ tùy chọn Anthropic.',
         exceptions: 'Không có. §2(c), §2(g) và thời hạn khắc phục đều không gỡ bỏ được.',
         cure: 'Không thể khắc phục. Vĩnh viễn với Anthropic và tập đoàn.',
-      },
-      e: {
-        name: 'Người dùng thực tế (§2(e))',
-        target: 'Bất kỳ cá nhân hoặc tổ chức nào cố ý sử dụng Sản phẩm Anthropic trực tiếp hoặc qua nhà cung cấp khác, kể cả cho việc không liên quan.',
-        scope: 'Bị loại trừ trong thời gian còn sử dụng (tạm nghỉ giữa phiên không chấm dứt). Chỉ có quyền truy cập, gói đăng ký, tín dụng hay định tuyến ngoài ý muốn không tính.',
-        exceptions: 'Cung cấp tùy chọn Anthropic chỉ cho khách hàng không tính là sử dụng riêng của nhà cung cấp; quan hệ lao động đơn thuần không gán chéo.',
-        cure: 'Tư cách trở lại cho tương lai sau khi chấm dứt toàn bộ việc sử dụng thực tế.',
       },
       f: {
         name: 'Bảo lưu quyền & Điều kiện hạ nguồn (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic, tập đoàn kiểm soát hoặc mọi Sản phẩm Anthropic (kể cả Claude Code dùng backend khác)',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: 'Loại trừ vĩnh viễn. Không có ngoại lệ hay khắc phục.',
-      },
-      {
         text: 'Nền tảng đa mô hình (vd: Cursor hoặc OpenRouter) cung cấp Claude cùng các mô hình khác',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: 'Đủ điều kiện cho tác vụ này (nếu không có lý do loại trừ khác).',
       },
       {
-        text: 'Nhà cung cấp chỉ chuyển tiếp lệnh gọi Claude cho khách hàng mà không tự dùng',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Định tuyến Claude bị loại trừ nhưng việc dùng của khách không gán cho nhà cung cấp.',
-      },
-      {
         text: 'Khách hàng có gói trả phí đa mô hình (gồm Claude) nhưng chỉ dùng mô hình khác',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: 'Chỉ có quyền truy cập, gói đăng ký hoặc tín dụng không phải sử dụng thực tế.',
-      },
-      {
-        text: 'Nhà phát triển hoặc công ty cố ý dùng Claude qua bất kỳ nền tảng nào, kể cả dự án khác',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: 'Bị loại trừ khi còn sử dụng; kết thúc khi ngừng hoàn toàn.',
       },
       {
         text: 'Bộ định tuyến tự động chọn Claude mà khách hàng không hay biết',
@@ -226,7 +204,6 @@
     genericTitle: 'Phạm vi chung / cơ sở',
     genericSubtitle: 'Quy tắc bản quyền, sáng chế và phân phối tiêu chuẩn trước các điều khoản NCA.',
     ncaTitle: 'Phạm vi NCA (Mục 2 & 3)',
-    ncaSubtitle: 'Các hạn chế No Capture và No Anthropic dùng chung cùng quy tắc vi phạm.',
     permissionsHeading: 'Quyền',
     conditionsHeading: 'Điều kiện',
     limitationsHeading: 'Hạn chế',
@@ -255,7 +232,7 @@
       MITNCA: 'Giữ thông báo MIT của bên thứ ba tách biệt và chỉ sửa dòng bản quyền trên cùng.',
       BSDNCA: 'Giữ thông báo BSD của bên thứ ba tách biệt và bảo toàn cả ba điều kiện.',
       APCNCA: 'Giữ ghi công NOTICE áp dụng và gỡ phần đầu mẫu Apache-2.0 gốc.',
-      MPLNCA: 'Thay phần đầu Exhibit A của MPL-2.0 trong tệp bao phủ bằng Exhibit A của MPLNCA-1.0.',
+      MPLNCA: 'Thay phần đầu Exhibit A của MPL-2.0 trong tệp bao phủ bằng Exhibit A của MPLNCA-{profile}-1.0.',
       LGPLNCA: 'Giữ nguyên Phụ lục A và B; NCA không tương thích với phụ thuộc GNU copyleft của bên thứ ba.',
       GPLNCA: 'Giữ nguyên Phụ lục A; NCA không tương thích với phụ thuộc GNU copyleft của bên thứ ba.',
       AGPLNCA: 'Giữ nguyên Phụ lục A; NCA không tương thích với phụ thuộc GNU copyleft của bên thứ ba.',
@@ -292,7 +269,7 @@
       wholeSource: 'Cung cấp Mã nguồn Tương ứng khi phân phối mã đối tượng',
       sameLicenseWhole: 'Toàn bộ tác phẩm được bao phủ phải giữ dưới giấy phép này',
       networkSource: 'Cung cấp Mã nguồn Tương ứng cho người dùng mạng từ xa của bản sửa đổi',
-      ncaRestrictions: 'Tuân thủ §2–§3 (No Capture, No Anthropic, bảo lưu TDM)',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: 'Cung cấp không kèm bảo hành',
       noLiability: 'Tác giả không chịu trách nhiệm thiệt hại',
       noTrademark: 'Không cấp phép nhãn hiệu',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b)): loại trừ bên xây dựng AI hạn chế nghiên cứu hoặc truy cập (có §2(c) và 30 ngày khắc phục).',
       anthropic: 'Loại trừ vĩnh viễn (§2(d)): Anthropic, tập đoàn và sản phẩm (Claude, Claude Code) bị loại trừ mãi mãi.',
-      actualUsers: 'Người dùng thực tế (§2(e)): bị loại trừ khi cố ý dùng Sản phẩm Anthropic, kể cả ngoài dự án.',
       downstream: 'Hạ nguồn & TDM (§2(f)): bảo lưu quyền TDM; cấm xử lý bằng Sản phẩm Anthropic.',
       independent: 'Người dùng độc lập (§2(g)): cho phép suy luận theo phiên trên AI không phải Anthropic chỉ bị loại theo §2(b).',
     },
     breachRules: {
-      thirtyDay: 'Vi phạm ngoài NCA khắc phục trong 30 ngày sau thông báo văn bản. §2(b): 30 ngày xác minh; §2(e): khi ngừng; §2(d): không bao giờ.',
-      thirtyDayPatent: 'Khắc phục trong 30 ngày nhưng không khôi phục quyền sáng chế đã chấm dứt theo Part II §3. §2(d): không bao giờ.',
-      mplPart2: 'Part I §3 điều chỉnh NCA; Part II §5 điều chỉnh MPL và kiện sáng chế. Khôi phục một phần không hủy phần còn lại.',
-      gnuSection8: 'Base Terms §8 điều chỉnh chấm dứt và khôi phục ngoài NCA. §2(b): 30 ngày; §2(e): khi ngừng; §2(d): không bao giờ.',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: 'Sao chép vào kho dưới tên LICENSE và chỉ điền dòng bản quyền trên cùng.',
       BSDNCA: 'Giữ nguyên cả ba điều kiện và không ngụ ý sự bảo chứng từ người đóng góp.',
       APCNCA: 'Biến thể Advanced Permissive & Contribution không có phần mẫu Apache. Đính kèm NOTICE nếu cần.',
       MPLNCA: 'Sao chép vào LICENSE và đặt Exhibit A vào tệp nguồn hoặc LICENSE thư mục liên quan.',
-      LGPLNCA: 'Giữ nguyên Phụ lục A (GPL-3.0) và B (LGPL-3.0). Dùng LicenseRef-LGPLNCA-1.0 trong thông báo của bạn.',
-      GPLNCA: 'Giữ nguyên Phụ lục A (GPL-3.0). Dùng LicenseRef-GPLNCA-1.0 trong thông báo của bạn.',
-      AGPLNCA: 'Giữ nguyên Phụ lục A (AGPL-3.0). Dùng LicenseRef-AGPLNCA-1.0 trong thông báo của bạn.',
+      LGPLNCA: 'Giữ nguyên Phụ lục A (GPL-3.0) và B (LGPL-3.0). Dùng LicenseRef-LGPLNCA-{profile}-1.0 trong thông báo của bạn.',
+      GPLNCA: 'Giữ nguyên Phụ lục A (GPL-3.0). Dùng LicenseRef-GPLNCA-{profile}-1.0 trong thông báo của bạn.',
+      AGPLNCA: 'Giữ nguyên Phụ lục A (AGPL-3.0). Dùng LicenseRef-AGPLNCA-{profile}-1.0 trong thông báo của bạn.',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: 'Điều khoản dễ dãi tối thiểu: giữ thông báo và giấy phép, không yêu cầu công bố mã nguồn.',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: 'Dễ dãi kèm bảo toàn thông báo nguồn/nhị phân và cấm bảo chứng khi chưa có phép bằng văn bản.',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: 'Dễ dãi có cấp phép sáng chế rõ ràng, chấm dứt khi kiện sáng chế và ghi chú thay đổi.',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: 'Chia sẻ tệp bao phủ và sửa đổi ở dạng mã nguồn; tệp độc lập có thể dùng giấy phép riêng.',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft thư viện yêu cầu liên kết lại hoặc thư viện dùng chung cho tác phẩm kết hợp.',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft mạnh yêu cầu Mã nguồn Tương ứng và cùng giấy phép cho tác phẩm phân phối.',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft mạnh kèm cung cấp mã nguồn qua mạng cho người dùng từ xa đủ điều kiện của bản sửa đổi.',
     },
   },

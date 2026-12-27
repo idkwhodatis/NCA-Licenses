@@ -1,0 +1,34 @@
+(e) Actual users. A person or entity is excluded while knowingly making
+actual use of an Anthropic Product, directly or through another provider,
+even for work unrelated to the Work. This includes knowingly invoking
+one through an API, agent or automatic router. Mere access, unused
+credits or an unused integration do not constitute actual use.
+Unknowing routing alone does not trigger this paragraph.
+A pause between sessions does not end ongoing use. Ongoing use ends
+only when the person or entity stops invoking Anthropic Products,
+disables active workflows or integrations that invoke them, and does
+not intend to resume use. Past use alone does not count.
+
+Providing the option described in 2(d), including the integration and
+calls needed solely to deliver it to customers, does not itself count
+as the provider's or its personnel's own use under 2(e). Customers'
+choices are not attributed to the provider or other customers. A
+provider's separate use for its own purposes and independent grounds
+under 2(b) remain subject to their respective rules. An entity's use
+includes authorized use on its behalf. Employment alone does not attribute
+an employer's use to an individual, or private use to an employer.
+
+Active subscriptions and ongoing financial support. A person or entity
+is also excluded while holding an active paid Anthropic subscription
+(including through the paid term after cancellation), maintaining automatic
+Anthropic API replenishment, or knowingly maintaining ongoing payments, purchase
+commitments or financial support directly to the group or specifically
+for its products through another party. This includes recurring purchases
+and enterprise contracts even without use. General platform fees without
+Anthropic-specific purchases, passive investments, incidental indirect
+benefits, completed one-time payments and idle prepaid balances alone do
+not qualify. A seat merely offered by an employer is not an employee's
+subscription. Anthropic-specific costs and contracts solely for providing the
+option under (d) do not exclude unrelated operations. Each ground ends only
+when the corresponding use, subscription, auto-recharge, payment or
+commitment has ended.

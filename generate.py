@@ -68,13 +68,13 @@ def file_terms(mpl):
     return body.rstrip()
 
 
-def patent_terms(apache):
+def patent_terms(apache, identifier):
     # The original name, application instructions and boilerplate do not
     # apply to a custom grant. Part II must refer to the whole license,
     # omit the stripped Appendix reference and match Part I control rules.
     body = apache[apache.index("1. Definitions."):apache.index("END OF TERMS AND CONDITIONS")]
     body = replace_section(body, '"License" shall mean', '\n\n"Licensor"',
-                           '"License" shall mean Parts I and II of APCNCA-1.0.')
+                           f'"License" shall mean Parts I and II of {identifier}.')
     body = replace_exact(
         body,
         'For the purposes of this definition, "control" means (i) the power, '
@@ -88,11 +88,33 @@ def patent_terms(apache):
     return body.rstrip()
 
 
-def build():
+PROFILES = ("Loose", "Standard", "Strict")
+
+
+def profile_terms(profile):
+    def clause(name):
+        return (TERMS / "Profiles" / (name + ".txt")).read_text(encoding="utf-8").strip()
+
+    loose = profile == "Loose"
+    rules = clause(profile)
+    if loose:
+        inference = clause("UserProcessing")
+    else:
+        inference = clause("Inference")
+    return template("NCA").substitute(
+        heading="NO ANTHROPIC" if loose else "NO CAPTURE AND NO ANTHROPIC",
+        capture="(b) and (c) Reserved. No conduct-based exclusion applies." if loose
+                else clause("NoCapture"),
+        rules=rules,
+        project="" if loose else clause("Project"),
+        inference=inference,
+        exit="" if loose else clause("Recovery"),
+    )
+
+
+def build_profile(profile):
     status = (TERMS / "Disclaimer.txt").read_text(encoding="utf-8").strip()
-    nca = (TERMS / "NCA.txt").read_text(encoding="utf-8").strip()
-    if not nca.startswith("2. ") or "\n3. " not in nca:
-        raise SystemExit("Expected NCA sections 2 and 3")
+    nca = profile_terms(profile)
     mit = source("MIT")
     permission, disclaimer = mit[mit.index("Permission is hereby"):].split("\n\nTHE SOFTWARE")
     permission = permission.replace("any person obtaining", "any eligible recipient obtaining")
@@ -100,11 +122,16 @@ def build():
     conditions, warranty = bsd[bsd.index("Redistribution and use"):].split("\n\nTHIS SOFTWARE")
     gpl = source("GPL-3.0")
     family = template("GPL-family")
+    restriction = "No Anthropic" if profile == "Loose" else "No Capture and No Anthropic"
 
     def render(name, **values):
-        identifier = name + "-1.0"
+        identifier = f"{name}-{profile}-1.0"
+        if name in ("GPLNCA", "LGPLNCA"):
+            values["copyleft"] = family.substitute(identifier=identifier)
+        if name == "APCNCA":
+            values["patent_terms"] = patent_terms(source("Apache-2.0"), identifier)
         values.update(nca=nca, status=status)
-        text = template(name).substitute(**values)
+        text = template(name).substitute(identifier=identifier, restriction=restriction, **values)
         if not all(text.count(x) == 1 for x in values.values()):
             raise SystemExit(f"{name} must include each required component exactly once")
         if f"SPDX-License-Identifier: LicenseRef-{identifier}\n" not in text:
@@ -114,13 +141,17 @@ def build():
     return {
         "MITNCA": render("MITNCA", permission=permission, disclaimer="THE SOFTWARE" + disclaimer),
         "BSDNCA": render("BSDNCA", conditions=conditions, disclaimer="THIS SOFTWARE" + warranty),
-        "APCNCA": render("APCNCA", patent_terms=patent_terms(source("Apache-2.0"))),
+        "APCNCA": render("APCNCA"),
         "MPLNCA": render("MPLNCA", file_terms=file_terms(source("MPL-2.0"))),
-        "LGPLNCA": render("LGPLNCA", copyleft=family.substitute(identifier="LGPLNCA-1.0"),
-                          gpl=gpl, lgpl=source("LGPL-3.0")),
-        "GPLNCA": render("GPLNCA", copyleft=family.substitute(identifier="GPLNCA-1.0"), gpl=gpl),
+        "LGPLNCA": render("LGPLNCA", gpl=gpl, lgpl=source("LGPL-3.0")),
+        "GPLNCA": render("GPLNCA", gpl=gpl),
         "AGPLNCA": render("AGPLNCA", agpl=source("AGPL-3.0")),
     }
+
+
+def build():
+    return {f"{profile}/{name}": content for profile in PROFILES
+            for name, content in build_profile(profile).items()}
 
 
 def main():
@@ -141,6 +172,7 @@ def main():
             if not path.is_file() or path.read_bytes() != data:
                 stale.append(name)
         else:
+            path.parent.mkdir(exist_ok=True)
             path.write_bytes(data)
     if stale:
         raise SystemExit("Regenerate with python3 generate.py: " + ", ".join(stale))

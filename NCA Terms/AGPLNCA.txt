@@ -1,5 +1,5 @@
-Network Copyleft + No Capture and No Anthropic License (AGPLNCA-1.0)
-SPDX-License-Identifier: LicenseRef-AGPLNCA-1.0
+Network Copyleft + $restriction License ($identifier)
+SPDX-License-Identifier: LicenseRef-$identifier
 
 Copyright (C) <year>  <name of author>
 
@@ -19,7 +19,7 @@ at https://www.gnu.org/licenses/agpl-3.0.html.
 
 The Base Terms are incorporated as contractual terms, not as an
 independent grant under that license. In the incorporated terms, "this
-License" refers to AGPLNCA-1.0, and "Program" refers to the Work.
+License" refers to $identifier, and "Program" refers to the Work.
 In case of conflict between the Base Terms and this document, this
 document controls. In particular:
 
@@ -47,7 +47,7 @@ $nca
 
 Base Terms sections 15 through 17 apply.
 
-END OF AGPLNCA-1.0 TERMS
+END OF $identifier TERMS
 
 APPENDIX A: UNMODIFIED GNU AGPL-3.0 REFERENCE TEXT
 

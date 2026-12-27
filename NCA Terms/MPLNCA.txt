@@ -1,5 +1,5 @@
-File Copyleft + No Capture and No Anthropic License (MPLNCA-1.0)
-SPDX-License-Identifier: LicenseRef-MPLNCA-1.0
+File Copyleft + $restriction License ($identifier)
+SPDX-License-Identifier: LicenseRef-$identifier
 
 Copyright (c) <year> <copyright holder>
 
@@ -35,8 +35,7 @@ $file_terms
 Exhibit A - Source Code Form License Notice
 -------------------------------------------
 
-  This Source Code Form is governed by the File Copyleft + No Capture
-  and No Anthropic License (MPLNCA-1.0). See the accompanying LICENSE
+  This Source Code Form is governed by the File Copyleft + $restriction License ($identifier). See the accompanying LICENSE
   file for the complete terms.
 
 This notice may be placed in the source file or in a LICENSE file in a

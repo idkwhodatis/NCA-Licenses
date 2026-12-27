@@ -1,0 +1,4 @@
+No licensee may process a Covered Artifact with any Anthropic Product,
+including through agents or intermediaries, even for transient inference
+or caching. This applies even if a router's choice of model alone does
+not make the user an Excluded Party.

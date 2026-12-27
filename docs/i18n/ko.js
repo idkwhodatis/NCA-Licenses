@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['ko'] = {
+  profiles: {
+    "label": "제한 등급",
+    "common": "Anthropic, 재직 직원(개인 용도 포함), 제공업체의 Claude 사업은 제외됩니다.",
+    "Loose": "사용자 요청에 한해 임시 추론 허용. 제공업체의 재사용, 훈련 및 평가 금지.",
+    "Standard": "No Capture 적용. 이 프로젝트에 Claude 사용 금지. 다른 프로젝트는 허용.",
+    "Strict": "Standard에 더해 타 프로젝트 포함 지속 사용자와 정기 결제자도 제외.",
+    "paid": "유료 구독 중(취소 후 만료일까지 포함)",
+    "support": "정기 결제, 기업 계약 또는 API 자동 충전",
+    "idle": "사용이나 결제 없이 API 잔액만 보유",
+    "project": "이 프로젝트를 Claude로 처리",
+    "outside": "관련 없는 프로젝트에만 Claude 사용"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: '홈',
@@ -11,8 +23,7 @@
   home: {
     badge: '소스 어베일러블 · 비-OSI · v1.0',
     title: 'NCA 라이선스 패밀리',
-    subtitle:
-      '친숙한 오픈소스 라이선스를 기반으로 한 7개의 맞춤 소스 어베일러블 라이선스입니다. 모든 변형에 동일한 No Capture 및 No Anthropic 제한이 적용됩니다.',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: '라이선스 살펴보기',
     pickBtn: '내 라이선스 선택',
     card1Title: '7가지 친숙한 기본 모델',
@@ -23,14 +34,12 @@
       '공개 저작물로 범용 AI 모델을 학습·위탁하면서 적법한 연구를 저해하거나 프론티어 접근을 제한하는 주체를 제외하며, 예외와 30일 시정 기간을 둡니다.',
     card2ExceptionsTerm: '예외',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      'Anthropic 및 지배 그룹, 멀티모델 제공자의 Anthropic 전용 운영, 그리고 Claude 모델, Claude Code 또는 Anthropic, PBC가 제공하는 기타 서비스를 인지하며 실제로 이용하는 모든 주체를 영구적으로 제외합니다.',
+    card3Desc: "Anthropic, 재직 직원(개인 용도 포함), 제공업체의 Claude 사업은 제외됩니다.",
     spectrumTitle: '라이선스 스펙트럼',
     spectrumHint: '각 라이선스를 클릭해 세부 내용을 확인하고 LICENSE 파일을 생성하세요.',
     spectrumLow: '퍼미시브',
     spectrumHigh: '네트워크 카피레프트',
-    disclaimer:
-      '상태 안내: 7개 라이선스 모두 로컬 SPDX LicenseRef 식별자를 사용하며 OSI 승인을 받지 않았고 원본 라이선스와 호환되지 않습니다. 채택 전 법률 검토를 권장합니다.',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: '라이선스 살펴보기',
@@ -77,9 +86,6 @@
       installInfo: '설치 정보',
       trademark: '상표',
     },
-    ncaBannerTitle: '7개 라이선스 전체에 동일한 NCA 조항',
-    ncaBannerBody:
-      '제2조와 제3조(No Capture 및 No Anthropic)는 7종 모두 문구까지 동일합니다. 기본 라이선스와 달라지는 부분은 비-NCA 위반 종료 규정뿐입니다: MITNCA·BSDNCA·APCNCA는 서면 통지 후 30일 시정(APCNCA는 Part II §3 특허 종료 유지), MPLNCA는 Part II §5, LGPLNCA·GPLNCA·AGPLNCA는 Base Terms §8을 따릅니다.',
     clauseMatrixTitle: '조항 적용 요약 (제2·3조)',
     clauseMatrixSubtitle: '적용 대상, 제한 사항, 예외 및 자격 회복 조건.',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: '영구 제외. 제3자 멀티모델 제공자는 Anthropic 옵션의 호스팅·라우팅·지원 범위에 한해 제외됩니다.',
         exceptions: '없음. §2(c), §2(g) 및 시정 기간이 적용되지 않습니다.',
         cure: '시정 불가. Anthropic 및 지배 그룹에 영구 적용.',
-      },
-      e: {
-        name: '실제 사용자 (§2(e))',
-        target: '무관한 작업이라도 직접 또는 타 플랫폼을 통해 Anthropic 제품을 인지하며 실제 사용하는 개인·법인.',
-        scope: '지속 사용 중에는 제외(세션 간 휴식은 종료 아님). 단순 접근권·구독·크레딧·무지한 자동 라우팅은 제외.',
-        exceptions: '고객 제공만을 위한 통합은 제공자의 자체 사용으로 보지 않으며, 고용만으로 상호 귀속되지 않습니다.',
-        cure: '해당하는 모든 실제 사용을 중단하면 장래에 대해 자격이 회복됩니다.',
       },
       f: {
         name: '권리 유보 및 하류 조건 (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic, 지배 그룹 또는 모든 Anthropic 제품(다른 백엔드를 쓰는 Claude Code 포함)',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: '영구 제외. 예외 및 시정 없음.',
-      },
-      {
         text: '다른 모델과 함께 Claude를 제공하는 멀티모델 플랫폼(예: Cursor, OpenRouter)',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: '해당 비-Anthropic 워크로드는 적격(별도 제외 사유 없을 시).',
       },
       {
-        text: '자체 사용 없이 고객용으로만 Claude 호출을 전달하는 제공자',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Claude 라우팅만 제외되며 고객 사용이 제공자 전체에 귀속되지 않습니다.',
-      },
-      {
         text: 'Claude가 포함된 유료 플랜을 보유했지만 다른 모델만 사용하는 고객',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: '단순 접근권·구독·크레딧은 실제 사용이 아닙니다.',
-      },
-      {
-        text: '무관한 프로젝트에서도 어떤 플랫폼으로든 Claude를 인지하고 사용하는 개발자·기업',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: '지속 사용 중 제외; 완전 중단 시 자격 회복.',
       },
       {
         text: '고객 모르게 자동 라우터가 Claude를 선택',
@@ -226,7 +204,6 @@
     genericTitle: '일반 / 기본 범위',
     genericSubtitle: 'NCA 조항 적용 전의 표준 저작권·특허·배포 규칙.',
     ncaTitle: 'NCA 범위 (제2·3조)',
-    ncaSubtitle: '공통 No Capture 및 No Anthropic 제한과 변형별 위반 규정.',
     permissionsHeading: '허가',
     conditionsHeading: '조건',
     limitationsHeading: '제한',
@@ -255,7 +232,7 @@
       MITNCA: '제3자 MIT 고지는 별도로 유지하고 상단 저작권 줄만 수정하세요.',
       BSDNCA: '제3자 BSD 고지는 별도로 유지하고 세 가지 조건을 모두 보존하세요.',
       APCNCA: '해당 NOTICE 귀속을 유지하고 기존 Apache-2.0 표준 헤더를 제거하세요.',
-      MPLNCA: '대상 파일의 MPL-2.0 Exhibit A를 MPLNCA-1.0 Exhibit A로 교체하세요.',
+      MPLNCA: '대상 파일의 MPL-2.0 Exhibit A를 MPLNCA-{profile}-1.0 Exhibit A로 교체하세요.',
       LGPLNCA: '부록 A·B를 그대로 유지하세요. NCA는 제3자 GNU 카피레프트 의존성과 호환되지 않습니다.',
       GPLNCA: '부록 A를 그대로 유지하세요. NCA는 제3자 GNU 카피레프트 의존성과 호환되지 않습니다.',
       AGPLNCA: '부록 A를 그대로 유지하세요. NCA는 제3자 GNU 카피레프트 의존성과 호환되지 않습니다.',
@@ -292,7 +269,7 @@
       wholeSource: '오브젝트 코드 배포 시 대응 소스 코드 제공',
       sameLicenseWhole: '전체 대상 저작물은 동일 라이선스를 유지해야 함',
       networkSource: '수정본의 적격 원격 네트워크 사용자에게 대응 소스 제공',
-      ncaRestrictions: '§2–§3 준수(No Capture, No Anthropic, TDM 유보)',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: '무보증으로 제공',
       noLiability: '저작자는 손해에 대해 책임지지 않음',
       noTrademark: '상표 라이선스 미부여',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b)): 연구 저해·폐쇄적 접근을 행하는 AI 개발자 제외(§2(c) 예외 및 30일 시정).',
       anthropic: '영구 제외 (§2(d)): Anthropic, 지배 그룹 및 제품(Claude, Claude Code 포함) 영구 제외.',
-      actualUsers: '실제 사용자 (§2(e)): 무관한 프로젝트라도 Anthropic 제품을 인지하고 사용 중이면 제외.',
       downstream: '하류 및 TDM (§2(f)): 제외 대상에 TDM 권리 유보; Anthropic 제품 처리 금지.',
       independent: '독립 사용자 (§2(g)): §2(b)만으로 제외된 비-Anthropic AI에서의 세션 추론 허용.',
     },
     breachRules: {
-      thirtyDay: '비-NCA 위반은 서면 통지 후 30일 내 시정 가능. §2(b): 30일 검증 시정; §2(e): 중단 시 종료; §2(d): 불가.',
-      thirtyDayPatent: '서면 통지 후 30일 내 시정 가능하나 Part II §3으로 종료된 특허권은 복구되지 않습니다. §2(d): 불가.',
-      mplPart2: 'Part I §3은 NCA, Part II §5는 MPL 및 특허 소송에 적용됩니다. 한쪽 복구는 다른 쪽을 취소하지 않습니다.',
-      gnuSection8: '비-NCA 위반 종료·복구에는 Base Terms §8이 적용됩니다. §2(b): 30일; §2(e): 중단 시; §2(d): 불가.',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: '저장소에 LICENSE로 복사하고 상단 저작권 줄만 작성하세요.',
       BSDNCA: '세 가지 조건을 모두 유지하고 기여자의 보증을 암시하지 마세요.',
       APCNCA: 'Apache 상투어 없는 Advanced Permissive & Contribution 변형입니다. 필요 시 NOTICE를 포함하세요.',
       MPLNCA: 'LICENSE로 복사하고 소스 파일이나 디렉터리 LICENSE에 Exhibit A를 넣으세요.',
-      LGPLNCA: '부록 A(GPL-3.0)와 B(LGPL-3.0)를 무수정 유지하고 자체 고지에는 LicenseRef-LGPLNCA-1.0을 사용하세요.',
-      GPLNCA: '부록 A(GPL-3.0)를 무수정 유지하고 자체 고지에는 LicenseRef-GPLNCA-1.0을 사용하세요.',
-      AGPLNCA: '부록 A(AGPL-3.0)를 무수정 유지하고 자체 고지에는 LicenseRef-AGPLNCA-1.0을 사용하세요.',
+      LGPLNCA: '부록 A(GPL-3.0)와 B(LGPL-3.0)를 무수정 유지하고 자체 고지에는 LicenseRef-LGPLNCA-{profile}-1.0을 사용하세요.',
+      GPLNCA: '부록 A(GPL-3.0)를 무수정 유지하고 자체 고지에는 LicenseRef-GPLNCA-{profile}-1.0을 사용하세요.',
+      AGPLNCA: '부록 A(AGPL-3.0)를 무수정 유지하고 자체 고지에는 LicenseRef-AGPLNCA-{profile}-1.0을 사용하세요.',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: '최소한의 퍼미시브 조건: 고지와 라이선스를 유지하며 소스 공개 의무가 없습니다.',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: '소스·바이너리 고지 유지 및 서면 허가 없는 보증 금지가 포함된 퍼미시브 조건.',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: '명시적 특허 허여, 특허 소송 종료, 변경 고지를 갖춘 퍼미시브 조건.',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: '대상 파일과 수정본을 소스 형태로 공유하며 독립 파일은 다른 조건을 쓸 수 있습니다.',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: '결합 저작물에 재링크 또는 공유 라이브러리 지원을 요구하는 라이브러리 카피레프트.',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: '배포 저작물에 대응 소스 제공과 동일 라이선스를 요구하는 강력 카피레프트.',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: '수정본의 적격 원격 네트워크 사용자에게 소스 제공 의무를 더한 강력 카피레프트.',
     },
   },

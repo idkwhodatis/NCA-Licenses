@@ -1,0 +1,9 @@
+(g) Independent users. Despite (b) and (f), an eligible user may submit
+a Covered Artifact for the user's own eligible purposes to a third-party
+AI service other than an Anthropic Product. A provider excluded solely
+under (b) may perform only session-scoped inference, transient prompt
+caching and legally required security or abuse logging for that user.
+No retention beyond this scope, training or evaluation is authorized by
+this exception. Good-faith dealings with a party excluded solely under
+(b) are not a breach absent public announcement of that status, actual
+knowledge or written notice. Neither exception overrides (d) or (e).

@@ -1,5 +1,5 @@
-Three-Clause + No Capture and No Anthropic License (BSDNCA-1.0)
-SPDX-License-Identifier: LicenseRef-BSDNCA-1.0
+Three-Clause + $restriction License ($identifier)
+SPDX-License-Identifier: LicenseRef-$identifier
 
 Copyright (c) <year> <owner>.
 

@@ -1,0 +1,43 @@
+(b) No Capture. An entity is excluded if its Controlled Group trains,
+post-trains or commissions a general-purpose or foundation AI model using
+publicly available third-party works, including through base models or
+synthetic data, and does either of the following for that model, its
+family or successors:
+
+  (i) Blocks or materially degrades lawful scientific, software, defensive
+  security or AI/ML research in a public model by policy, classifier or
+  capability limit while keeping an internal or privileged model free of
+  that limitation. Research includes pretraining, architecture, tokenizers,
+  optimization and scaling.
+
+  (ii) Offers or deploys a frontier general-purpose model or capability
+  tier externally for invitees, discretionary applicants selected by the
+  provider, government-selected users or exclusive partners, while the
+  public lacks substantially equivalent capabilities on practically
+  obtainable, nondiscriminatory published terms (Public Terms).
+
+This extends to personnel and agents only when acting for that group,
+and to intermediaries only insofar as they host, operate, fine-tune,
+evaluate or distribute the triggering model or service for the group
+or supply it training or evaluation data.
+
+(c) Exceptions to (b) only. A model does not trigger (b) if unrestricted
+weights of the uncapped or gated model or a substantially equivalent
+model are publicly released for use and research. None of the following
+alone triggers (b):
+
+  (i) Narrow safeguards strictly against unlawful acts, child sexual
+  abuse material, nonconsensual intimate imagery, chemical, biological,
+  radiological or nuclear weapons, unauthorized active cyberattacks or
+  malware, when not a pretext for (b).
+  (ii) Compliance with binding law, sanctions or export controls.
+  (iii) One noncommercial testing, red-team or rollout period of at most
+  90 consecutive days from first external access per model family, ending
+  in general availability, open weights or permanent withdrawal. Renaming
+  or relaunching does not restart it.
+  (iv) For (b)(ii) only, strictly internal models, noncommercial academic
+  peer review up to 180 days before publication, bespoke vertical models
+  trained predominantly on one client's proprietary data for that client,
+  or narrow defensive cyber or bio vetting programs, while general-purpose
+  frontier models remain available on Public Terms.
+  (v) Public Terms pricing, usage quotas or objective capacity waitlists.

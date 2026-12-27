@@ -1,12 +1,12 @@
-Advanced Permissive & Contribution + No Capture and No Anthropic License (APCNCA-1.0)
-SPDX-License-Identifier: LicenseRef-APCNCA-1.0
+Advanced Permissive & Contribution + $restriction License ($identifier)
+SPDX-License-Identifier: LicenseRef-$identifier
 
 Copyright [yyyy] [name of copyright owner]
 
 $status
 
 This license differs from the Apache License, Version 2.0, by adding
-the No Capture and No Anthropic restrictions in Part I. This is not
+the $restriction restrictions in Part I. This is not
 the Apache License, Version 2.0, and it is not affiliated with or
 endorsed by the Apache Software Foundation.
 

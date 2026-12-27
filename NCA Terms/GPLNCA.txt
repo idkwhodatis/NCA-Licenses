@@ -1,5 +1,5 @@
-Strong Copyleft + No Capture and No Anthropic License (GPLNCA-1.0)
-SPDX-License-Identifier: LicenseRef-GPLNCA-1.0
+Strong Copyleft + $restriction License ($identifier)
+SPDX-License-Identifier: LicenseRef-$identifier
 
 Copyright (C) <year>  <name of author>
 
@@ -21,7 +21,7 @@ $nca
 
 Base Terms sections 15 through 17 apply.
 
-END OF GPLNCA-1.0 TERMS
+END OF $identifier TERMS
 
 APPENDIX A: UNMODIFIED GNU GPL-3.0 REFERENCE TEXT
 

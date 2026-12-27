@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['fr'] = {
+  profiles: {
+    "label": "Profil",
+    "common": "Anthropic, ses salariés même à titre privé et les activités Claude des fournisseurs sont exclus.",
+    "Loose": "Inférence Claude temporaire à la demande. Aucun réemploi, entraînement ou test par le fournisseur.",
+    "Standard": "No Capture s’applique. Claude interdit pour ce travail, permis ailleurs.",
+    "Strict": "En plus de Standard, Strict exclut les utilisateurs réguliers, même ailleurs, et les soutiens financiers actifs.",
+    "paid": "Abonnement Claude payant, même résilié jusqu’à expiration",
+    "support": "Paiements récurrents, contrat entreprise ou recharge API automatique",
+    "idle": "Crédits API dormants seuls, sans usage ni paiement",
+    "project": "Traitement du projet par Claude",
+    "outside": "Claude uniquement sur des projets distincts"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: 'Accueil',
@@ -11,8 +23,7 @@
   home: {
     badge: 'Source-Available · Non-OSI · v1.0',
     title: 'Famille de licences NCA',
-    subtitle:
-      'Sept adaptations personnalisées à code source disponible de licences open source familières. Chaque variante associe des clauses de droit d’auteur classiques aux mêmes restrictions No Capture et No Anthropic.',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: 'Explorer les licences',
     pickBtn: 'Choisir votre licence',
     card1Title: '7 modèles de base familiers',
@@ -23,14 +34,12 @@
       'Exclut les entités qui entraînent ou commandent des modèles d’IA généralistes à partir d’œuvres publiques tout en limitant la recherche licite ou l’accès aux modèles de pointe, avec exceptions et délai de correction de 30 jours.',
     card2ExceptionsTerm: 'exceptions',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      'Exclut de manière permanente Anthropic et son groupe contrôlé, les opérations dédiées à Anthropic sur les plateformes multi-modèles, et toute personne faisant sciemment un usage effectif des modèles Claude, de Claude Code ou de tout autre service fourni par Anthropic, PBC.',
+    card3Desc: "Anthropic, ses salariés même à titre privé et les activités Claude des fournisseurs sont exclus.",
     spectrumTitle: 'Spectre des licences',
     spectrumHint: 'Cliquez sur une licence pour voir sa couverture et générer un fichier LICENSE prêt à l’emploi.',
     spectrumLow: 'Permissive',
     spectrumHigh: 'Copyleft réseau',
-    disclaimer:
-      'Avis de statut : les sept licences utilisent des identifiants locaux SPDX LicenseRef, ne sont pas approuvées par l’OSI et ne sont pas interchangeables avec leurs licences d’origine. Consultez un conseil juridique avant adoption.',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: 'Explorer les licences',
@@ -77,9 +86,6 @@
       installInfo: 'Infos d’installation',
       trademark: 'Marque',
     },
-    ncaBannerTitle: 'Clauses NCA identiques dans les 7 licences',
-    ncaBannerBody:
-      'Les sections 2 et 3 (No Capture et No Anthropic) sont identiques mot pour mot dans les sept variantes. La seule différence porte sur les violations hors NCA : MITNCA, BSDNCA et APCNCA offrent un délai de correction de 30 jours après avis écrit (APCNCA conserve la résiliation brevet de Part II §3) ; MPLNCA applique Part II §5 ; LGPLNCA, GPLNCA et AGPLNCA appliquent Base Terms §8.',
     clauseMatrixTitle: 'Résumé de la couverture des clauses (Sections 2 et 3)',
     clauseMatrixSubtitle: 'Qui est concerné, quelles règles s’appliquent, quelles exceptions existent et comment rétablir l’éligibilité.',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: 'Exclusion permanente. Les fournisseurs multi-modèles tiers ne sont exclus que pour les activités dédiées à l’offre Anthropic.',
         exceptions: 'Aucune. §2(c), §2(g) et les délais de correction ne s’appliquent pas.',
         cure: 'Aucune correction possible. Permanente pour Anthropic et son groupe.',
-      },
-      e: {
-        name: 'Utilisateurs effectifs (§2(e))',
-        target: 'Toute personne ou entité utilisant sciemment un produit Anthropic, directement ou via un tiers, même sur un projet sans lien.',
-        scope: 'Exclu tant que l’usage se poursuit (une pause entre sessions n’y met pas fin). Le simple accès, abonnement, crédit, intégration inutilisée ou routage involontaire ne compte pas.',
-        exceptions: 'Fournir l’option Anthropic uniquement aux clients n’est pas un usage personnel du fournisseur ; l’emploi seul ne transfère pas l’usage.',
-        cure: 'L’éligibilité revient pour l’avenir dès l’arrêt complet de tout usage concerné.',
       },
       f: {
         name: 'Réserve et conditions en aval (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic, son groupe contrôlé ou tout produit Anthropic (y compris Claude Code avec un autre backend)',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: 'Exclu de façon permanente. Aucune exception ni correction.',
-      },
-      {
         text: 'Plateforme multi-modèles (ex. Cursor ou OpenRouter) proposant Claude avec d’autres modèles',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: 'Éligible pour ce flux non-Anthropic (hors autre motif d’exclusion).',
       },
       {
-        text: 'Fournisseur relayant les appels Claude uniquement pour ses clients sans l’utiliser lui-même',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Le routage Claude est exclu, mais l’usage client n’est pas attribué au fournisseur.',
-      },
-      {
         text: 'Client disposant d’un abonnement multi-modèles (incluant Claude) mais n’utilisant que d’autres modèles',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: 'Détenir un accès, un abonnement ou des crédits ne constitue pas un usage effectif.',
-      },
-      {
-        text: 'Développeur ou entreprise utilisant sciemment Claude via toute plateforme, même ailleurs',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: 'Exclu tant que l’usage continue. Prend fin dès l’arrêt complet.',
       },
       {
         text: 'Routeur automatique choisissant Claude à l’insu du client',
@@ -226,7 +204,6 @@
     genericTitle: 'Couverture générique / de base',
     genericSubtitle: 'Règles standard de droit d’auteur, brevets et distribution avant les clauses NCA.',
     ncaTitle: 'Couverture NCA (Sections 2 & 3)',
-    ncaSubtitle: 'Restrictions communes No Capture et No Anthropic et règles de résiliation.',
     permissionsHeading: 'Permissions',
     conditionsHeading: 'Conditions',
     limitationsHeading: 'Limitations',
@@ -255,7 +232,7 @@
       MITNCA: 'Conservez les notices MIT tierces séparément et ne modifiez que la ligne de copyright du haut.',
       BSDNCA: 'Conservez les notices BSD tierces séparément et préservez les trois conditions.',
       APCNCA: 'Conservez les attributions NOTICE applicables et retirez les en-têtes standard Apache-2.0.',
-      MPLNCA: 'Remplacez les en-têtes Exhibit A MPL-2.0 des fichiers couverts par Exhibit A MPLNCA-1.0.',
+      MPLNCA: 'Remplacez les en-têtes Exhibit A MPL-2.0 des fichiers couverts par Exhibit A MPLNCA-{profile}-1.0.',
       LGPLNCA: 'Gardez les annexes A et B intactes ; NCA est incompatible avec les dépendances GNU copyleft tierces.',
       GPLNCA: 'Gardez l’annexe A intacte ; NCA est incompatible avec les dépendances GNU copyleft tierces.',
       AGPLNCA: 'Gardez l’annexe A intacte ; NCA est incompatible avec les dépendances GNU copyleft tierces.',
@@ -292,7 +269,7 @@
       wholeSource: 'Fournir le code source correspondant avec le code objet',
       sameLicenseWhole: 'L’œuvre couverte entière doit rester sous cette licence',
       networkSource: 'Offrir le code source correspondant aux utilisateurs réseau éligibles des versions modifiées',
-      ncaRestrictions: 'Respecter §2–§3 (No Capture, No Anthropic, réserve TDM)',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: 'Fourni sans garantie',
       noLiability: 'Les auteurs ne sont pas responsables des dommages',
       noTrademark: 'Aucune licence de marque accordée',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b)) : exclut les créateurs d’IA restreignant la recherche licite ou l’accès de pointe, avec exceptions §2(c) et correction en 30 jours.',
       anthropic: 'Exclusion permanente (§2(d)) : Anthropic, son groupe contrôlé et ses produits (Claude, Claude Code) sont exclus de façon permanente.',
-      actualUsers: 'Utilisateurs effectifs (§2(e)) : exclus tant qu’ils utilisent sciemment un produit Anthropic, même ailleurs.',
       downstream: 'Aval & TDM (§2(f)) : tous les droits TDM réservables sont réservés ; interdiction de traiter l’œuvre avec des produits Anthropic.',
       independent: 'Utilisateurs indépendants (§2(g)) : inférence de session autorisée sur une IA non-Anthropic exclue uniquement sous §2(b).',
     },
     breachRules: {
-      thirtyDay: 'Les violations hors NCA se corrigent sous 30 jours après avis écrit. §2(b) : 30 jours vérifiés ; §2(e) : fin d’usage ; §2(d) : jamais.',
-      thirtyDayPatent: 'Correction sous 30 jours après avis écrit, sans rétablir les droits de brevet résiliés selon Part II §3. §2(d) : jamais.',
-      mplPart2: 'Part I §3 régit NCA ; Part II §5 régit MPL et les litiges brevets. Rétablir une partie n’annule pas la résiliation de l’autre.',
-      gnuSection8: 'Base Terms §8 régit la résiliation et le rétablissement hors NCA. §2(b) : 30 jours ; §2(e) : fin d’usage ; §2(d) : jamais.',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: 'Copiez dans votre dépôt sous le nom LICENSE et complétez uniquement la première ligne de copyright.',
       BSDNCA: 'Conservez les trois conditions intactes sans suggérer l’aval des contributeurs.',
       APCNCA: 'Variante Advanced Permissive & Contribution sans texte standard Apache. Incluez tout fichier NOTICE applicable.',
       MPLNCA: 'Copiez dans LICENSE et placez Exhibit A dans les fichiers sources ou un LICENSE du dossier concerné.',
-      LGPLNCA: 'Conservez les annexes A (GPL-3.0) et B (LGPL-3.0) intactes. Utilisez LicenseRef-LGPLNCA-1.0 dans vos notices.',
-      GPLNCA: 'Conservez l’annexe A (GPL-3.0) intacte. Utilisez LicenseRef-GPLNCA-1.0 dans vos notices.',
-      AGPLNCA: 'Conservez l’annexe A (AGPL-3.0) intacte. Utilisez LicenseRef-AGPLNCA-1.0 dans vos notices.',
+      LGPLNCA: 'Conservez les annexes A (GPL-3.0) et B (LGPL-3.0) intactes. Utilisez LicenseRef-LGPLNCA-{profile}-1.0 dans vos notices.',
+      GPLNCA: 'Conservez l’annexe A (GPL-3.0) intacte. Utilisez LicenseRef-GPLNCA-{profile}-1.0 dans vos notices.',
+      AGPLNCA: 'Conservez l’annexe A (AGPL-3.0) intacte. Utilisez LicenseRef-AGPLNCA-{profile}-1.0 dans vos notices.',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: 'Conditions permissives minimales : conserver la notice et la licence, sans divulgation des sources.',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: 'Permissive avec préservation des notices source/binaire et interdiction de recommandation sans accord écrit.',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: 'Permissive avec concession de brevet explicite, résiliation en cas de litige brevet et notices de changement.',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: 'Partage des fichiers couverts et modifications en code source ; fichiers indépendants sous d’autres termes.',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft de bibliothèque exigeant la possibilité de relier ou d’utiliser une bibliothèque partagée.',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft fort exigeant le code source correspondant et la même licence pour les œuvres distribuées.',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft fort avec offre de code source réseau pour les utilisateurs distants éligibles des versions modifiées.',
     },
   },

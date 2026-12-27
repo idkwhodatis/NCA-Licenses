@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['ja'] = {
+  profiles: {
+    "label": "制限レベル",
+    "common": "Anthropic、現職社員（私用も含む）、他社の Claude 関連業務を除外。",
+    "Loose": "利用者による Claude の一時的推論は可能。提供者による再利用・学習・評価は禁止。",
+    "Standard": "No Capture を適用。本件の Claude 処理は禁止。他案件では利用可能。",
+    "Strict": "Standard に加え、他案件を含む継続利用者と継続支払者を除外。",
+    "paid": "有料契約中（解約後も期限まで）",
+    "support": "継続支払い・法人契約・API 自動入金",
+    "idle": "未使用の API 残高のみ、利用・支払いなし",
+    "project": "本件を Claude で処理",
+    "outside": "他案件のみで Claude を利用"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: 'ホーム',
@@ -11,8 +23,7 @@
   home: {
     badge: 'ソースアベイラブル · 非OSI · v1.0',
     title: 'NCA ライセンスファミリー',
-    subtitle:
-      'おなじみのオープンソースライセンスを基にした7つの独自ソースアベイラブルライセンスです。すべて共通の No Capture および No Anthropic 制限を備えています。',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: 'ライセンスを比較',
     pickBtn: 'ライセンスを選ぶ',
     card1Title: '7つのなじみ深いベース',
@@ -23,14 +34,12 @@
       '公開作品で基盤AIモデルを学習・委託しながら、適法な研究を制限したり最先端モデルへのアクセスを閉鎖的にする主体を除外します（例外および30日の是正期間あり）。',
     card2ExceptionsTerm: '例外',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      'Anthropic およびその支配グループ、マルチモデル提供者の Anthropic 向け運用、そして Claude モデル、Claude Code、その他 Anthropic, PBC が提供するサービスを認識しつつ実際に利用する主体を永久に除外します。',
+    card3Desc: "Anthropic、現職社員（私用も含む）、他社の Claude 関連業務を除外。",
     spectrumTitle: 'ライセンス一覧',
     spectrumHint: '任意のライセンスをクリックして詳細を確認し、LICENSE ファイルを生成できます。',
     spectrumLow: 'パーミッシブ',
     spectrumHigh: 'ネットワークコピーレフト',
-    disclaimer:
-      'ステータス通知：全7ライセンスはローカルの SPDX LicenseRef 識別子を使用し、OSI 承認済みではなく、元のライセンスとは互換性がありません。採用前に法務専門家へご相談ください。',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: 'ライセンスを比較',
@@ -77,9 +86,6 @@
       installInfo: 'インストール情報',
       trademark: '商標',
     },
-    ncaBannerTitle: 'NCA 条項は全7ライセンスで完全に同一',
-    ncaBannerBody:
-      '第2条・第3条（No Capture および No Anthropic）は全7種で一言一句同じです。ベースライセンスとの違いは非 NCA 違反の終了・回復ルールのみです：MITNCA・BSDNCA・APCNCA は書面通知後30日の是正期間（APCNCA は Part II §3 の特許終了を維持）、MPLNCA は Part II §5、LGPLNCA・GPLNCA・AGPLNCA は Base Terms §8 が適用されます。',
     clauseMatrixTitle: '条項カバレッジ概要（第2・3条）',
     clauseMatrixSubtitle: '対象、制限内容、例外規定、適格性の回復方法。',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: '永久に除外。第三者のマルチモデル提供者は、Anthropic 向けのルーティング・ホスティング・サポート部分のみ除外されます。',
         exceptions: 'なし。§2(c)、§2(g)、是正期間のいずれも適用されません。',
         cure: '是正不可。Anthropic および支配グループに対して永久。',
-      },
-      e: {
-        name: '実利用者 (§2(e))',
-        target: '無関係な業務を含め、直接または他社経由で Anthropic 製品を認識しつつ実際に利用している個人・法人。',
-        scope: '継続利用中は除外（セッション間の休止は終了ではありません）。単なるアクセス権・契約・クレジット・無自覚な自動ルーティングは対象外。',
-        exceptions: '顧客提供のみのための統合は提供者自身の利用とみなされません。雇用関係のみでは相互帰属しません。',
-        cure: '対象となる実利用をすべて終了すれば、将来に向かって適格性が回復します。',
       },
       f: {
         name: '権利留保・下流条件 (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic、その支配グループ、または Anthropic 製品（別バックエンドの Claude Code を含む）',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: '永久に除外。例外も是正も適用されません。',
-      },
-      {
         text: '他モデルと併せて Claude を提供するマルチモデル基盤（例：Cursor / OpenRouter）',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: '当該ワークロードは適格（他の除外事由がない場合）。',
       },
       {
-        text: '自身では使わず顧客向けにのみ Claude 呼び出しを中継する提供者',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Claude ルーティングのみ除外され、顧客の利用は提供者全体に帰属しません。',
-      },
-      {
         text: 'Claude を含む有料プランを契約しているが他モデルのみ利用している顧客',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: 'アクセス権・契約・クレジットの保有だけでは実利用になりません。',
-      },
-      {
-        text: '無関係なプロジェクトでも、任意の基盤経由で認識しつつ Claude を使う開発者・企業',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: '継続利用中は除外され、完全に中止すると適格性が回復します。',
       },
       {
         text: '顧客が知らないうちに自動ルーターが Claude を選択',
@@ -226,7 +204,6 @@
     genericTitle: '一般・ベース条件',
     genericSubtitle: 'NCA 条項適用前の標準的な著作権・特許・配布ルール。',
     ncaTitle: 'NCA 条件（第2・3条）',
-    ncaSubtitle: '共通の No Capture / No Anthropic 制限と本ライセンスの違反規定。',
     permissionsHeading: '許可',
     conditionsHeading: '条件',
     limitationsHeading: '制限',
@@ -255,7 +232,7 @@
       MITNCA: '第三者の MIT 表示は分けて保持し、先頭の著作権行のみ変更してください。',
       BSDNCA: '第三者の BSD 表示は分けて保持し、3つの条件をすべて維持してください。',
       APCNCA: '該当する NOTICE 表示を保持し、元の Apache-2.0 定型ヘッダーを削除してください。',
-      MPLNCA: '対象ファイルの MPL-2.0 Exhibit A を MPLNCA-1.0 Exhibit A に置き換えてください。',
+      MPLNCA: '対象ファイルの MPL-2.0 Exhibit A を MPLNCA-{profile}-1.0 Exhibit A に置き換えてください。',
       LGPLNCA: '付録 A・B は無改変で保持。NCA は第三者の GNU コピーレフト依存と非互換です。',
       GPLNCA: '付録 A は無改変で保持。NCA は第三者の GNU コピーレフト依存と非互換です。',
       AGPLNCA: '付録 A は無改変で保持。NCA は第三者の GNU コピーレフト依存と非互換です。',
@@ -292,7 +269,7 @@
       wholeSource: 'オブジェクトコード配布時に対応するソースコードを提供',
       sameLicenseWhole: '対象作品全体を同一ライセンス下に置くこと',
       networkSource: '改変版をリモート利用する適格ユーザーに対応するソースを提供',
-      ncaRestrictions: '§2–§3 の遵守（No Capture・No Anthropic・TDM 留保）',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: '無保証で提供',
       noLiability: '著者は損害賠償責任を負わない',
       noTrademark: '商標ライセンスは付与されない',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b))：研究制限や閉鎖的提供を行う基盤AI開発者を除外（§2(c) 例外・30日是正あり）。',
       anthropic: '永久除外 (§2(d))：Anthropic・支配グループ・製品（Claude / Claude Code を含む）を永久除外。',
-      actualUsers: '実利用者 (§2(e))：無関係な作業でも Anthropic 製品を認識して利用中は除外。',
       downstream: '下流と TDM (§2(f))：除外当事者に対し TDM 権利を留保し、Anthropic 製品での処理を禁止。',
       independent: '独立利用者 (§2(g))：§2(b) のみで除外された非 Anthropic AI でのセッション内推論を許可。',
     },
     breachRules: {
-      thirtyDay: '非 NCA 違反は書面通知後30日以内に是正可能。§2(b) は30日の検証済み是正、§2(e) は利用停止で終了、§2(d) は是正不可。',
-      thirtyDayPatent: '書面通知後30日で是正可能ですが、Part II §3 により終了した特許権は復活しません。§2(d) は是正不可。',
-      mplPart2: 'Part I §3 は NCA、Part II §5 は MPL と特許訴訟に適用。片方の回復は他方を取り消しません。',
-      gnuSection8: '非 NCA 違反の終了・回復には Base Terms §8 が適用。§2(b) は30日、§2(e) は利用停止、§2(d) は是正不可。',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: 'リポジトリに LICENSE としてコピーし、先頭の著作権行のみ記入してください。',
       BSDNCA: '3つの条件を保持し、貢献者の推奨を示唆しないでください。',
       APCNCA: 'Apache 定型文なしの Advanced Permissive & Contribution 版です。必要なら NOTICE を添付してください。',
       MPLNCA: 'LICENSE にコピーし、ソースまたは該当ディレクトリの LICENSE に Exhibit A を配置してください。',
-      LGPLNCA: '付録 A（GPL-3.0）と B（LGPL-3.0）を無改変で保持し、独自表記には LicenseRef-LGPLNCA-1.0 を使用してください。',
-      GPLNCA: '付録 A（GPL-3.0）を無改変で保持し、独自表記には LicenseRef-GPLNCA-1.0 を使用してください。',
-      AGPLNCA: '付録 A（AGPL-3.0）を無改変で保持し、独自表記には LicenseRef-AGPLNCA-1.0 を使用してください。',
+      LGPLNCA: '付録 A（GPL-3.0）と B（LGPL-3.0）を無改変で保持し、独自表記には LicenseRef-LGPLNCA-{profile}-1.0 を使用してください。',
+      GPLNCA: '付録 A（GPL-3.0）を無改変で保持し、独自表記には LicenseRef-GPLNCA-{profile}-1.0 を使用してください。',
+      AGPLNCA: '付録 A（AGPL-3.0）を無改変で保持し、独自表記には LicenseRef-AGPLNCA-{profile}-1.0 を使用してください。',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: '最小限のパーミッシブ条件。著作権表示とライセンスを保持すればソース開示は不要。',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: 'ソース・バイナリでの表示保持と、書面許可なき推奨禁止を含むパーミッシブ条件。',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: '明示的な特許許諾、特許訴訟終了条項、変更通知を備えたパーミッシブ条件。',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: '対象ファイルと改変をソース形式で共有。独立ファイルには別ライセンスを利用可能。',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: '結合作品において再リンクまたは共有ライブラリの仕組みを求めるライブラリコピーレフト。',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: '配布作品に対して対応ソースの提供と同一ライセンスを求める強コピーレフト。',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: '強コピーレフトに加え、改変版をリモート利用する適格ユーザーへのソース提供義務を課します。',
     },
   },

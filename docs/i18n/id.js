@@ -1,4 +1,16 @@
 (window.NCA_LOCALES = window.NCA_LOCALES || {})['id'] = {
+  profiles: {
+    "label": "Profil",
+    "common": "Anthropic, pegawai aktif termasuk secara pribadi, dan bisnis Claude penyedia dikecualikan.",
+    "Loose": "Inferensi sementara atas permintaan. Penyedia dilarang memakai ulang, melatih atau mengevaluasi.",
+    "Standard": "No Capture berlaku. Claude dilarang di sini, boleh di proyek lain.",
+    "Strict": "Selain Standard, mengecualikan pengguna berkelanjutan di mana pun dan penyandang dana aktif.",
+    "paid": "Langganan berbayar hingga kedaluwarsa",
+    "support": "Pembayaran rutin, kontrak perusahaan atau isi ulang API otomatis",
+    "idle": "Hanya saldo API tanpa penggunaan atau pembayaran",
+    "project": "Pemrosesan proyek ini oleh Claude",
+    "outside": "Claude hanya di proyek lain"
+  },
   nav: {
     brand: 'NCA Licenses',
     home: 'Beranda',
@@ -11,8 +23,7 @@
   home: {
     badge: 'Source-Available · Non-OSI · v1.0',
     title: 'Keluarga Lisensi NCA',
-    subtitle:
-      'Tujuh adaptasi source-available kustom dari lisensi open-source populer. Setiap varian menggabungkan ketentuan hak cipta standar dengan pembatasan No Capture dan No Anthropic yang sama.',
+    subtitle: '7 × 3 · Loose / Standard / Strict',
     exploreBtn: 'Jelajahi Lisensi',
     pickBtn: 'Pilih Lisensi Anda',
     card1Title: '7 Model Dasar Populer',
@@ -23,14 +34,12 @@
       'Mengecualikan entitas yang melatih atau menugaskan model AI fondasi menggunakan karya publik sambil membatasi riset sah atau akses model terdepan secara tidak simetris, dengan pengecualian dan masa perbaikan 30 hari.',
     card2ExceptionsTerm: 'pengecualian',
     card3Title: 'No Anthropic (§2(d)–(e))',
-    card3Desc:
-      'Mengecualikan secara permanen Anthropic dan grup terkendalinya, operasi khusus Anthropic pada penyedia multi-model, serta siapa pun yang sadar melakukan penggunaan aktual model Claude, Claude Code, atau layanan lain apa pun yang disediakan oleh Anthropic, PBC.',
+    card3Desc: "Anthropic, pegawai aktif termasuk secara pribadi, dan bisnis Claude penyedia dikecualikan.",
     spectrumTitle: 'Spektrum Lisensi',
     spectrumHint: 'Klik lisensi mana pun untuk melihat cakupan dan membuat berkas LICENSE siap pakai.',
     spectrumLow: 'Permisif',
     spectrumHigh: 'Copyleft Jaringan',
-    disclaimer:
-      'Pemberitahuan status: Ketujuh lisensi menggunakan pengenal lokal SPDX LicenseRef, tidak disetujui OSI, dan tidak dapat dipertukarkan dengan lisensi aslinya. Konsultasikan dengan penasihat hukum sebelum adopsi.',
+    disclaimer: '21 × LicenseRef · Source-Available · Non-OSI',
   },
   explore: {
     title: 'Jelajahi Lisensi',
@@ -77,9 +86,6 @@
       installInfo: 'Info instalasi',
       trademark: 'Merek dagang',
     },
-    ncaBannerTitle: 'Klausul NCA Identik di Semua 7 Lisensi',
-    ncaBannerBody:
-      'Bagian 2 dan 3 (No Capture dan No Anthropic) identik kata demi kata di ketujuh varian. Satu-satunya perbedaan interaksi dengan lisensi dasar ada pada pelanggaran non-NCA: MITNCA, BSDNCA, dan APCNCA menggunakan masa perbaikan 30 hari setelah pemberitahuan tertulis (APCNCA mempertahankan pengakhiran paten Part II §3); MPLNCA memakai Part II §5; LGPLNCA, GPLNCA, dan AGPLNCA memakai Base Terms §8.',
     clauseMatrixTitle: 'Ringkasan Cakupan Klausul (Bagian 2 & 3)',
     clauseMatrixSubtitle: 'Siapa yang tercakup, aturan yang berlaku, pengecualian, dan cara memulihkan kelayakan.',
     clauseCols: {
@@ -110,13 +116,6 @@
         scope: 'Dikecualikan permanen. Penyedia multi-model pihak ketiga hanya dikecualikan untuk perutean, hosting, dan dukungan khusus opsi Anthropic.',
         exceptions: 'Tidak ada. §2(c), §2(g), dan masa perbaikan tidak menghapus pengecualian ini.',
         cure: 'Tidak dapat dipulihkan. Permanen untuk Anthropic dan grupnya.',
-      },
-      e: {
-        name: 'Pengguna Aktual (§2(e))',
-        target: 'Setiap orang atau entitas yang sadar menggunakan Produk Anthropic secara langsung atau melalui penyedia lain, bahkan untuk proyek yang tidak terkait.',
-        scope: 'Dikecualikan selama penggunaan berlangsung (jeda antar sesi tidak mengakhirinya). Sekadar akses, langganan, kredit, atau perutean tanpa sadar tidak dihitung.',
-        exceptions: 'Menyediakan opsi Anthropic khusus bagi pelanggan bukan penggunaan pribadi penyedia; status kerja saja tidak saling mengatribusikan penggunaan.',
-        cure: 'Kelayakan kembali ke depan setelah seluruh penggunaan aktual terkait dihentikan.',
       },
       f: {
         name: 'Reservasi & Ketentuan Hilir (§2(f))',
@@ -152,13 +151,6 @@
     },
     scenarios: [
       {
-        text: 'Anthropic, grup terkendalinya, atau Produk Anthropic apa pun (termasuk Claude Code dengan backend lain)',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(d), §2(f)',
-        outcome: 'Dikecualikan permanen. Tidak ada pengecualian atau perbaikan.',
-      },
-      {
         text: 'Platform multi-model (mis. Cursor atau OpenRouter) yang menyediakan Claude bersama model lain',
         eligible: 'scoped',
         processing: 'limited',
@@ -173,25 +165,11 @@
         outcome: 'Memenuhi syarat untuk beban kerja non-Anthropic tersebut (jika tidak ada pengecualian lain).',
       },
       {
-        text: 'Penyedia meneruskan panggilan Claude khusus untuk pelanggan tanpa memakainya sendiri',
-        eligible: 'scoped',
-        processing: 'prohibited',
-        section: '§2(d), §2(e)',
-        outcome: 'Perutean Claude dikecualikan, tetapi penggunaan pelanggan tidak dibebankan ke penyedia.',
-      },
-      {
         text: 'Pelanggan punya paket berbayar multi-model (dengan Claude) tetapi hanya memakai model lain',
         eligible: 'eligible',
         processing: 'allowed',
         section: '§2(e)',
         outcome: 'Sekadar memiliki akses, langganan, atau kredit bukan penggunaan aktual.',
-      },
-      {
-        text: 'Pengembang atau perusahaan sadar memakai Claude lewat platform mana pun, bahkan di proyek lain',
-        eligible: 'excluded',
-        processing: 'prohibited',
-        section: '§2(e), §2(f)',
-        outcome: 'Dikecualikan selama penggunaan berlanjut; berakhir saat seluruh penggunaan dihentikan.',
       },
       {
         text: 'Router otomatis memilih Claude tanpa sepengetahuan pelanggan',
@@ -226,7 +204,6 @@
     genericTitle: 'Cakupan Umum / Dasar',
     genericSubtitle: 'Aturan hak cipta, paten, dan distribusi standar sebelum ketentuan NCA.',
     ncaTitle: 'Cakupan NCA (Bagian 2 & 3)',
-    ncaSubtitle: 'Pembatasan No Capture dan No Anthropic bersama serta aturan pelanggaran.',
     permissionsHeading: 'Izin',
     conditionsHeading: 'Ketentuan',
     limitationsHeading: 'Batasan',
@@ -255,7 +232,7 @@
       MITNCA: 'Pisahkan pemberitahuan MIT pihak ketiga dan ubah baris hak cipta teratas saja.',
       BSDNCA: 'Pisahkan pemberitahuan BSD pihak ketiga dan pertahankan ketiga ketentuannya.',
       APCNCA: 'Pertahankan atribusi NOTICE yang berlaku dan hapus header boilerplate Apache-2.0.',
-      MPLNCA: 'Ganti header Exhibit A MPL-2.0 di berkas tercakup dengan Exhibit A MPLNCA-1.0.',
+      MPLNCA: 'Ganti header Exhibit A MPL-2.0 di berkas tercakup dengan Exhibit A MPLNCA-{profile}-1.0.',
       LGPLNCA: 'Biarkan Lampiran A & B utuh; NCA tidak kompatibel dengan dependensi GNU copyleft pihak ketiga.',
       GPLNCA: 'Biarkan Lampiran A utuh; NCA tidak kompatibel dengan dependensi GNU copyleft pihak ketiga.',
       AGPLNCA: 'Biarkan Lampiran A utuh; NCA tidak kompatibel dengan dependensi GNU copyleft pihak ketiga.',
@@ -292,7 +269,7 @@
       wholeSource: 'Sediakan Kode Sumber Terkait saat mendistribusikan kode objek',
       sameLicenseWhole: 'Seluruh karya tercakup harus tetap di bawah lisensi ini',
       networkSource: 'Tawarkan Kode Sumber Terkait kepada pengguna jaringan versi modifikasi',
-      ncaRestrictions: 'Wajib mematuhi §2–§3 (No Capture, No Anthropic, reservasi TDM)',
+      ncaRestrictions: '§2–3 · {profile}',
       noWarranty: 'Disediakan tanpa garansi',
       noLiability: 'Penulis tidak bertanggung jawab atas kerugian',
       noTrademark: 'Tidak memberikan lisensi merek dagang',
@@ -303,24 +280,23 @@
     ncaItems: {
       noCapture: 'No Capture (§2(b)): mengecualikan pembuat AI yang menghambat riset sah atau membatasi akses terdepan (dengan §2(c) dan perbaikan 30 hari).',
       anthropic: 'Pengecualian permanen (§2(d)): Anthropic, grupnya, dan produknya (Claude & Claude Code) dikecualikan selamanya.',
-      actualUsers: 'Pengguna aktual (§2(e)): dikecualikan selama sadar memakai Produk Anthropic, bahkan pada proyek lain.',
       downstream: 'Hilir & TDM (§2(f)): semua hak TDM dicadangkan terhadap Pihak Terkecuali; dilarang memproses dengan Produk Anthropic.',
       independent: 'Pengguna independen (§2(g)): inferensi sesi diizinkan pada AI non-Anthropic yang hanya dikecualikan §2(b).',
     },
     breachRules: {
-      thirtyDay: 'Pelanggaran non-NCA diperbaiki dalam 30 hari setelah pemberitahuan tertulis. §2(b): 30 hari terverifikasi; §2(e): saat berhenti; §2(d): tidak pernah.',
-      thirtyDayPatent: 'Perbaikan 30 hari setelah pemberitahuan tertulis, namun tidak memulihkan hak paten yang berakhir di bawah Part II §3. §2(d): tidak pernah.',
-      mplPart2: 'Part I §3 mengatur NCA; Part II §5 mengatur MPL dan sengketa paten. Pemulihan satu bagian tidak membatalkan bagian lain.',
-      gnuSection8: 'Base Terms §8 mengatur pengakhiran & pemulihan non-NCA. §2(b): 30 hari; §2(e): saat berhenti; §2(d): tidak pernah.',
+      thirtyDay: '§3',
+      thirtyDayPatent: '§3 · Part II §3',
+      mplPart2: 'Part I §3 · Part II §5',
+      gnuSection8: '§3 · Appendix A §8',
     },
     adoptionNotes: {
       MITNCA: 'Salin ke repositori Anda sebagai LICENSE dan isi hanya baris hak cipta teratas.',
       BSDNCA: 'Pertahankan ketiga ketentuan utuh dan jangan menyiratkan dukungan kontributor.',
       APCNCA: 'Varian Advanced Permissive & Contribution tanpa boilerplate Apache. Sertakan berkas NOTICE bila perlu.',
       MPLNCA: 'Salin ke LICENSE dan letakkan Exhibit A pada berkas sumber atau LICENSE direktori terkait.',
-      LGPLNCA: 'Biarkan Lampiran A (GPL-3.0) dan B (LGPL-3.0) utuh. Gunakan LicenseRef-LGPLNCA-1.0 di pemberitahuan Anda.',
-      GPLNCA: 'Biarkan Lampiran A (GPL-3.0) utuh. Gunakan LicenseRef-GPLNCA-1.0 di pemberitahuan Anda.',
-      AGPLNCA: 'Biarkan Lampiran A (AGPL-3.0) utuh. Gunakan LicenseRef-AGPLNCA-1.0 di pemberitahuan Anda.',
+      LGPLNCA: 'Biarkan Lampiran A (GPL-3.0) dan B (LGPL-3.0) utuh. Gunakan LicenseRef-LGPLNCA-{profile}-1.0 di pemberitahuan Anda.',
+      GPLNCA: 'Biarkan Lampiran A (GPL-3.0) utuh. Gunakan LicenseRef-GPLNCA-{profile}-1.0 di pemberitahuan Anda.',
+      AGPLNCA: 'Biarkan Lampiran A (AGPL-3.0) utuh. Gunakan LicenseRef-AGPLNCA-{profile}-1.0 di pemberitahuan Anda.',
     },
   },
   categories: {
@@ -333,31 +309,24 @@
   },
   licenses: {
     MITNCA: {
-      fullName: 'MIT-style + No Capture and No Anthropic',
       summary: 'Ketentuan permisif minimal: simpan pemberitahuan dan lisensi tanpa kewajiban membuka kode sumber.',
     },
     BSDNCA: {
-      fullName: 'Three-Clause + No Capture and No Anthropic',
       summary: 'Permisif dengan pelestarian pemberitahuan sumber/biner dan larangan dukungan tanpa izin tertulis.',
     },
     APCNCA: {
-      fullName: 'Advanced Permissive & Contribution + NCA',
       summary: 'Permisif dengan pemberian paten tegas, pengakhiran sengketa paten, dan catatan perubahan.',
     },
     MPLNCA: {
-      fullName: 'File Copyleft + No Capture and No Anthropic',
       summary: 'Bagikan berkas tercakup dan modifikasinya dalam bentuk sumber; berkas independen bebas memakai lisensi lain.',
     },
     LGPLNCA: {
-      fullName: 'Library Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft pustaka yang mengharuskan dukungan relinking atau pustaka bersama pada karya gabungan.',
     },
     GPLNCA: {
-      fullName: 'Strong Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft kuat yang mewajibkan Kode Sumber Terkait dan lisensi sama untuk karya yang didistribusikan.',
     },
     AGPLNCA: {
-      fullName: 'Network Copyleft + No Capture and No Anthropic',
       summary: 'Copyleft kuat ditambah penawaran kode sumber jaringan bagi pengguna jarak jauh versi modifikasi.',
     },
   },

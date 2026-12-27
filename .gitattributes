@@ -1,3 +1,4 @@
 /Sources/*.txt text eol=lf
 "/NCA Terms/*.txt" text eol=lf
-/*NCA text eol=lf
+"/NCA Terms/Profiles/*.txt" text eol=lf
+/*/*NCA text eol=lf

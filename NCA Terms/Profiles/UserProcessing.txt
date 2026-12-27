@@ -1,0 +1,10 @@
+(g) User-directed processing. Despite (d) and (f), an eligible user may
+submit a Covered Artifact for the user's own purposes to an Anthropic
+Product directly or through an intermediary. Only to carry out that
+user's request, the service and intermediaries have limited permission
+for necessary transmission, session-scoped inference, transient caching
+and legally required security or abuse logging. No other retention or
+reuse is authorized. This exception gives no permission to use the Work
+to build, improve, operate or test the provider's own products or Claude
+integrations beyond processing the request, or for training, evaluation,
+benchmarking or distillation. It grants no independent employee access.
